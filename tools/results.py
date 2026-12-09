@@ -1,0 +1,92 @@
+# Reads a set of results, the directory in the script's first argument.
+import math
+import re
+import sys
+from functools import cache
+from pathlib import Path
+
+if len(sys.argv) != 2:
+    sys.exit(f"Usage: {sys.argv[0]} <set>")
+SET = Path(sys.argv[1])
+
+# each step, with its state and title
+INFO = {}
+for line in (SET / "steps.txt").read_text().splitlines():
+    if not line.startswith("#"):
+        name, _, _, state, title = line.split(None, 4)
+        INFO[name] = (state, title)
+STEPS = list(INFO)
+BASE = STEPS[0]
+# the last merged PR, and the last open one
+HEAD = max(i for i, s in enumerate(STEPS) if INFO[s][0] != "open")
+LAST = len(STEPS) - 1
+
+CONFIGS = ["000-O2", "000-Os", "040-O2", "040-Os", "040-O3", "060-O2", "060-O3"]
+CPUS = {"000": "68000", "040": "68040", "060": "68060"}
+
+
+def config_name(config):
+    cpu, opt = config.split("-")
+    return f"{CPUS[cpu]} -{opt}"
+
+
+@cache
+def output(step, config):
+    return (SET / "raw" / f"{step}-{config}.txt").read_text()
+
+
+@cache
+def rows(step, config):
+    """Each benchmark's time and check value."""
+    return {m[1]: (float(m[2]), m[3]) for m in
+            re.finditer(r"^([a-z0-9-]+) +\d+ +([\d.]+) .* ([0-9a-f]{8})$", output(step, config), re.MULTILINE)}
+
+
+def times(step, config):
+    return {n: t for n, (t, _) in rows(step, config).items()}
+
+
+def size(step, config):
+    return int(re.search(r"^text size: (\d+)$", output(step, config), re.MULTILINE)[1])
+
+
+# The memory and C library benchmarks are apart from the application workloads, because memmove()'s
+# large changes would hide the others.
+GROUPS = {
+    "compression": "lha-pack lha-unpack zlib-deflate zlib-inflate png-encode png-decode",
+    "graphics": "scene-2d quantize-floyd ftgrays wipeout-tris nfs3-project nfs3-clip",
+    "crypto": "sha512 aesgcm chacha20poly1305 x25519",
+    "text": "json-parse json-print",
+    "memory": "dhrystone memcpy-small memcpy-large memcpy-var-small memcpy-var-large memmove-small memmove-large",
+    "libc": "strtod printf qsort",
+}
+GROUP_OF = {n: g for g, names in GROUPS.items() for n in names.split()}
+LIBRARY = [n for n, g in GROUP_OF.items() if g in ("memory", "libc")]
+WORKLOADS = [n for n in GROUP_OF if n not in LIBRARY]
+
+
+def geomean(step, config, names):
+    t = times(step, config)
+    return math.exp(sum(math.log(t[n]) for n in names) / len(names))
+
+
+def label(step):
+    if step.startswith("newlib"):
+        return step.replace("newlib", "newlib#")
+    return "#" + step.replace("-", " ") if step[0].isdigit() else step
+
+
+def url(step):
+    if step.startswith("newlib"):
+        return f"https://github.com/AmigaPorts/newlib-cygwin/pull/{step.removeprefix('newlib')}"
+    return f"https://github.com/AmigaPorts/gcc/pull/{step.split('-')[0]}"
+
+
+def check():
+    """Every run has the same benchmarks and check values."""
+    for c in CONFIGS:
+        for s in STEPS:
+            if set(rows(s, c)) != set(GROUP_OF):
+                sys.exit(f"{s}-{c}: wrong benchmarks")
+            if {n: k for n, (_, k) in rows(s, c).items()} != {n: k for n, (_, k) in rows(BASE, c).items()}:
+                sys.exit(f"{s}-{c}: other check values than {BASE}")

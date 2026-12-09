@@ -1,0 +1,35 @@
+# step, gcc commit, newlib commit, state, title
+# An open PR's commit is a local merge of the PR.
+rc27 cb2239b7743 c65ead633 release m68k-amigaos-gcc 16.2-rc27
+264-dbra 1d65aeebfa1 c65ead633 merged m68k: count down outer loops with dbra and dbcc
+264-inline a47e30c0ca3 c65ead633 merged m68k: inline larger callees early at -O2
+264-regrename 470d3f419e6 c65ead633 merged m68k: run regrename at -O2 and -Os from the 68020 on
+264-pre 7796893d9e6 c65ead633 merged tree-ssa-pre: no code hoisting into a loop exit test
+264-autoinc 67326a69f72 c65ead633 merged m68k, auto-inc-dec: fixes after review
+271 6b9d6842d3b c65ead633 merged m68k: price iorsi_zext as an or.w or or.b
+266 6b8f78d9bfa c65ead633 merged m68k: x % 40 with muls.l, no loop invariants folded into loops, LRA splits around cold reloads
+newlib68 6b8f78d9bfa 31cda749a merged strtod, strtof, strtold, strtol: pass libc-test
+274 08ece30462c 31cda749a merged tree-ssa-math-opts: fuse a division and modulo by a constant into a libcall
+newlib70 08ece30462c d2ca771dd merged vfscanf: edge cases that C, glibc and musl reject
+277 b2d8158862b d2ca771dd merged m68k: adding a symbol costs no less than the symbol
+newlib72 b2d8158862b d6c134b37 merged amigaos: crt0 opens dos.library at version 36 or later
+276 48243035d27 d6c134b37 merged bb-reorder: at -Os, STC enters a loop with a jump to its bottom test
+282 bc3065f93e5 7c584d038 merged late-combine: keeping a pseudo across a call costs a call-saved register
+279 0db13076181 7c584d038 merged m68k: on the 68000, price an and with a high word of ones as and.w
+newlib73 0db13076181 179301980 merged amigaos: pipe(), a buffer in memory as in clib2 and ixemul
+newlib76 0db13076181 15021e4a6 merged amigaos: an unrolled memmove for the m68k
+285 b160df2057c 15021e4a6 merged m68k: regrename keeps dbra's counter in a data register
+287 04b398bcbdd 15021e4a6 merged m68k: at -Os, muls.l by 2^k+-1 and divs.l by 2^k cost their 6 bytes
+283 7f0c4896fd0 15021e4a6 merged m68k: at -Os, copy a constant block with a dbra loop rather than a call
+288 4260dc92102 15021e4a6 merged m68k: at -Os, a DImode shift by 32 or more costs its move and clear
+294 6c9da26cb36 15021e4a6 merged m68k: at -Os, a copy loop has two moves where it had one
+295 8759f718c91 15021e4a6 merged At -Os, strcpy of a constant string can become a block copy
+296 1ab39991f5a 15021e4a6 merged m68k: on the 68040, -(An) costs less than subq and (An)
+284 1294049e5f6 15021e4a6 merged m68k: on the 68040/060, a spilled DImode value is read from its stack slot
+298 b27f417e738 15021e4a6 merged m68k: a shift left by 1 is an addition, and the 68000 rotates with swap
+305 1d5456df4ab 15021e4a6 merged m68k: align local arrays and structures as a word
+291 1a05523021c 15021e4a6 merged m68k: give a data-register temporary the class of the data registers
+306 6f4da9070b2 15021e4a6 merged m68k: the early-inlining limit at -O2 is 40; -O3 keeps 160
+289 ad66afa0c77 15021e4a6 merged m68k: price (d16,An) above (An), so block copies by pieces use (An)+
+newlib78 ad66afa0c77 5c1c8b7e0 merged amigaos: optimize for size in the multilibs without an FPU
+292 44d976fc0d9 5c1c8b7e0 open m68k: copy a struct argument with a dbra loop, as one insn
