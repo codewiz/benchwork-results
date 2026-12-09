@@ -21,7 +21,7 @@ BASE = STEPS[0]
 HEAD = max(i for i, s in enumerate(STEPS) if INFO[s][0] != "open")
 LAST = len(STEPS) - 1
 
-CONFIGS = ["000-O2", "000-Os", "040-O2", "040-Os", "040-O3", "060-O2", "060-O3"]
+CONFIGS = ["000-O2", "000-Os", "000-Oz", "040-O2", "040-Os", "040-Oz", "040-O3", "060-O2", "060-O3"]
 CPUS = {"000": "68000", "040": "68040", "060": "68060"}
 
 

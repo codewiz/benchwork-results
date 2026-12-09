@@ -33,3 +33,4 @@ newlib76 0db13076181 15021e4a6 merged amigaos: an unrolled memmove for the m68k
 289 ad66afa0c77 15021e4a6 merged m68k: price (d16,An) above (An), so block copies by pieces use (An)+
 newlib78 ad66afa0c77 5c1c8b7e0 merged amigaos: optimize for size in the multilibs without an FPU
 292 44d976fc0d9 5c1c8b7e0 open m68k: copy a struct argument with a dbra loop, as one insn
+309 f692d844d67 5c1c8b7e0 open At -Oz, keep the one-move copy loop and the call to strcpy

@@ -6,9 +6,12 @@
 # - It builds only cc1, cc1plus and newlib. The rest of the toolchain is the same for every step: a copy
 #   of --prefix.
 # - gcc and newlib come from the checkouts in --toolchain, and Benchwork from the one in --benchwork, at
-#   the commit in <set>/versions.txt.
+#   the commit in <set>/versions.txt. Its "opt" line has options to add to every -O option: Benchwork
+#   prints its options, and a longer string moves the code after it, which changes some times by a few
+#   percent, so all the runs of a set need the same ones.
 # - The builds go to --work (tmp by default), with a git worktree of gcc that it removes at the end.
-# - --libs-dir has AmigaOS's mathieee libraries. volamos comes from the PATH.
+# - --libs-dir has AmigaOS's mathieee libraries. volamos comes from the PATH, not from the toolchain,
+#   which has its own.
 # - volamos counts cycles, so it runs several at once, and while the next compiler builds.
 set -Eeuo pipefail
 trap 'echo "$0: line $LINENO: $BASH_COMMAND failed" >&2' ERR
@@ -38,9 +41,11 @@ done
 [ $# -eq 1 ] && [ -f "$1/steps.txt" ] && [ -d "$prefix" ] && [ -d "$libs" ] || usage
 set=$(realpath "$1")
 raw=$set/raw
+extra=$(awk '$1 == "opt" { $1 = ""; print }' "$set/versions.txt")
 gcc_repo=$toolchain/projects/gcc
 newlib_repo=$toolchain/projects/newlib-cygwin
 
+volamos=$(command -v volamos)
 mkdir -p "$raw" "$work"/{logs,cc,bench,lib,newlib-src}
 cd "$work"
 [ -d prefix ] || cp -a "$prefix" prefix
@@ -57,8 +62,10 @@ log() { echo "$(date +%H:%M:%S) $*"; }
 configs=(
     "000-O2|-m68000|-O2|000|--clock-mhz 7.09 --cpu 68000"
     "000-Os|-m68000|-Os|000|--clock-mhz 7.09 --cpu 68000"
+    "000-Oz|-m68000|-Oz|000|--clock-mhz 7.09 --cpu 68000"
     "040-O2|-m68040 -m68881|-O2|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
     "040-Os|-m68040 -m68881|-Os|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
+    "040-Oz|-m68040 -m68881|-Oz|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
     "040-O3|-m68040 -m68881|-O3|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
     "060-O2|-m68020-60 -m68881|-O2|020fp|--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1"
     "060-O3|-m68020-60 -m68881|-O3|020fp|--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1"
@@ -124,7 +131,7 @@ build_newlib() {
 run() {
     local name=$1 program=$2
     shift 2
-    if ! nice timeout 1800 volamos "$@" --libs-dir "$libs" --stack 65536 -- "$program" REPEAT 1 \
+    if ! nice timeout 1800 "$volamos" "$@" --libs-dir "$libs" --stack 65536 -- "$program" REPEAT 1 \
         >"bench/$name.txt" 2>&1; then
         log "FAILED to run $name"
         return 0
@@ -144,7 +151,7 @@ bench() {
         read -ra vargs <<<"$vargs"
         out=$work/bench/$step-$name
         rm -rf "$out.build"
-        if ! nice make -s -C benchwork-src -j10 VERSION=stack DATE=stack CC="$cc-gcc" CPUFLAGS="$cpuflags" OPT="$opt" \
+        if ! nice make -s -C benchwork-src -j10 VERSION=stack DATE=stack CC="$cc-gcc" CPUFLAGS="$cpuflags" OPT="$opt$extra" \
             LIBS="-B$work/lib/$step-$lib/ -L$work/lib/$step-$lib -lm" BUILD="$out.build" TARGET="$out" \
             >"logs/bench-$step-$name.log" 2>&1; then
             log "FAILED to build $step-$name"
@@ -173,11 +180,11 @@ while read -r step commit newlib _; do
     fi
     ! complete "$step" || continue
     build_gcc "$compiler" "$commit"
-    if [ ! -d "newlib-src/$newlib" ]; then
+    if [ ! -d "newlib-src/$newlib" ] && [ ! -f "lib/$step-000/newlib-crt0.o" ]; then
         mkdir "newlib-src/$newlib"
         git -C "$newlib_repo" archive "$newlib" | tar -x -C "newlib-src/$newlib" --exclude=winsup
     fi
-    while [ "$(jobs -rp | wc -l)" -ge 2 ]; do sleep 1; done
+    while [ "$(jobs -rp | wc -l)" -ge 4 ]; do sleep 1; done
     log "$step"
     bench "$step" "$work/cc/$compiler/bin/m68k-amigaos" "$newlib" &
 done <"$set/steps.txt"

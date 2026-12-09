@@ -33,7 +33,7 @@ PALETTE = {
     "ink": ("#0b0b0b", "#ffffff"),
 }
 CPU_COLORS = {"000": "amber", "040": "blue", "060": "green"}
-DASHES = {"O2": "", "Os": "7 4", "O3": "2 3"}
+DASHES = {"O2": "", "Os": "7 4", "Oz": "10 3 2 3", "O3": "2 3"}
 # as in Benchwork's charts
 GROUP_COLORS = {"compression": "blue", "memory": "orange", "graphics": "green", "crypto": "amber",
                 "libc": "pink", "text": "violet"}
@@ -169,7 +169,7 @@ def summary():
         sizes.append((config_name(c), percent([size(s, c) for s in STEPS]), *style))
     chart(SET / "summary.svg", f"m68k-amigaos-gcc since {BASE}: speed and code size",
           [f"Benchwork, cycle-counted under volamos. {STEP_NOTE}",
-           f"Solid lines are -O2, dashed -Os and dotted -O3. {LOG_NOTE}"],
+           f"Solid lines are -O2, dashed -Os, dash-dotted -Oz and dotted -O3. {LOG_NOTE}"],
           [(f"Time of the {len(WORKLOADS)} application workloads, geometric mean", 280, workloads),
            (f"Time of the {len(LIBRARY)} memory and C library benchmarks, geometric mean", 240, library),
            ("Code size of Benchwork, with newlib", 240, sizes)])

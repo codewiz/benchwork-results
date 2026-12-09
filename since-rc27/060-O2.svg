@@ -5,9 +5,9 @@
 <text class="t muted" x="16" y="51">Benchwork built with -m68020-60 -m68881 -O2, cycle-counted under volamos: a 50 MHz 68060, with its caches and a BFG9060's memory.</text>
 <text class="t muted" x="16" y="68">Each step adds a PR of AmigaPorts/gcc or newlib-cygwin to the ones before, and builds newlib again. The vertical axes are logarithmic, above and below 0.</text>
 <text class="t bold" x="16" y="104">Time of each application workload <tspan class="muted">(change from rc27, less is better)</tspan></text>
-<rect class="open" x="1057.9" y="118" width="32.1" height="480"/>
-<text class="t muted small" x="1051.9" y="112" text-anchor="end">merged PRs</text>
-<text class="t muted small" x="1063.9" y="112" text-anchor="start">open PRs</text>
+<rect class="open" x="1027.7" y="118" width="62.3" height="480"/>
+<text class="t muted small" x="1021.7" y="112" text-anchor="end">merged PRs</text>
+<text class="t muted small" x="1033.7" y="112" text-anchor="start">open PRs</text>
 <line class="grid" x1="62" y1="577.9" x2="1090.0" y2="577.9"/>
 <text class="t muted" x="54" y="581.9" text-anchor="end">-32%</text>
 <line class="grid" x1="62" y1="527.3" x2="1090.0" y2="527.3"/>
@@ -29,118 +29,119 @@
 <line class="grid" x1="62" y1="122.3" x2="1090.0" y2="122.3"/>
 <text class="t muted" x="54" y="126.3" text-anchor="end">+4%</text>
 <text class="t muted small" text-anchor="end" transform="translate(66.0,612) rotate(-50)">rc27</text>
-<text class="t muted small" text-anchor="end" transform="translate(98.1,612) rotate(-50)">#264 dbra</text>
-<text class="t muted small" text-anchor="end" transform="translate(130.2,612) rotate(-50)">#264 inline</text>
-<text class="t muted small" text-anchor="end" transform="translate(162.4,612) rotate(-50)">#264 regrename</text>
-<text class="t muted small" text-anchor="end" transform="translate(194.5,612) rotate(-50)">#264 pre</text>
-<text class="t muted small" text-anchor="end" transform="translate(226.6,612) rotate(-50)">#264 autoinc</text>
-<text class="t muted small" text-anchor="end" transform="translate(258.8,612) rotate(-50)">#271</text>
-<text class="t muted small" text-anchor="end" transform="translate(290.9,612) rotate(-50)">#266</text>
-<text class="t muted small" text-anchor="end" transform="translate(323.0,612) rotate(-50)">newlib#68</text>
-<text class="t muted small" text-anchor="end" transform="translate(355.1,612) rotate(-50)">#274</text>
-<text class="t muted small" text-anchor="end" transform="translate(387.2,612) rotate(-50)">newlib#70</text>
-<text class="t muted small" text-anchor="end" transform="translate(419.4,612) rotate(-50)">#277</text>
-<text class="t muted small" text-anchor="end" transform="translate(451.5,612) rotate(-50)">newlib#72</text>
-<text class="t muted small" text-anchor="end" transform="translate(483.6,612) rotate(-50)">#276</text>
-<text class="t muted small" text-anchor="end" transform="translate(515.8,612) rotate(-50)">#282</text>
-<text class="t muted small" text-anchor="end" transform="translate(547.9,612) rotate(-50)">#279</text>
-<text class="t muted small" text-anchor="end" transform="translate(580.0,612) rotate(-50)">newlib#73</text>
-<text class="t muted small" text-anchor="end" transform="translate(612.1,612) rotate(-50)">newlib#76</text>
-<text class="t muted small" text-anchor="end" transform="translate(644.2,612) rotate(-50)">#285</text>
-<text class="t muted small" text-anchor="end" transform="translate(676.4,612) rotate(-50)">#287</text>
-<text class="t muted small" text-anchor="end" transform="translate(708.5,612) rotate(-50)">#283</text>
-<text class="t muted small" text-anchor="end" transform="translate(740.6,612) rotate(-50)">#288</text>
-<text class="t muted small" text-anchor="end" transform="translate(772.8,612) rotate(-50)">#294</text>
-<text class="t muted small" text-anchor="end" transform="translate(804.9,612) rotate(-50)">#295</text>
-<text class="t muted small" text-anchor="end" transform="translate(837.0,612) rotate(-50)">#296</text>
-<text class="t muted small" text-anchor="end" transform="translate(869.1,612) rotate(-50)">#284</text>
-<text class="t muted small" text-anchor="end" transform="translate(901.2,612) rotate(-50)">#298</text>
-<text class="t muted small" text-anchor="end" transform="translate(933.4,612) rotate(-50)">#305</text>
-<text class="t muted small" text-anchor="end" transform="translate(965.5,612) rotate(-50)">#291</text>
-<text class="t muted small" text-anchor="end" transform="translate(997.6,612) rotate(-50)">#306</text>
-<text class="t muted small" text-anchor="end" transform="translate(1029.8,612) rotate(-50)">#289</text>
-<text class="t muted small" text-anchor="end" transform="translate(1061.9,612) rotate(-50)">newlib#78</text>
-<text class="t muted small" text-anchor="end" transform="translate(1094.0,612) rotate(-50)">#292</text>
-<polyline class="k-blue" points="62.0,274.2 94.1,294.2 126.2,492.1 158.4,492.7 190.5,495.4 222.6,501.7 254.8,501.7 286.9,501.7 319.0,501.8 351.1,501.8 383.2,501.8 415.4,501.8 447.5,501.8 479.6,501.8 511.8,498.9 543.9,498.9 576.0,501.9 608.1,498.6 640.2,501.4 672.4,501.4 704.5,501.4 736.6,501.4 768.8,501.4 800.9,501.4 833.0,501.4 865.1,501.4 897.2,501.4 929.4,501.9 961.5,503.1 993.6,491.5 1025.8,491.5 1057.9,491.5 1090.0,491.5" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>lha-pack</title></polyline>
+<text class="t muted small" text-anchor="end" transform="translate(97.2,612) rotate(-50)">#264 dbra</text>
+<text class="t muted small" text-anchor="end" transform="translate(128.3,612) rotate(-50)">#264 inline</text>
+<text class="t muted small" text-anchor="end" transform="translate(159.5,612) rotate(-50)">#264 regrename</text>
+<text class="t muted small" text-anchor="end" transform="translate(190.6,612) rotate(-50)">#264 pre</text>
+<text class="t muted small" text-anchor="end" transform="translate(221.8,612) rotate(-50)">#264 autoinc</text>
+<text class="t muted small" text-anchor="end" transform="translate(252.9,612) rotate(-50)">#271</text>
+<text class="t muted small" text-anchor="end" transform="translate(284.1,612) rotate(-50)">#266</text>
+<text class="t muted small" text-anchor="end" transform="translate(315.2,612) rotate(-50)">newlib#68</text>
+<text class="t muted small" text-anchor="end" transform="translate(346.4,612) rotate(-50)">#274</text>
+<text class="t muted small" text-anchor="end" transform="translate(377.5,612) rotate(-50)">newlib#70</text>
+<text class="t muted small" text-anchor="end" transform="translate(408.7,612) rotate(-50)">#277</text>
+<text class="t muted small" text-anchor="end" transform="translate(439.8,612) rotate(-50)">newlib#72</text>
+<text class="t muted small" text-anchor="end" transform="translate(471.0,612) rotate(-50)">#276</text>
+<text class="t muted small" text-anchor="end" transform="translate(502.1,612) rotate(-50)">#282</text>
+<text class="t muted small" text-anchor="end" transform="translate(533.3,612) rotate(-50)">#279</text>
+<text class="t muted small" text-anchor="end" transform="translate(564.4,612) rotate(-50)">newlib#73</text>
+<text class="t muted small" text-anchor="end" transform="translate(595.6,612) rotate(-50)">newlib#76</text>
+<text class="t muted small" text-anchor="end" transform="translate(626.7,612) rotate(-50)">#285</text>
+<text class="t muted small" text-anchor="end" transform="translate(657.9,612) rotate(-50)">#287</text>
+<text class="t muted small" text-anchor="end" transform="translate(689.0,612) rotate(-50)">#283</text>
+<text class="t muted small" text-anchor="end" transform="translate(720.2,612) rotate(-50)">#288</text>
+<text class="t muted small" text-anchor="end" transform="translate(751.3,612) rotate(-50)">#294</text>
+<text class="t muted small" text-anchor="end" transform="translate(782.5,612) rotate(-50)">#295</text>
+<text class="t muted small" text-anchor="end" transform="translate(813.6,612) rotate(-50)">#296</text>
+<text class="t muted small" text-anchor="end" transform="translate(844.8,612) rotate(-50)">#284</text>
+<text class="t muted small" text-anchor="end" transform="translate(875.9,612) rotate(-50)">#298</text>
+<text class="t muted small" text-anchor="end" transform="translate(907.1,612) rotate(-50)">#305</text>
+<text class="t muted small" text-anchor="end" transform="translate(938.2,612) rotate(-50)">#291</text>
+<text class="t muted small" text-anchor="end" transform="translate(969.4,612) rotate(-50)">#306</text>
+<text class="t muted small" text-anchor="end" transform="translate(1000.5,612) rotate(-50)">#289</text>
+<text class="t muted small" text-anchor="end" transform="translate(1031.7,612) rotate(-50)">newlib#78</text>
+<text class="t muted small" text-anchor="end" transform="translate(1062.8,612) rotate(-50)">#292</text>
+<text class="t muted small" text-anchor="end" transform="translate(1094.0,612) rotate(-50)">#309</text>
+<polyline class="k-blue" points="62.0,274.2 93.2,294.2 124.3,492.1 155.5,492.7 186.6,495.4 217.8,501.7 248.9,501.7 280.1,501.7 311.2,501.8 342.4,501.8 373.5,501.8 404.7,501.8 435.8,501.8 467.0,501.8 498.1,498.9 529.3,498.9 560.4,501.9 591.6,498.6 622.7,501.4 653.9,501.4 685.0,501.4 716.2,501.4 747.3,501.4 778.5,501.4 809.6,501.4 840.8,501.4 871.9,501.4 903.1,501.9 934.2,503.1 965.4,491.5 996.5,491.5 1027.7,491.5 1058.8,491.5 1090.0,491.5" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>lha-pack</title></polyline>
 <path class="lead" d="M1093.0,491.5 L1104.0,515.6" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="515.6" x2="1124.0" y2="515.6" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="519.6">lha-pack <tspan class="bold">-9.8%</tspan></text>
-<polyline class="k-blue" points="62.0,274.2 94.1,298.4 126.2,268.8 158.4,279.2 190.5,277.9 222.6,276.8 254.8,278.3 286.9,277.3 319.0,276.5 351.1,276.5 383.2,277.0 415.4,277.0 447.5,277.0 479.6,277.0 511.8,169.1 543.9,169.1 576.0,170.8 608.1,168.4 640.2,251.0 672.4,251.0 704.5,251.0 736.6,251.0 768.8,251.0 800.9,251.0 833.0,251.0 865.1,251.0 897.2,251.0 929.4,248.6 961.5,244.3 993.6,302.4 1025.8,302.4 1057.9,302.4 1090.0,302.4" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>lha-unpack</title></polyline>
+<polyline class="k-blue" points="62.0,274.2 93.2,298.4 124.3,268.8 155.5,279.2 186.6,277.9 217.8,276.8 248.9,278.3 280.1,277.3 311.2,276.5 342.4,276.5 373.5,277.0 404.7,277.0 435.8,277.0 467.0,277.0 498.1,169.1 529.3,169.1 560.4,170.8 591.6,168.4 622.7,251.0 653.9,251.0 685.0,251.0 716.2,251.0 747.3,251.0 778.5,251.0 809.6,251.0 840.8,251.0 871.9,251.0 903.1,248.6 934.2,244.3 965.4,302.4 996.5,302.4 1027.7,302.4 1058.8,302.4 1090.0,302.4" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>lha-unpack</title></polyline>
 <path class="lead" d="M1093.0,302.4 L1104.0,326.5" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="326.5" x2="1124.0" y2="326.5" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="330.5">lha-unpack <tspan class="bold">-0.6%</tspan></text>
-<polyline class="k-blue" points="62.0,274.2 94.1,441.5 126.2,146.7 158.4,141.6 190.5,342.0 222.6,342.1 254.8,342.1 286.9,340.9 319.0,340.9 351.1,340.9 383.2,340.9 415.4,340.9 447.5,340.9 479.6,340.9 511.8,340.4 543.9,340.4 576.0,340.4 608.1,340.3 640.2,342.0 672.4,342.0 704.5,342.0 736.6,342.0 768.8,342.0 800.9,342.0 833.0,342.0 865.1,342.0 897.2,342.0 929.4,339.9 961.5,354.0 993.6,448.7 1025.8,448.7 1057.9,448.7 1090.0,448.7" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>zlib-deflate</title></polyline>
+<polyline class="k-blue" points="62.0,274.2 93.2,441.5 124.3,146.7 155.5,141.6 186.6,342.0 217.8,342.1 248.9,342.1 280.1,340.9 311.2,340.9 342.4,340.9 373.5,340.9 404.7,340.9 435.8,340.9 467.0,340.9 498.1,340.4 529.3,340.4 560.4,340.4 591.6,340.3 622.7,342.0 653.9,342.0 685.0,342.0 716.2,342.0 747.3,342.0 778.5,342.0 809.6,342.0 840.8,342.0 871.9,342.0 903.1,339.9 934.2,354.0 965.4,448.7 996.5,448.7 1027.7,448.7 1058.8,448.7 1090.0,448.7" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>zlib-deflate</title></polyline>
 <path class="lead" d="M1093.0,448.7 L1104.0,459.6" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="459.6" x2="1124.0" y2="459.6" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="463.6">zlib-deflate <tspan class="bold">-5.5%</tspan></text>
-<polyline class="k-blue" points="62.0,274.2 94.1,274.7 126.2,278.0 158.4,342.4 190.5,342.7 222.6,390.9 254.8,390.8 286.9,439.4 319.0,439.5 351.1,439.5 383.2,439.4 415.4,439.4 447.5,439.4 479.6,439.4 511.8,439.6 543.9,439.6 576.0,439.6 608.1,439.6 640.2,439.5 672.4,439.5 704.5,439.5 736.6,439.5 768.8,439.5 800.9,439.5 833.0,439.5 865.1,439.5 897.2,439.5 929.4,439.7 961.5,459.3 993.6,459.5 1025.8,459.5 1057.9,459.5 1090.0,459.5" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>zlib-inflate</title></polyline>
+<polyline class="k-blue" points="62.0,274.2 93.2,274.7 124.3,278.0 155.5,342.4 186.6,342.7 217.8,390.9 248.9,390.8 280.1,439.4 311.2,439.5 342.4,439.5 373.5,439.4 404.7,439.4 435.8,439.4 467.0,439.4 498.1,439.6 529.3,439.6 560.4,439.6 591.6,439.6 622.7,439.5 653.9,439.5 685.0,439.5 716.2,439.5 747.3,439.5 778.5,439.5 809.6,439.5 840.8,439.5 871.9,439.5 903.1,439.7 934.2,459.3 965.4,459.5 996.5,459.5 1027.7,459.5 1058.8,459.5 1090.0,459.5" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>zlib-inflate</title></polyline>
 <path class="lead" d="M1093.0,459.5 L1104.0,501.6" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="501.6" x2="1124.0" y2="501.6" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="505.6">zlib-inflate <tspan class="bold">-6.3%</tspan></text>
-<polyline class="k-blue" points="62.0,274.2 94.1,282.4 126.2,357.8 158.4,350.3 190.5,356.6 222.6,358.2 254.8,358.3 286.9,359.6 319.0,358.7 351.1,358.7 383.2,358.7 415.4,358.7 447.5,358.7 479.6,358.7 511.8,359.1 543.9,359.1 576.0,359.8 608.1,359.3 640.2,359.9 672.4,359.9 704.5,359.9 736.6,359.9 768.8,359.9 800.9,359.9 833.0,359.9 865.1,359.9 897.2,359.9 929.4,359.2 961.5,320.3 993.6,284.5 1025.8,284.5 1057.9,284.5 1090.0,284.5" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>png-encode</title></polyline>
+<polyline class="k-blue" points="62.0,274.2 93.2,282.4 124.3,357.8 155.5,350.3 186.6,356.6 217.8,358.2 248.9,358.3 280.1,359.6 311.2,358.7 342.4,358.7 373.5,358.7 404.7,358.7 435.8,358.7 467.0,358.7 498.1,359.1 529.3,359.1 560.4,359.8 591.6,359.3 622.7,359.9 653.9,359.9 685.0,359.9 716.2,359.9 747.3,359.9 778.5,359.9 809.6,359.9 840.8,359.9 871.9,359.9 903.1,359.2 934.2,320.3 965.4,284.5 996.5,284.5 1027.7,284.5 1058.8,284.5 1090.0,284.5" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>png-encode</title></polyline>
 <path class="lead" d="M1093.0,284.5 L1104.0,284.5" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="284.5" x2="1124.0" y2="284.5" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="288.5">png-encode <tspan class="bold">-0.2%</tspan></text>
-<polyline class="k-blue" points="62.0,274.2 94.1,285.3 126.2,282.7 158.4,281.8 190.5,267.6 222.6,314.6 254.8,316.8 286.9,328.9 319.0,325.5 351.1,325.5 383.2,325.4 415.4,325.4 447.5,325.4 479.6,325.4 511.8,328.4 543.9,328.4 576.0,316.8 608.1,311.6 640.2,315.7 672.4,315.7 704.5,315.7 736.6,315.7 768.8,315.7 800.9,315.7 833.0,315.7 865.1,315.7 897.2,315.7 929.4,326.8 961.5,301.1 993.6,306.9 1025.8,306.9 1057.9,306.9 1090.0,306.9" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>png-decode</title></polyline>
+<polyline class="k-blue" points="62.0,274.2 93.2,285.3 124.3,282.7 155.5,281.8 186.6,267.6 217.8,314.6 248.9,316.8 280.1,328.9 311.2,325.5 342.4,325.5 373.5,325.4 404.7,325.4 435.8,325.4 467.0,325.4 498.1,328.4 529.3,328.4 560.4,316.8 591.6,311.6 622.7,315.7 653.9,315.7 685.0,315.7 716.2,315.7 747.3,315.7 778.5,315.7 809.6,315.7 840.8,315.7 871.9,315.7 903.1,326.8 934.2,301.1 965.4,306.9 996.5,306.9 1027.7,306.9 1058.8,306.9 1090.0,306.9" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>png-decode</title></polyline>
 <path class="lead" d="M1093.0,306.9 L1104.0,340.5" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="340.5" x2="1124.0" y2="340.5" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="344.5">png-decode <tspan class="bold">-0.6%</tspan></text>
-<polyline class="k-green" points="62.0,274.2 94.1,274.2 126.2,494.7 158.4,481.9 190.5,481.9 222.6,489.7 254.8,489.7 286.9,489.7 319.0,489.7 351.1,489.7 383.2,489.7 415.4,489.7 447.5,489.7 479.6,489.7 511.8,489.7 543.9,489.7 576.0,489.7 608.1,489.7 640.2,495.1 672.4,495.1 704.5,495.1 736.6,495.1 768.8,495.1 800.9,495.1 833.0,495.1 865.1,495.1 897.2,495.1 929.4,495.1 961.5,488.8 993.6,419.2 1025.8,419.2 1057.9,419.2 1090.0,419.2" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>scene-2d</title></polyline>
+<polyline class="k-green" points="62.0,274.2 93.2,274.2 124.3,494.7 155.5,481.9 186.6,481.9 217.8,489.7 248.9,489.7 280.1,489.7 311.2,489.7 342.4,489.7 373.5,489.7 404.7,489.7 435.8,489.7 467.0,489.7 498.1,489.7 529.3,489.7 560.4,489.7 591.6,489.7 622.7,495.1 653.9,495.1 685.0,495.1 716.2,495.1 747.3,495.1 778.5,495.1 809.6,495.1 840.8,495.1 871.9,495.1 903.1,495.1 934.2,488.8 965.4,419.2 996.5,419.2 1027.7,419.2 1058.8,419.2 1090.0,419.2" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>scene-2d</title></polyline>
 <path class="lead" d="M1093.0,419.2 L1104.0,420.6" fill="none"/>
 <line class="k-green" x1="1106.0" y1="420.6" x2="1124.0" y2="420.6" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="424.6">scene-2d <tspan class="bold">-3.6%</tspan></text>
-<polyline class="k-green" points="62.0,274.2 94.1,250.9 126.2,254.4 158.4,279.8 190.5,279.8 222.6,277.0 254.8,277.0 286.9,277.0 319.0,277.0 351.1,277.0 383.2,277.0 415.4,277.0 447.5,277.0 479.6,277.0 511.8,277.0 543.9,277.0 576.0,277.0 608.1,277.0 640.2,275.8 672.4,275.8 704.5,275.8 736.6,275.8 768.8,275.8 800.9,275.8 833.0,275.8 865.1,275.8 897.2,275.8 929.4,275.8 961.5,228.7 993.6,226.3 1025.8,226.3 1057.9,226.3 1090.0,226.3" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>quantize-floyd</title></polyline>
+<polyline class="k-green" points="62.0,274.2 93.2,250.9 124.3,254.4 155.5,279.8 186.6,279.8 217.8,277.0 248.9,277.0 280.1,277.0 311.2,277.0 342.4,277.0 373.5,277.0 404.7,277.0 435.8,277.0 467.0,277.0 498.1,277.0 529.3,277.0 560.4,277.0 591.6,277.0 622.7,275.8 653.9,275.8 685.0,275.8 716.2,275.8 747.3,275.8 778.5,275.8 809.6,275.8 840.8,275.8 871.9,275.8 903.1,275.8 934.2,228.7 965.4,226.3 996.5,226.3 1027.7,226.3 1058.8,226.3 1090.0,226.3" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>quantize-floyd</title></polyline>
 <path class="lead" d="M1093.0,226.3 L1104.0,226.3" fill="none"/>
 <line class="k-green" x1="1106.0" y1="226.3" x2="1124.0" y2="226.3" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="230.3">quantize-floyd <tspan class="bold">+0.9%</tspan></text>
-<polyline class="k-green" points="62.0,274.2 94.1,274.4 126.2,432.9 158.4,425.7 190.5,421.0 222.6,422.7 254.8,424.2 286.9,439.7 319.0,439.6 351.1,439.6 383.2,440.4 415.4,440.4 447.5,440.4 479.6,440.4 511.8,440.8 543.9,440.8 576.0,439.8 608.1,439.7 640.2,439.3 672.4,439.3 704.5,439.3 736.6,439.3 768.8,439.3 800.9,439.3 833.0,439.3 865.1,439.3 897.2,439.3 929.4,441.9 961.5,437.9 993.6,285.2 1025.8,285.2 1057.9,285.2 1090.0,285.2" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>ftgrays</title></polyline>
+<polyline class="k-green" points="62.0,274.2 93.2,274.4 124.3,432.9 155.5,425.7 186.6,421.0 217.8,422.7 248.9,424.2 280.1,439.7 311.2,439.6 342.4,439.6 373.5,440.4 404.7,440.4 435.8,440.4 467.0,440.4 498.1,440.8 529.3,440.8 560.4,439.8 591.6,439.7 622.7,439.3 653.9,439.3 685.0,439.3 716.2,439.3 747.3,439.3 778.5,439.3 809.6,439.3 840.8,439.3 871.9,439.3 903.1,441.9 934.2,437.9 965.4,285.2 996.5,285.2 1027.7,285.2 1058.8,285.2 1090.0,285.2" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>ftgrays</title></polyline>
 <path class="lead" d="M1093.0,285.2 L1104.0,312.5" fill="none"/>
 <line class="k-green" x1="1106.0" y1="312.5" x2="1124.0" y2="312.5" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="316.5">ftgrays <tspan class="bold">-0.2%</tspan></text>
-<polyline class="k-green" points="62.0,274.2 94.1,274.5 126.2,287.2 158.4,287.1 190.5,285.7 222.6,289.8 254.8,289.4 286.9,287.1 319.0,288.2 351.1,288.2 383.2,288.4 415.4,288.4 447.5,288.4 479.6,288.4 511.8,285.9 543.9,285.9 576.0,285.7 608.1,287.1 640.2,286.6 672.4,286.6 704.5,286.6 736.6,286.6 768.8,286.6 800.9,286.6 833.0,286.6 865.1,286.6 897.2,286.6 929.4,276.4 961.5,284.7 993.6,284.8 1025.8,284.8 1057.9,284.8 1090.0,284.8" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>wipeout-tris</title></polyline>
+<polyline class="k-green" points="62.0,274.2 93.2,274.5 124.3,287.2 155.5,287.1 186.6,285.7 217.8,289.8 248.9,289.4 280.1,287.1 311.2,288.2 342.4,288.2 373.5,288.4 404.7,288.4 435.8,288.4 467.0,288.4 498.1,285.9 529.3,285.9 560.4,285.7 591.6,287.1 622.7,286.6 653.9,286.6 685.0,286.6 716.2,286.6 747.3,286.6 778.5,286.6 809.6,286.6 840.8,286.6 871.9,286.6 903.1,276.4 934.2,284.7 965.4,284.8 996.5,284.8 1027.7,284.8 1058.8,284.8 1090.0,284.8" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>wipeout-tris</title></polyline>
 <path class="lead" d="M1093.0,284.8 L1104.0,298.5" fill="none"/>
 <line class="k-green" x1="1106.0" y1="298.5" x2="1124.0" y2="298.5" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="302.5">wipeout-tris <tspan class="bold">-0.2%</tspan></text>
-<polyline class="k-green" points="62.0,274.2 94.1,306.8 126.2,579.7 158.4,580.2 190.5,580.2 222.6,580.2 254.8,580.2 286.9,580.2 319.0,580.2 351.1,580.2 383.2,580.2 415.4,580.2 447.5,580.2 479.6,580.2 511.8,580.2 543.9,580.2 576.0,580.2 608.1,580.2 640.2,580.2 672.4,580.2 704.5,580.2 736.6,580.2 768.8,580.2 800.9,580.2 833.0,580.2 865.1,580.2 897.2,580.2 929.4,580.2 961.5,577.3 993.6,577.3 1025.8,577.3 1057.9,577.3 1090.0,577.3" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>nfs3-project</title></polyline>
+<polyline class="k-green" points="62.0,274.2 93.2,306.8 124.3,579.7 155.5,580.2 186.6,580.2 217.8,580.2 248.9,580.2 280.1,580.2 311.2,580.2 342.4,580.2 373.5,580.2 404.7,580.2 435.8,580.2 467.0,580.2 498.1,580.2 529.3,580.2 560.4,580.2 591.6,580.2 622.7,580.2 653.9,580.2 685.0,580.2 716.2,580.2 747.3,580.2 778.5,580.2 809.6,580.2 840.8,580.2 871.9,580.2 903.1,580.2 934.2,577.3 965.4,577.3 996.5,577.3 1027.7,577.3 1058.8,577.3 1090.0,577.3" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>nfs3-project</title></polyline>
 <path class="lead" d="M1093.0,577.3 L1104.0,577.3" fill="none"/>
 <line class="k-green" x1="1106.0" y1="577.3" x2="1124.0" y2="577.3" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="581.3">nfs3-project <tspan class="bold">-31.8%</tspan></text>
-<polyline class="k-green" points="62.0,274.2 94.1,302.3 126.2,135.8 158.4,243.5 190.5,221.8 222.6,240.3 254.8,180.1 286.9,227.9 319.0,228.4 351.1,228.4 383.2,190.1 415.4,190.1 447.5,190.1 479.6,190.1 511.8,252.4 543.9,252.4 576.0,246.6 608.1,236.0 640.2,246.6 672.4,246.6 704.5,246.6 736.6,246.6 768.8,246.6 800.9,246.6 833.0,246.6 865.1,246.6 897.2,246.6 929.4,252.8 961.5,326.3 993.6,383.4 1025.8,383.4 1057.9,383.4 1090.0,383.4" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>nfs3-clip</title></polyline>
+<polyline class="k-green" points="62.0,274.2 93.2,302.3 124.3,135.8 155.5,243.5 186.6,221.8 217.8,240.3 248.9,180.1 280.1,227.9 311.2,228.4 342.4,228.4 373.5,190.1 404.7,190.1 435.8,190.1 467.0,190.1 498.1,252.4 529.3,252.4 560.4,246.6 591.6,236.0 622.7,246.6 653.9,246.6 685.0,246.6 716.2,246.6 747.3,246.6 778.5,246.6 809.6,246.6 840.8,246.6 871.9,246.6 903.1,252.8 934.2,326.3 965.4,383.4 996.5,383.4 1027.7,383.4 1058.8,383.4 1090.0,383.4" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>nfs3-clip</title></polyline>
 <path class="lead" d="M1093.0,383.4 L1104.0,383.4" fill="none"/>
 <line class="k-green" x1="1106.0" y1="383.4" x2="1124.0" y2="383.4" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="387.4">nfs3-clip <tspan class="bold">-2.2%</tspan></text>
-<polyline class="k-amber" points="62.0,274.2 94.1,212.3 126.2,212.3 158.4,478.0 190.5,478.0 222.6,478.0 254.8,478.0 286.9,478.0 319.0,478.0 351.1,478.0 383.2,478.0 415.4,478.0 447.5,478.0 479.6,478.0 511.8,478.0 543.9,478.0 576.0,478.0 608.1,478.0 640.2,478.0 672.4,478.0 704.5,478.0 736.6,478.0 768.8,478.0 800.9,478.0 833.0,478.0 865.1,478.0 897.2,478.0 929.4,478.0 961.5,561.5 993.6,561.5 1025.8,561.5 1057.9,561.5 1090.0,561.5" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>sha512</title></polyline>
+<polyline class="k-amber" points="62.0,274.2 93.2,212.3 124.3,212.3 155.5,478.0 186.6,478.0 217.8,478.0 248.9,478.0 280.1,478.0 311.2,478.0 342.4,478.0 373.5,478.0 404.7,478.0 435.8,478.0 467.0,478.0 498.1,478.0 529.3,478.0 560.4,478.0 591.6,478.0 622.7,478.0 653.9,478.0 685.0,478.0 716.2,478.0 747.3,478.0 778.5,478.0 809.6,478.0 840.8,478.0 871.9,478.0 903.1,478.0 934.2,561.5 965.4,561.5 996.5,561.5 1027.7,561.5 1058.8,561.5 1090.0,561.5" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>sha512</title></polyline>
 <path class="lead" d="M1093.0,561.5 L1104.0,561.5" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="561.5" x2="1124.0" y2="561.5" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="565.5">sha512 <tspan class="bold">-25.6%</tspan></text>
-<polyline class="k-amber" points="62.0,274.2 94.1,274.7 126.2,273.7 158.4,499.0 190.5,429.9 222.6,429.8 254.8,429.4 286.9,429.4 319.0,429.9 351.1,429.9 383.2,429.5 415.4,429.5 447.5,429.5 479.6,429.5 511.8,429.5 543.9,429.5 576.0,429.6 608.1,429.8 640.2,429.3 672.4,429.3 704.5,429.3 736.6,429.3 768.8,429.3 800.9,429.3 833.0,429.3 865.1,429.3 897.2,429.3 929.4,430.2 961.5,448.8 993.6,448.8 1025.8,448.8 1057.9,448.8 1090.0,448.8" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>aesgcm</title></polyline>
+<polyline class="k-amber" points="62.0,274.2 93.2,274.7 124.3,273.7 155.5,499.0 186.6,429.9 217.8,429.8 248.9,429.4 280.1,429.4 311.2,429.9 342.4,429.9 373.5,429.5 404.7,429.5 435.8,429.5 467.0,429.5 498.1,429.5 529.3,429.5 560.4,429.6 591.6,429.8 622.7,429.3 653.9,429.3 685.0,429.3 716.2,429.3 747.3,429.3 778.5,429.3 809.6,429.3 840.8,429.3 871.9,429.3 903.1,430.2 934.2,448.8 965.4,448.8 996.5,448.8 1027.7,448.8 1058.8,448.8 1090.0,448.8" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>aesgcm</title></polyline>
 <path class="lead" d="M1093.0,448.8 L1104.0,473.6" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="473.6" x2="1124.0" y2="473.6" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="477.6">aesgcm <tspan class="bold">-5.5%</tspan></text>
-<polyline class="k-amber" points="62.0,274.2 94.1,274.1 126.2,339.6 158.4,359.3 190.5,359.4 222.6,374.0 254.8,374.0 286.9,373.9 319.0,374.0 351.1,374.0 383.2,374.0 415.4,374.0 447.5,374.0 479.6,374.0 511.8,373.9 543.9,373.9 576.0,373.9 608.1,373.9 640.2,374.7 672.4,374.7 704.5,374.7 736.6,374.7 768.8,374.7 800.9,374.7 833.0,374.7 865.1,374.7 897.2,374.7 929.4,374.6 961.5,456.9 993.6,445.6 1025.8,445.6 1057.9,445.6 1090.0,445.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>chacha20poly1305</title></polyline>
+<polyline class="k-amber" points="62.0,274.2 93.2,274.1 124.3,339.6 155.5,359.3 186.6,359.4 217.8,374.0 248.9,374.0 280.1,373.9 311.2,374.0 342.4,374.0 373.5,374.0 404.7,374.0 435.8,374.0 467.0,374.0 498.1,373.9 529.3,373.9 560.4,373.9 591.6,373.9 622.7,374.7 653.9,374.7 685.0,374.7 716.2,374.7 747.3,374.7 778.5,374.7 809.6,374.7 840.8,374.7 871.9,374.7 903.1,374.6 934.2,456.9 965.4,445.6 996.5,445.6 1027.7,445.6 1058.8,445.6 1090.0,445.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>chacha20poly1305</title></polyline>
 <path class="lead" d="M1093.0,445.6 L1104.0,445.6" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="445.6" x2="1124.0" y2="445.6" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="449.6">chacha20poly1305 <tspan class="bold">-5.2%</tspan></text>
-<polyline class="k-amber" points="62.0,274.2 94.1,274.2 126.2,264.1 158.4,372.8 190.5,372.8 222.6,372.8 254.8,372.8 286.9,372.4 319.0,372.3 351.1,372.3 383.2,372.4 415.4,372.4 447.5,372.4 479.6,372.4 511.8,372.4 543.9,372.4 576.0,372.3 608.1,372.3 640.2,372.3 672.4,372.3 704.5,372.3 736.6,372.3 768.8,372.3 800.9,372.3 833.0,372.3 865.1,372.3 897.2,372.3 929.4,372.2 961.5,348.7 993.6,356.1 1025.8,356.1 1057.9,356.1 1090.0,356.1" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>x25519</title></polyline>
+<polyline class="k-amber" points="62.0,274.2 93.2,274.2 124.3,264.1 155.5,372.8 186.6,372.8 217.8,372.8 248.9,372.8 280.1,372.4 311.2,372.3 342.4,372.3 373.5,372.4 404.7,372.4 435.8,372.4 467.0,372.4 498.1,372.4 529.3,372.4 560.4,372.3 591.6,372.3 622.7,372.3 653.9,372.3 685.0,372.3 716.2,372.3 747.3,372.3 778.5,372.3 809.6,372.3 840.8,372.3 871.9,372.3 903.1,372.2 934.2,348.7 965.4,356.1 996.5,356.1 1027.7,356.1 1058.8,356.1 1090.0,356.1" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>x25519</title></polyline>
 <path class="lead" d="M1093.0,356.1 L1104.0,368.5" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="368.5" x2="1124.0" y2="368.5" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="372.5">x25519 <tspan class="bold">-1.5%</tspan></text>
-<polyline class="k-violet" points="62.0,274.2 94.1,261.6 126.2,489.8 158.4,492.0 190.5,473.6 222.6,483.2 254.8,474.6 286.9,480.4 319.0,474.3 351.1,474.3 383.2,474.3 415.4,474.3 447.5,474.3 479.6,474.3 511.8,475.4 543.9,475.4 576.0,465.7 608.1,467.1 640.2,460.7 672.4,460.7 704.5,460.7 736.6,460.7 768.8,460.7 800.9,460.7 833.0,460.7 865.1,460.7 897.2,460.7 929.4,467.2 961.5,455.4 993.6,307.7 1025.8,307.7 1057.9,307.7 1090.0,307.7" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>json-parse</title></polyline>
+<polyline class="k-violet" points="62.0,274.2 93.2,261.6 124.3,489.8 155.5,492.0 186.6,473.6 217.8,483.2 248.9,474.6 280.1,480.4 311.2,474.3 342.4,474.3 373.5,474.3 404.7,474.3 435.8,474.3 467.0,474.3 498.1,475.4 529.3,475.4 560.4,465.7 591.6,467.1 622.7,460.7 653.9,460.7 685.0,460.7 716.2,460.7 747.3,460.7 778.5,460.7 809.6,460.7 840.8,460.7 871.9,460.7 903.1,467.2 934.2,455.4 965.4,307.7 996.5,307.7 1027.7,307.7 1058.8,307.7 1090.0,307.7" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>json-parse</title></polyline>
 <path class="lead" d="M1093.0,307.7 L1104.0,354.5" fill="none"/>
 <line class="k-violet" x1="1106.0" y1="354.5" x2="1124.0" y2="354.5" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="358.5">json-parse <tspan class="bold">-0.7%</tspan></text>
-<polyline class="k-violet" points="62.0,274.2 94.1,264.7 126.2,457.0 158.4,444.4 190.5,437.0 222.6,431.3 254.8,443.6 286.9,443.7 319.0,433.5 351.1,433.5 383.2,430.5 415.4,430.5 447.5,430.5 479.6,430.5 511.8,432.9 543.9,432.9 576.0,436.6 608.1,450.0 640.2,456.7 672.4,456.7 704.5,456.7 736.6,456.7 768.8,456.7 800.9,456.7 833.0,456.7 865.1,456.7 897.2,456.7 929.4,489.4 961.5,476.9 993.6,406.6 1025.8,406.6 1057.9,406.6 1090.0,406.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>json-print</title></polyline>
+<polyline class="k-violet" points="62.0,274.2 93.2,264.7 124.3,457.0 155.5,444.4 186.6,437.0 217.8,431.3 248.9,443.6 280.1,443.7 311.2,433.5 342.4,433.5 373.5,430.5 404.7,430.5 435.8,430.5 467.0,430.5 498.1,432.9 529.3,432.9 560.4,436.6 591.6,450.0 622.7,456.7 653.9,456.7 685.0,456.7 716.2,456.7 747.3,456.7 778.5,456.7 809.6,456.7 840.8,456.7 871.9,456.7 903.1,489.4 934.2,476.9 965.4,406.6 996.5,406.6 1027.7,406.6 1058.8,406.6 1090.0,406.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>json-print</title></polyline>
 <path class="lead" d="M1093.0,406.6 L1104.0,406.6" fill="none"/>
 <line class="k-violet" x1="1106.0" y1="406.6" x2="1124.0" y2="406.6" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="410.6">json-print <tspan class="bold">-3.1%</tspan></text>
-<polyline class="k-ink" points="62.0,274.2 94.1,289.6 126.2,429.6 158.4,449.8 190.5,445.3 222.6,449.6 254.8,448.7 286.9,452.2 319.0,451.2 351.1,451.2 383.2,450.7 415.4,450.7 447.5,450.7 479.6,450.7 511.8,449.9 543.9,449.9 576.0,449.4 608.1,449.6 640.2,451.7 672.4,451.7 704.5,451.7 736.6,451.7 768.8,451.7 800.9,451.7 833.0,451.7 865.1,451.7 897.2,451.7 929.4,454.8 961.5,467.5 993.6,456.9 1025.8,456.9 1057.9,456.9 1090.0,456.9" fill="none" stroke-width="3" stroke-linejoin="round"><title>geomean</title></polyline>
+<polyline class="k-ink" points="62.0,274.2 93.2,289.6 124.3,429.6 155.5,449.8 186.6,445.3 217.8,449.6 248.9,448.7 280.1,452.2 311.2,451.2 342.4,451.2 373.5,450.7 404.7,450.7 435.8,450.7 467.0,450.7 498.1,449.9 529.3,449.9 560.4,449.4 591.6,449.6 622.7,451.7 653.9,451.7 685.0,451.7 716.2,451.7 747.3,451.7 778.5,451.7 809.6,451.7 840.8,451.7 871.9,451.7 903.1,454.8 934.2,467.5 965.4,456.9 996.5,456.9 1027.7,456.9 1058.8,456.9 1090.0,456.9" fill="none" stroke-width="3" stroke-linejoin="round"><title>geomean</title></polyline>
 <path class="lead" d="M1093.0,456.9 L1104.0,487.6" fill="none"/>
 <line class="k-ink" x1="1106.0" y1="487.6" x2="1124.0" y2="487.6" stroke-width="3"/>
 <text class="t bold" x="1130.0" y="491.6">geomean <tspan class="bold">-6.1%</tspan></text>
 <text class="t bold" x="16" y="708">Time of each memory and C library benchmark <tspan class="muted">(change from rc27, less is better)</tspan></text>
-<rect class="open" x="1057.9" y="722" width="32.1" height="280"/>
-<text class="t muted small" x="1051.9" y="716" text-anchor="end">merged PRs</text>
-<text class="t muted small" x="1063.9" y="716" text-anchor="start">open PRs</text>
+<rect class="open" x="1027.7" y="722" width="62.3" height="280"/>
+<text class="t muted small" x="1021.7" y="716" text-anchor="end">merged PRs</text>
+<text class="t muted small" x="1033.7" y="716" text-anchor="start">open PRs</text>
 <line class="grid" x1="62" y1="983.0" x2="1090.0" y2="983.0"/>
 <text class="t muted" x="54" y="987.0" text-anchor="end">-16%</text>
 <line class="grid" x1="62" y1="960.9" x2="1090.0" y2="960.9"/>
@@ -166,79 +167,80 @@
 <line class="grid" x1="62" y1="739.7" x2="1090.0" y2="739.7"/>
 <text class="t muted" x="54" y="743.7" text-anchor="end">+32%</text>
 <text class="t muted small" text-anchor="end" transform="translate(66.0,1016) rotate(-50)">rc27</text>
-<text class="t muted small" text-anchor="end" transform="translate(98.1,1016) rotate(-50)">#264 dbra</text>
-<text class="t muted small" text-anchor="end" transform="translate(130.2,1016) rotate(-50)">#264 inline</text>
-<text class="t muted small" text-anchor="end" transform="translate(162.4,1016) rotate(-50)">#264 regrename</text>
-<text class="t muted small" text-anchor="end" transform="translate(194.5,1016) rotate(-50)">#264 pre</text>
-<text class="t muted small" text-anchor="end" transform="translate(226.6,1016) rotate(-50)">#264 autoinc</text>
-<text class="t muted small" text-anchor="end" transform="translate(258.8,1016) rotate(-50)">#271</text>
-<text class="t muted small" text-anchor="end" transform="translate(290.9,1016) rotate(-50)">#266</text>
-<text class="t muted small" text-anchor="end" transform="translate(323.0,1016) rotate(-50)">newlib#68</text>
-<text class="t muted small" text-anchor="end" transform="translate(355.1,1016) rotate(-50)">#274</text>
-<text class="t muted small" text-anchor="end" transform="translate(387.2,1016) rotate(-50)">newlib#70</text>
-<text class="t muted small" text-anchor="end" transform="translate(419.4,1016) rotate(-50)">#277</text>
-<text class="t muted small" text-anchor="end" transform="translate(451.5,1016) rotate(-50)">newlib#72</text>
-<text class="t muted small" text-anchor="end" transform="translate(483.6,1016) rotate(-50)">#276</text>
-<text class="t muted small" text-anchor="end" transform="translate(515.8,1016) rotate(-50)">#282</text>
-<text class="t muted small" text-anchor="end" transform="translate(547.9,1016) rotate(-50)">#279</text>
-<text class="t muted small" text-anchor="end" transform="translate(580.0,1016) rotate(-50)">newlib#73</text>
-<text class="t muted small" text-anchor="end" transform="translate(612.1,1016) rotate(-50)">newlib#76</text>
-<text class="t muted small" text-anchor="end" transform="translate(644.2,1016) rotate(-50)">#285</text>
-<text class="t muted small" text-anchor="end" transform="translate(676.4,1016) rotate(-50)">#287</text>
-<text class="t muted small" text-anchor="end" transform="translate(708.5,1016) rotate(-50)">#283</text>
-<text class="t muted small" text-anchor="end" transform="translate(740.6,1016) rotate(-50)">#288</text>
-<text class="t muted small" text-anchor="end" transform="translate(772.8,1016) rotate(-50)">#294</text>
-<text class="t muted small" text-anchor="end" transform="translate(804.9,1016) rotate(-50)">#295</text>
-<text class="t muted small" text-anchor="end" transform="translate(837.0,1016) rotate(-50)">#296</text>
-<text class="t muted small" text-anchor="end" transform="translate(869.1,1016) rotate(-50)">#284</text>
-<text class="t muted small" text-anchor="end" transform="translate(901.2,1016) rotate(-50)">#298</text>
-<text class="t muted small" text-anchor="end" transform="translate(933.4,1016) rotate(-50)">#305</text>
-<text class="t muted small" text-anchor="end" transform="translate(965.5,1016) rotate(-50)">#291</text>
-<text class="t muted small" text-anchor="end" transform="translate(997.6,1016) rotate(-50)">#306</text>
-<text class="t muted small" text-anchor="end" transform="translate(1029.8,1016) rotate(-50)">#289</text>
-<text class="t muted small" text-anchor="end" transform="translate(1061.9,1016) rotate(-50)">newlib#78</text>
-<text class="t muted small" text-anchor="end" transform="translate(1094.0,1016) rotate(-50)">#292</text>
-<polyline class="k-orange" points="62.0,872.4 94.1,806.6 126.2,872.4 158.4,832.5 190.5,801.7 222.6,832.5 254.8,801.7 286.9,832.5 319.0,832.5 351.1,832.5 383.2,832.5 415.4,832.5 447.5,832.5 479.6,832.5 511.8,832.5 543.9,832.5 576.0,832.5 608.1,832.5 640.2,832.5 672.4,832.5 704.5,832.5 736.6,832.5 768.8,832.5 800.9,832.5 833.0,832.5 865.1,832.5 897.2,832.5 929.4,950.0 961.5,968.2 993.6,968.2 1025.8,968.2 1057.9,968.2 1090.0,968.2" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>dhrystone</title></polyline>
+<text class="t muted small" text-anchor="end" transform="translate(97.2,1016) rotate(-50)">#264 dbra</text>
+<text class="t muted small" text-anchor="end" transform="translate(128.3,1016) rotate(-50)">#264 inline</text>
+<text class="t muted small" text-anchor="end" transform="translate(159.5,1016) rotate(-50)">#264 regrename</text>
+<text class="t muted small" text-anchor="end" transform="translate(190.6,1016) rotate(-50)">#264 pre</text>
+<text class="t muted small" text-anchor="end" transform="translate(221.8,1016) rotate(-50)">#264 autoinc</text>
+<text class="t muted small" text-anchor="end" transform="translate(252.9,1016) rotate(-50)">#271</text>
+<text class="t muted small" text-anchor="end" transform="translate(284.1,1016) rotate(-50)">#266</text>
+<text class="t muted small" text-anchor="end" transform="translate(315.2,1016) rotate(-50)">newlib#68</text>
+<text class="t muted small" text-anchor="end" transform="translate(346.4,1016) rotate(-50)">#274</text>
+<text class="t muted small" text-anchor="end" transform="translate(377.5,1016) rotate(-50)">newlib#70</text>
+<text class="t muted small" text-anchor="end" transform="translate(408.7,1016) rotate(-50)">#277</text>
+<text class="t muted small" text-anchor="end" transform="translate(439.8,1016) rotate(-50)">newlib#72</text>
+<text class="t muted small" text-anchor="end" transform="translate(471.0,1016) rotate(-50)">#276</text>
+<text class="t muted small" text-anchor="end" transform="translate(502.1,1016) rotate(-50)">#282</text>
+<text class="t muted small" text-anchor="end" transform="translate(533.3,1016) rotate(-50)">#279</text>
+<text class="t muted small" text-anchor="end" transform="translate(564.4,1016) rotate(-50)">newlib#73</text>
+<text class="t muted small" text-anchor="end" transform="translate(595.6,1016) rotate(-50)">newlib#76</text>
+<text class="t muted small" text-anchor="end" transform="translate(626.7,1016) rotate(-50)">#285</text>
+<text class="t muted small" text-anchor="end" transform="translate(657.9,1016) rotate(-50)">#287</text>
+<text class="t muted small" text-anchor="end" transform="translate(689.0,1016) rotate(-50)">#283</text>
+<text class="t muted small" text-anchor="end" transform="translate(720.2,1016) rotate(-50)">#288</text>
+<text class="t muted small" text-anchor="end" transform="translate(751.3,1016) rotate(-50)">#294</text>
+<text class="t muted small" text-anchor="end" transform="translate(782.5,1016) rotate(-50)">#295</text>
+<text class="t muted small" text-anchor="end" transform="translate(813.6,1016) rotate(-50)">#296</text>
+<text class="t muted small" text-anchor="end" transform="translate(844.8,1016) rotate(-50)">#284</text>
+<text class="t muted small" text-anchor="end" transform="translate(875.9,1016) rotate(-50)">#298</text>
+<text class="t muted small" text-anchor="end" transform="translate(907.1,1016) rotate(-50)">#305</text>
+<text class="t muted small" text-anchor="end" transform="translate(938.2,1016) rotate(-50)">#291</text>
+<text class="t muted small" text-anchor="end" transform="translate(969.4,1016) rotate(-50)">#306</text>
+<text class="t muted small" text-anchor="end" transform="translate(1000.5,1016) rotate(-50)">#289</text>
+<text class="t muted small" text-anchor="end" transform="translate(1031.7,1016) rotate(-50)">newlib#78</text>
+<text class="t muted small" text-anchor="end" transform="translate(1062.8,1016) rotate(-50)">#292</text>
+<text class="t muted small" text-anchor="end" transform="translate(1094.0,1016) rotate(-50)">#309</text>
+<polyline class="k-orange" points="62.0,872.4 93.2,806.6 124.3,872.4 155.5,832.5 186.6,801.7 217.8,832.5 248.9,801.7 280.1,832.5 311.2,832.5 342.4,832.5 373.5,832.5 404.7,832.5 435.8,832.5 467.0,832.5 498.1,832.5 529.3,832.5 560.4,832.5 591.6,832.5 622.7,832.5 653.9,832.5 685.0,832.5 716.2,832.5 747.3,832.5 778.5,832.5 809.6,832.5 840.8,832.5 871.9,832.5 903.1,950.0 934.2,968.2 965.4,968.2 996.5,968.2 1027.7,968.2 1058.8,968.2 1090.0,968.2" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>dhrystone</title></polyline>
 <path class="lead" d="M1093.0,968.2 L1104.0,974.0" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="974.0" x2="1124.0" y2="974.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="978.0">dhrystone <tspan class="bold">-10.0%</tspan></text>
-<polyline class="k-orange" points="62.0,872.4 94.1,878.3 126.2,878.3 158.4,878.3 190.5,878.3 222.6,878.3 254.8,878.3 286.9,878.3 319.0,878.3 351.1,878.3 383.2,878.3 415.4,878.3 447.5,878.3 479.6,878.3 511.8,878.3 543.9,878.3 576.0,878.3 608.1,878.3 640.2,878.3 672.4,878.3 704.5,878.3 736.6,878.3 768.8,878.3 800.9,878.3 833.0,878.3 865.1,878.3 897.2,878.3 929.4,878.3 961.5,878.3 993.6,878.3 1025.8,878.3 1057.9,878.3 1090.0,878.3" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memcpy-small</title></polyline>
+<polyline class="k-orange" points="62.0,872.4 93.2,878.3 124.3,878.3 155.5,878.3 186.6,878.3 217.8,878.3 248.9,878.3 280.1,878.3 311.2,878.3 342.4,878.3 373.5,878.3 404.7,878.3 435.8,878.3 467.0,878.3 498.1,878.3 529.3,878.3 560.4,878.3 591.6,878.3 622.7,878.3 653.9,878.3 685.0,878.3 716.2,878.3 747.3,878.3 778.5,878.3 809.6,878.3 840.8,878.3 871.9,878.3 903.1,878.3 934.2,878.3 965.4,878.3 996.5,878.3 1027.7,878.3 1058.8,878.3 1090.0,878.3" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memcpy-small</title></polyline>
 <path class="lead" d="M1093.0,878.3 L1104.0,913.0" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="913.0" x2="1124.0" y2="913.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="917.0">memcpy-small <tspan class="bold">-0.3%</tspan></text>
-<polyline class="k-orange" points="62.0,872.4 94.1,877.0 126.2,859.3 158.4,859.3 190.5,859.3 222.6,859.3 254.8,859.3 286.9,859.3 319.0,859.3 351.1,859.3 383.2,859.3 415.4,859.3 447.5,859.3 479.6,859.3 511.8,859.3 543.9,859.3 576.0,859.3 608.1,859.3 640.2,859.3 672.4,859.3 704.5,859.3 736.6,859.3 768.8,859.3 800.9,859.3 833.0,859.3 865.1,859.3 897.2,859.3 929.4,859.3 961.5,859.3 993.6,872.6 1025.8,872.6 1057.9,872.6 1090.0,872.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memcpy-large</title></polyline>
+<polyline class="k-orange" points="62.0,872.4 93.2,877.0 124.3,859.3 155.5,859.3 186.6,859.3 217.8,859.3 248.9,859.3 280.1,859.3 311.2,859.3 342.4,859.3 373.5,859.3 404.7,859.3 435.8,859.3 467.0,859.3 498.1,859.3 529.3,859.3 560.4,859.3 591.6,859.3 622.7,859.3 653.9,859.3 685.0,859.3 716.2,859.3 747.3,859.3 778.5,859.3 809.6,859.3 840.8,859.3 871.9,859.3 903.1,859.3 934.2,859.3 965.4,872.6 996.5,872.6 1027.7,872.6 1058.8,872.6 1090.0,872.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memcpy-large</title></polyline>
 <path class="lead" d="M1093.0,872.6 L1104.0,899.0" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="899.0" x2="1124.0" y2="899.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="903.0">memcpy-large <tspan class="bold">0</tspan></text>
-<polyline class="k-orange" points="62.0,872.4 94.1,872.4 126.2,872.4 158.4,872.4 190.5,872.4 222.6,872.4 254.8,872.4 286.9,872.4 319.0,872.4 351.1,872.4 383.2,872.4 415.4,872.4 447.5,872.4 479.6,872.4 511.8,872.4 543.9,872.4 576.0,872.4 608.1,872.4 640.2,858.8 672.4,858.8 704.5,858.8 736.6,858.8 768.8,858.8 800.9,858.8 833.0,858.8 865.1,858.8 897.2,858.8 929.4,858.8 961.5,858.8 993.6,858.8 1025.8,858.8 1057.9,858.8 1090.0,858.8" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memcpy-var-small</title></polyline>
+<polyline class="k-orange" points="62.0,872.4 93.2,872.4 124.3,872.4 155.5,872.4 186.6,872.4 217.8,872.4 248.9,872.4 280.1,872.4 311.2,872.4 342.4,872.4 373.5,872.4 404.7,872.4 435.8,872.4 467.0,872.4 498.1,872.4 529.3,872.4 560.4,872.4 591.6,872.4 622.7,858.8 653.9,858.8 685.0,858.8 716.2,858.8 747.3,858.8 778.5,858.8 809.6,858.8 840.8,858.8 871.9,858.8 903.1,858.8 934.2,858.8 965.4,858.8 996.5,858.8 1027.7,858.8 1058.8,858.8 1090.0,858.8" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memcpy-var-small</title></polyline>
 <path class="lead" d="M1093.0,858.8 L1104.0,871.0" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="871.0" x2="1124.0" y2="871.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="875.0">memcpy-var-small <tspan class="bold">+0.6%</tspan></text>
-<polyline class="k-orange" points="62.0,872.4 94.1,865.4 126.2,864.9 158.4,859.3 190.5,859.3 222.6,866.4 254.8,866.4 286.9,866.4 319.0,866.4 351.1,866.4 383.2,866.4 415.4,866.4 447.5,866.4 479.6,866.4 511.8,866.4 543.9,866.4 576.0,866.4 608.1,866.4 640.2,864.1 672.4,864.1 704.5,864.1 736.6,864.1 768.8,864.1 800.9,864.1 833.0,864.1 865.1,864.1 897.2,864.1 929.4,857.0 961.5,858.5 993.6,857.0 1025.8,857.0 1057.9,857.0 1090.0,857.0" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memcpy-var-large</title></polyline>
+<polyline class="k-orange" points="62.0,872.4 93.2,865.4 124.3,864.9 155.5,859.3 186.6,859.3 217.8,866.4 248.9,866.4 280.1,866.4 311.2,866.4 342.4,866.4 373.5,866.4 404.7,866.4 435.8,866.4 467.0,866.4 498.1,866.4 529.3,866.4 560.4,866.4 591.6,866.4 622.7,864.1 653.9,864.1 685.0,864.1 716.2,864.1 747.3,864.1 778.5,864.1 809.6,864.1 840.8,864.1 871.9,864.1 903.1,857.0 934.2,858.5 965.4,857.0 996.5,857.0 1027.7,857.0 1058.8,857.0 1090.0,857.0" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memcpy-var-large</title></polyline>
 <path class="lead" d="M1093.0,857.0 L1104.0,857.0" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="857.0" x2="1124.0" y2="857.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="861.0">memcpy-var-large <tspan class="bold">+0.7%</tspan></text>
-<polyline class="k-orange" points="62.0,872.4 94.1,872.4 126.2,872.4 158.4,805.4 190.5,804.4 222.6,815.3 254.8,815.3 286.9,815.3 319.0,815.3 351.1,815.3 383.2,815.3 415.4,815.3 447.5,815.3 479.6,815.3 511.8,815.3 543.9,815.3 576.0,815.3 608.1,991.6 640.2,991.6 672.4,991.6 704.5,991.6 736.6,991.6 768.8,991.6 800.9,991.6 833.0,991.6 865.1,991.6 897.2,991.6 929.4,991.6 961.5,991.6 993.6,991.6 1025.8,991.6 1057.9,991.6 1090.0,991.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memmove-small</title></polyline>
+<polyline class="k-orange" points="62.0,872.4 93.2,872.4 124.3,872.4 155.5,805.4 186.6,804.4 217.8,815.3 248.9,815.3 280.1,815.3 311.2,815.3 342.4,815.3 373.5,815.3 404.7,815.3 435.8,815.3 467.0,815.3 498.1,815.3 529.3,815.3 560.4,815.3 591.6,991.6 622.7,991.6 653.9,991.6 685.0,991.6 716.2,991.6 747.3,991.6 778.5,991.6 809.6,991.6 840.8,991.6 871.9,991.6 903.1,991.6 934.2,991.6 965.4,991.6 996.5,991.6 1027.7,991.6 1058.8,991.6 1090.0,991.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memmove-small</title></polyline>
 <path class="lead" d="M1093.0,991.6 L1104.0,1002.0" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="1002.0" x2="1124.0" y2="1002.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="1006.0">memmove-small <tspan class="bold">-21.0%</tspan></text>
-<polyline class="k-orange" points="62.0,872.4 94.1,872.4 126.2,872.4 158.4,732.4 190.5,732.6 222.6,741.9 254.8,741.9 286.9,741.9 319.0,741.5 351.1,741.5 383.2,741.5 415.4,741.5 447.5,741.5 479.6,741.5 511.8,741.9 543.9,741.9 576.0,741.9 608.1,975.3 640.2,976.1 672.4,976.1 704.5,976.1 736.6,976.1 768.8,976.1 800.9,976.1 833.0,976.1 865.1,976.1 897.2,976.1 929.4,976.1 961.5,976.1 993.6,976.1 1025.8,976.1 1057.9,976.1 1090.0,976.1" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memmove-large</title></polyline>
+<polyline class="k-orange" points="62.0,872.4 93.2,872.4 124.3,872.4 155.5,732.4 186.6,732.6 217.8,741.9 248.9,741.9 280.1,741.9 311.2,741.5 342.4,741.5 373.5,741.5 404.7,741.5 435.8,741.5 467.0,741.5 498.1,741.9 529.3,741.9 560.4,741.9 591.6,975.3 622.7,976.1 653.9,976.1 685.0,976.1 716.2,976.1 747.3,976.1 778.5,976.1 809.6,976.1 840.8,976.1 871.9,976.1 903.1,976.1 934.2,976.1 965.4,976.1 996.5,976.1 1027.7,976.1 1058.8,976.1 1090.0,976.1" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>memmove-large</title></polyline>
 <path class="lead" d="M1093.0,976.1 L1104.0,988.0" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="988.0" x2="1124.0" y2="988.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="992.0">memmove-large <tspan class="bold">-12.9%</tspan></text>
-<polyline class="k-pink" points="62.0,872.4 94.1,858.0 126.2,911.4 158.4,915.1 190.5,894.9 222.6,908.4 254.8,928.4 286.9,923.4 319.0,918.3 351.1,918.3 383.2,919.0 415.4,919.0 447.5,919.0 479.6,919.0 511.8,914.9 543.9,914.9 576.0,926.1 608.1,924.3 640.2,925.6 672.4,925.6 704.5,925.6 736.6,925.6 768.8,925.6 800.9,925.6 833.0,925.6 865.1,925.6 897.2,925.6 929.4,921.4 961.5,939.2 993.6,912.4 1025.8,912.4 1057.9,912.4 1090.0,912.4" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>strtod</title></polyline>
+<polyline class="k-pink" points="62.0,872.4 93.2,858.0 124.3,911.4 155.5,915.1 186.6,894.9 217.8,908.4 248.9,928.4 280.1,923.4 311.2,918.3 342.4,918.3 373.5,919.0 404.7,919.0 435.8,919.0 467.0,919.0 498.1,914.9 529.3,914.9 560.4,926.1 591.6,924.3 622.7,925.6 653.9,925.6 685.0,925.6 716.2,925.6 747.3,925.6 778.5,925.6 809.6,925.6 840.8,925.6 871.9,925.6 903.1,921.4 934.2,939.2 965.4,912.4 996.5,912.4 1027.7,912.4 1058.8,912.4 1090.0,912.4" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>strtod</title></polyline>
 <path class="lead" d="M1093.0,912.4 L1104.0,927.0" fill="none"/>
 <line class="k-pink" x1="1106.0" y1="927.0" x2="1124.0" y2="927.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="931.0">strtod <tspan class="bold">-1.7%</tspan></text>
-<polyline class="k-pink" points="62.0,872.4 94.1,881.9 126.2,914.3 158.4,931.2 190.5,930.2 222.6,934.5 254.8,934.3 286.9,934.7 319.0,937.6 351.1,937.6 383.2,936.5 415.4,936.5 447.5,936.5 479.6,936.5 511.8,936.8 543.9,936.8 576.0,935.5 608.1,950.8 640.2,951.0 672.4,951.0 704.5,951.0 736.6,951.0 768.8,951.0 800.9,951.0 833.0,951.0 865.1,951.0 897.2,951.0 929.4,957.8 961.5,948.5 993.6,946.4 1025.8,946.4 1057.9,946.4 1090.0,946.4" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>printf</title></polyline>
+<polyline class="k-pink" points="62.0,872.4 93.2,881.9 124.3,914.3 155.5,931.2 186.6,930.2 217.8,934.5 248.9,934.3 280.1,934.7 311.2,937.6 342.4,937.6 373.5,936.5 404.7,936.5 435.8,936.5 467.0,936.5 498.1,936.8 529.3,936.8 560.4,935.5 591.6,950.8 622.7,951.0 653.9,951.0 685.0,951.0 716.2,951.0 747.3,951.0 778.5,951.0 809.6,951.0 840.8,951.0 871.9,951.0 903.1,957.8 934.2,948.5 965.4,946.4 996.5,946.4 1027.7,946.4 1058.8,946.4 1090.0,946.4" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>printf</title></polyline>
 <path class="lead" d="M1093.0,946.4 L1104.0,946.0" fill="none"/>
 <line class="k-pink" x1="1106.0" y1="946.0" x2="1124.0" y2="946.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="950.0">printf <tspan class="bold">-5.1%</tspan></text>
-<polyline class="k-pink" points="62.0,872.4 94.1,872.7 126.2,869.7 158.4,852.7 190.5,872.8 222.6,862.9 254.8,863.2 286.9,873.2 319.0,871.4 351.1,871.4 383.2,871.4 415.4,871.4 447.5,871.4 479.6,871.4 511.8,872.8 543.9,872.8 576.0,872.8 608.1,872.7 640.2,875.4 672.4,875.4 704.5,875.4 736.6,875.4 768.8,875.4 800.9,875.4 833.0,875.4 865.1,875.4 897.2,875.4 929.4,875.8 961.5,869.9 993.6,871.6 1025.8,871.6 1057.9,871.6 1090.0,871.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>qsort</title></polyline>
+<polyline class="k-pink" points="62.0,872.4 93.2,872.7 124.3,869.7 155.5,852.7 186.6,872.8 217.8,862.9 248.9,863.2 280.1,873.2 311.2,871.4 342.4,871.4 373.5,871.4 404.7,871.4 435.8,871.4 467.0,871.4 498.1,872.8 529.3,872.8 560.4,872.8 591.6,872.7 622.7,875.4 653.9,875.4 685.0,875.4 716.2,875.4 747.3,875.4 778.5,875.4 809.6,875.4 840.8,875.4 871.9,875.4 903.1,875.8 934.2,869.9 965.4,871.6 996.5,871.6 1027.7,871.6 1058.8,871.6 1090.0,871.6" fill="none" stroke-width="1.6" stroke-linejoin="round"><title>qsort</title></polyline>
 <path class="lead" d="M1093.0,871.6 L1104.0,885.0" fill="none"/>
 <line class="k-pink" x1="1106.0" y1="885.0" x2="1124.0" y2="885.0" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="889.0">qsort <tspan class="bold">0</tspan></text>
-<polyline class="k-ink" points="62.0,872.4 94.1,863.7 126.2,878.6 158.4,808.6 190.5,806.2 222.6,818.5 254.8,816.9 286.9,820.3 319.0,819.8 351.1,819.8 383.2,819.7 415.4,819.7 447.5,819.7 479.6,819.7 511.8,819.8 543.9,819.8 576.0,820.7 608.1,940.5 640.2,940.5 672.4,940.5 704.5,940.5 736.6,940.5 768.8,940.5 800.9,940.5 833.0,940.5 865.1,940.5 897.2,940.5 929.4,946.1 961.5,948.6 993.6,947.4 1025.8,947.4 1057.9,947.4 1090.0,947.4" fill="none" stroke-width="3" stroke-linejoin="round"><title>geomean</title></polyline>
+<polyline class="k-ink" points="62.0,872.4 93.2,863.7 124.3,878.6 155.5,808.6 186.6,806.2 217.8,818.5 248.9,816.9 280.1,820.3 311.2,819.8 342.4,819.8 373.5,819.7 404.7,819.7 435.8,819.7 467.0,819.7 498.1,819.8 529.3,819.8 560.4,820.7 591.6,940.5 622.7,940.5 653.9,940.5 685.0,940.5 716.2,940.5 747.3,940.5 778.5,940.5 809.6,940.5 840.8,940.5 871.9,940.5 903.1,946.1 934.2,948.6 965.4,947.4 996.5,947.4 1027.7,947.4 1058.8,947.4 1090.0,947.4" fill="none" stroke-width="3" stroke-linejoin="round"><title>geomean</title></polyline>
 <path class="lead" d="M1093.0,947.4 L1104.0,960.0" fill="none"/>
 <line class="k-ink" x1="1106.0" y1="960.0" x2="1124.0" y2="960.0" stroke-width="3"/>
 <text class="t bold" x="1130.0" y="964.0">geomean <tspan class="bold">-5.2%</tspan></text>
