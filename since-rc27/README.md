@@ -2,13 +2,14 @@
 
 What each PR merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
 [newlib-cygwin](https://github.com/AmigaPorts/newlib-cygwin) since
-m68k-amigaos-gcc 16.2-rc27 changed, as of 2026-12-09, followed by the open PRs
+m68k-amigaos-gcc 16.2-rc27 changed, as of 2026-12-10, followed by the open PRs
 that aren't drafts. The [tables](tables.md) have the numbers.
 
 The PRs that change neither Benchwork's speed nor its size are omitted:
-AmigaPorts/gcc#273, #275, #280, #307, #308, #310, #311 and #312, and
-AmigaPorts/newlib-cygwin#66, #74 and #80. newlib-cygwin#79 adds about 32
-bytes.
+AmigaPorts/gcc#273, #275, #280, #307, #308, #310 and #311, and
+AmigaPorts/newlib-cygwin#66, #74, #80 and #82. newlib-cygwin#79 adds about 32
+bytes. newlib-cygwin#84 adds `sincosl()`, which GCC doesn't call with newlib
+yet.
 
 ![Speed and code size since rc27](summary.svg)
 
@@ -30,11 +31,12 @@ The times are cycle counts from
 A PR can also move unrelated code and data to other cache lines. On the 68040
 and 68060, this can change the time of a benchmark by 3% to 4%.
 
-This version of volamos (sidick/volamos@93aaa5e) replaces the least recently
-used cache line, unlike the real CPUs (sidick/volamos#547). Benchwork is
-codewiz/benchwork@a02bd49, with a fix for the check value of qsort. Its
-options include `-fomit-frame-pointer`, which GCC 16 uses anyway: Benchwork
-prints them, and a shorter string would move the code after it.
+volamos is sidick/volamos@0e830b1, which replaces a random line of a cache set,
+as the 68040 does (sidick/volamos#547). Benchwork is codewiz/benchwork@56a3720,
+with the math-trans benchmark of `sin()`, `cos()`, `tan()`, `atan2()`, `exp()`,
+`log()`, `pow()` and `sqrt()` in the C library group, but without the
+sort-long benchmark: these runs came before it, so a build of that commit lays
+its code out differently.
 
 At `-Oz`, the code is the same as at `-Os`, except with AmigaPorts/gcc#309.
 

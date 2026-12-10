@@ -58,7 +58,7 @@ GROUPS = {
     "crypto": "sha512 aesgcm chacha20poly1305 x25519",
     "text": "json-parse json-print",
     "memory": "dhrystone memcpy-small memcpy-large memcpy-var-small memcpy-var-large memmove-small memmove-large",
-    "libc": "strtod printf qsort",
+    "libc": "strtod printf qsort math-trans",
 }
 GROUP_OF = {n: g for g, names in GROUPS.items() for n in names.split()}
 LIBRARY = [n for n, g in GROUP_OF.items() if g in ("memory", "libc")]
