@@ -2,14 +2,17 @@
 
 What each PR merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
 [newlib-cygwin](https://github.com/AmigaPorts/newlib-cygwin) since
-m68k-amigaos-gcc 16.2-rc27 changed, as of 2026-12-10, followed by the open PRs
+m68k-amigaos-gcc 16.2-rc27 changed, as of 2026-12-11, followed by the open PRs
 that aren't drafts. The [tables](tables.md) have the numbers.
 
 The PRs that change neither Benchwork's speed nor its size are omitted:
-AmigaPorts/gcc#273, #275, #280, #307, #308, #310 and #311, and
-AmigaPorts/newlib-cygwin#66, #74, #80 and #82. newlib-cygwin#79 adds about 32
-bytes. newlib-cygwin#84 adds `sincosl()`, which GCC doesn't call with newlib
-yet.
+AmigaPorts/gcc#273, #275, #280, #307, #308, #310, #311, #317 and #322, and
+AmigaPorts/newlib-cygwin#66, #74, #80, #82 and #86. newlib-cygwin#79 adds about
+32 bytes.
+
+AmigaPorts/gcc#315, #316 and #319, newlib-cygwin#84, and the open
+AmigaPorts/gcc#314 and #318 were measured too, and change nothing either: their
+rows in the tables are empty.
 
 ![Speed and code size since rc27](summary.svg)
 

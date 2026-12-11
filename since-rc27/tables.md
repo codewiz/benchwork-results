@@ -8,15 +8,15 @@ The changes from rc27 with all the merged PRs: the geometric mean of the times, 
 
 |  | application workloads | memory and C library | all benchmarks | code size |
 |---|---:|---:|---:|---:|
-| 68000 -O2 | -2.6% | -7.7% | -4.6% | -3.6% |
-| 68000 -Os | -2.2% | -10.1% | -5.2% | -6.2% |
-| 68000 -Oz | -2.0% | -8.1% | -4.3% | -6.3% |
-| 68040 -O2 | -3.3% | -10.8% | -6.2% | +1.1% |
-| 68040 -Os | -8.0% | -15.7% | -11.0% | -1.0% |
-| 68040 -Oz | -7.2% | -10.4% | -8.4% | -1.0% |
-| 68040 -O3 | -3.7% | -10.7% | -6.4% | +3.3% |
-| 68060 -O2 | -6.2% | -5.6% | -6.0% | +0.8% |
-| 68060 -O3 | -5.7% | -4.0% | -5.0% | +3.1% |
+| 68000 -O2 | -2.6% | -8.0% | -4.7% | -3.7% |
+| 68000 -Os | -2.2% | -10.4% | -5.4% | -6.3% |
+| 68000 -Oz | -2.0% | -8.4% | -4.4% | -6.3% |
+| 68040 -O2 | -4.2% | -12.2% | -7.3% | +0.5% |
+| 68040 -Os | -8.4% | -17.0% | -11.8% | -1.1% |
+| 68040 -Oz | -7.5% | -11.8% | -9.2% | -1.1% |
+| 68040 -O3 | -4.4% | -12.1% | -7.4% | +2.7% |
+| 68060 -O2 | -6.1% | -7.1% | -6.5% | +0.8% |
+| 68060 -O3 | -5.6% | -6.6% | -6.0% | +3.1% |
 
 ## Merged and open PRs
 
@@ -27,12 +27,12 @@ The changes from rc27 with the open PRs too.
 | 68000 -O2 | -2.6% | -8.0% | -4.7% | -3.7% |
 | 68000 -Os | -2.2% | -10.4% | -5.4% | -6.3% |
 | 68000 -Oz | -2.0% | -8.4% | -4.4% | -6.3% |
-| 68040 -O2 | -3.6% | -12.0% | -6.8% | +1.0% |
-| 68040 -Os | -8.3% | -17.0% | -11.7% | -1.1% |
-| 68040 -Oz | -7.4% | -11.9% | -9.1% | -1.1% |
-| 68040 -O3 | -3.4% | -12.1% | -6.8% | +3.2% |
-| 68060 -O2 | -6.2% | -7.1% | -6.5% | +0.8% |
-| 68060 -O3 | -5.7% | -6.7% | -6.1% | +3.1% |
+| 68040 -O2 | -4.2% | -12.2% | -7.3% | +0.5% |
+| 68040 -Os | -8.4% | -17.0% | -11.8% | -1.1% |
+| 68040 -Oz | -7.5% | -11.8% | -9.2% | -1.1% |
+| 68040 -O3 | -4.4% | -12.1% | -7.4% | +2.7% |
+| 68060 -O2 | -6.1% | -7.1% | -6.5% | +0.8% |
+| 68060 -O3 | -5.6% | -6.6% | -6.0% | +3.1% |
 
 ## Each PR
 
@@ -74,10 +74,17 @@ The change from the step before: the geometric mean of all the times, and the co
 | [#309](https://github.com/AmigaPorts/gcc/pull/309) |  |  | +0.91%<br>-232 | +0.06%<br>+0 | +0.05%<br>+0 | +2.78%<br>-240 | +0.08%<br>+0 | +0.01%<br>+0 | +0.01%<br>+0 |
 | [#292](https://github.com/AmigaPorts/gcc/pull/292) |  | -0.08%<br>-4 | -0.04%<br>-8 |  | -0.25%<br>+0 | -0.07%<br>-8 |  |  |  |
 | [newlib#81](https://github.com/AmigaPorts/newlib-cygwin/pull/81) | -0.64%<br>+3700 | -0.63%<br>+3808 | -0.63%<br>+3808 | -0.06%<br>+0 | -0.05%<br>+0 | -0.05%<br>+0 | -0.08%<br>+0 | -0.01%<br>+0 | -0.01%<br>+0 |
-| [#312](https://github.com/AmigaPorts/gcc/pull/312) | -0.06%<br>-136 | -0.07%<br>-136 | -0.07%<br>-136 | -0.07%<br>-124 | -0.42%<br>-128 | -0.40%<br>-128 | -0.15%<br>-124 | -0.21%<br>-120 | -0.89%<br>-120 |
-| [newlib#83](https://github.com/AmigaPorts/newlib-cygwin/pull/83) | -0.06%<br>-224 | -0.06%<br>-224 | -0.06%<br>-224 | -0.65%<br>-224 | -0.40%<br>-224 | -0.46%<br>-224 | -0.39%<br>-224 | -0.38%<br>-224 | -0.19%<br>-224 |
-| [#313](https://github.com/AmigaPorts/gcc/pull/313) |  |  |  | +0.04%<br>+0 | +0.04%<br>+0 | +0.05%<br>+0 | +0.08%<br>+0 | +0.01%<br>+0 |  |
+| [newlib#83](https://github.com/AmigaPorts/newlib-cygwin/pull/83) | 0<br>+36 | 0<br>+36 | 0<br>+36 | -0.08%<br>+32 | -0.04%<br>+32 | -0.01%<br>+32 | +0.03%<br>+32 | +0.06%<br>+32 | +0.03%<br>+32 |
+| [#312](https://github.com/AmigaPorts/gcc/pull/312) | -0.12%<br>-360 | -0.12%<br>-360 | -0.12%<br>-360 | -0.52%<br>-348 | -0.81%<br>-352 | -0.84%<br>-352 | -0.46%<br>-348 | -0.61%<br>-344 | -1.06%<br>-344 |
+| [#315](https://github.com/AmigaPorts/gcc/pull/315) |  |  |  |  |  |  |  |  |  |
+| [newlib#85](https://github.com/AmigaPorts/newlib-cygwin/pull/85) |  |  |  | -0.03%<br>+0 | -0.04%<br>+0 | -0.03%<br>+0 | -0.07%<br>+0 | -0.01%<br>+0 | -0.01%<br>+0 |
+| [newlib#84](https://github.com/AmigaPorts/newlib-cygwin/pull/84) |  |  |  |  |  |  |  |  |  |
+| [#313](https://github.com/AmigaPorts/gcc/pull/313) |  |  |  | +0.03%<br>+0 | +0.04%<br>+0 | +0.03%<br>+0 | +0.07%<br>+0 | +0.01%<br>+0 | +0.01%<br>+0 |
+| [#316](https://github.com/AmigaPorts/gcc/pull/316) |  |  |  |  |  |  |  |  |  |
+| [#319](https://github.com/AmigaPorts/gcc/pull/319) |  |  |  |  |  |  |  |  |  |
+| [#321](https://github.com/AmigaPorts/gcc/pull/321) |  |  |  | -0.60%<br>-2088 |  |  | -0.61%<br>-3344 |  |  |
 | [#314](https://github.com/AmigaPorts/gcc/pull/314) |  |  |  |  |  |  |  |  |  |
+| [#318](https://github.com/AmigaPorts/gcc/pull/318) |  |  |  |  |  |  |  |  |  |
 
 ## Benchmarks that changed
 
@@ -236,17 +243,16 @@ The benchmarks that each PR changes by 3% or more.
   - 68000 -O2: json-parse -5.5%, strtod -5.4%, qsort -5.5%
   - 68000 -Os: json-parse -5.2%, strtod -5.4%, qsort -5.5%
   - 68000 -Oz: json-parse -5.2%, strtod -5.4%, qsort -5.5%
-- [#312](https://github.com/AmigaPorts/gcc/pull/312), open: amigaos: sincos() for the sin() and cos() of the same argument, not cexp()
-  - 68040 -O2: json-parse +3.3%, math-trans -8.9%
-  - 68040 -Os: math-trans -12.5%
-  - 68040 -Oz: math-trans -8.2%
-  - 68040 -O3: json-parse +4.6%, math-trans -13.0%, nfs3-clip +3.9%
-  - 68060 -O2: math-trans -10.5%
-  - 68060 -O3: math-trans -23.1%
-- [newlib#83](https://github.com/AmigaPorts/newlib-cygwin/pull/83), open: sincos, sincosf: share the argument reduction of sin and cos
-  - 68040 -O2: math-trans -9.2%, nfs3-clip -5.7%
-  - 68040 -Os: json-parse -4.9%, math-trans -4.4%
-  - 68040 -Oz: math-trans -8.5%
-  - 68040 -O3: math-trans -6.3%
-  - 68060 -O2: memmove-large +3.6%, math-trans -9.0%
-  - 68060 -O3: memmove-small +4.7%, math-trans -7.4%
+- [#312](https://github.com/AmigaPorts/gcc/pull/312): amigaos: sincos() for the sin() and cos() of the same argument, not cexp()
+  - 68000 -O2: math-trans -3.4%
+  - 68000 -Os: math-trans -3.5%
+  - 68000 -Oz: math-trans -3.5%
+  - 68040 -O2: json-parse +3.1%, math-trans -17.2%
+  - 68040 -Os: json-parse -7.0%, math-trans -16.1%
+  - 68040 -Oz: json-parse -5.1%, math-trans -16.1%
+  - 68040 -O3: json-parse +3.7%, math-trans -18.4%
+  - 68060 -O2: math-trans -18.6%
+  - 68060 -O3: memmove-small +4.3%, math-trans -28.6%
+- [#321](https://github.com/AmigaPorts/gcc/pull/321): m68k: no DImode class change on the 68040 and 68060
+  - 68040 -O2: sha512 -6.4%, x25519 -7.7%
+  - 68040 -O3: json-parse -5.8%, sha512 -6.4%, x25519 -6.4%

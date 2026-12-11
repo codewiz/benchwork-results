@@ -4,42 +4,42 @@ CFLAGS: -O2 -m68000
 BENCHMARK        LOOPS     MIN MS     AVG MS         RATE UNITS    CHECK
 dhrystone            1  10428.650  10428.650      1917.79 Dhry/s   c4ec3a15
 scene-2d             1  72705.686  72705.686      1760.52 px/s     2a24ad1d
-quantize-floyd       1  22372.059  22372.059      2860.71 px/s     c022ba22
+quantize-floyd       1  22372.060  22372.060      2860.71 px/s     c022ba22
 lha-pack             1  26832.891  26832.891       2.3851 KB/s     2462e10d
 lha-unpack           1   8303.048   8303.048       7.7080 KB/s     9a045ec7
 zlib-deflate         1  20080.227  20080.227       3.1872 KB/s     322e1d52
-zlib-inflate         1   5451.683   5451.683      35.2185 KB/s     dfaebcb8
+zlib-inflate         1   5451.685   5451.685      35.2185 KB/s     dfaebcb8
 png-encode           1  29695.770  29695.770      2155.19 px/s     39903a8d
-png-decode           1  21592.929  21592.929      8891.80 px/s     1e005d23
-ftgrays              1  22596.814  22596.814      24.9593 glyph/s  63e5d3f9
+png-decode           1  21592.928  21592.928      8891.80 px/s     1e005d23
+ftgrays              1  22596.813  22596.813      24.9593 glyph/s  63e5d3f9
 memcpy-small         1  89820.334  89820.334       594.10 KB/s     8ab9b7c4
-memcpy-large         1  27662.681  27662.681       829.76 KB/s     500fba36
+memcpy-large         1  27662.682  27662.682       829.76 KB/s     500fba36
 memcpy-var-small     1  17400.909  17400.909       431.35 KB/s     41e13237
-memcpy-var-large     1  25997.242  25997.242      1152.17 KB/s     d8f85839
-memmove-small        1  13770.455  13770.455       508.33 KB/s     4ad1103c
-memmove-large        1  23729.935  23729.935      1213.66 KB/s     f35b1b34
-json-parse           1   7141.361   7141.361       6.8278 KB/s     1c3a3207
-json-print           1   8342.988   8342.988       5.8444 KB/s     248643e7
+memcpy-var-large     1  25997.241  25997.241      1152.17 KB/s     d8f85839
+memmove-small        1  13770.454  13770.454       508.33 KB/s     4ad1103c
+memmove-large        1  23729.937  23729.937      1213.66 KB/s     f35b1b34
+json-parse           1   7141.360   7141.360       6.8278 KB/s     1c3a3207
+json-print           1   8342.990   8342.990       5.8444 KB/s     248643e7
 wipeout-tris         1 180539.010 180539.010       453.75 tri/s    56eb6a28
 strtod               1   7127.188   7127.188       315.69 num/s    45e36488
-printf               1  20951.150  20951.150      85.9141 num/s    25d517e2
-qsort                1   9262.347   9262.347      3886.70 elem/s   7cbfe4ea
-math-trans           1   5337.431   5337.431       143.89 call/s   6aa5bd9d
-nfs3-project         1 230331.911 230331.911       217.08 vert/s   ce184046
+printf               1  20951.151  20951.151      85.9141 num/s    25d517e2
+qsort                1   9262.346   9262.346      3886.70 elem/s   7cbfe4ea
+math-trans           1   5252.799   5252.799       146.21 call/s   6aa5bd9d
+nfs3-project         1 230331.910 230331.910       217.08 vert/s   ce184046
 nfs3-clip            1 157310.229 157310.229      38.1412 poly/s   d025b2b2
 sha512               1  42302.587  42302.587       3.0258 KB/s     f0abf865
-aesgcm               1  35457.105  35457.105       3.6100 KB/s     872ba96e
+aesgcm               1  35457.104  35457.104       3.6100 KB/s     872ba96e
 chacha20poly1305     1  17508.519  17508.519       7.3107 KB/s     49655b37
-x25519               1  39733.482  39733.482       0.0252 kex/s    f7aaa642
+x25519               1  39733.480  39733.480       0.0252 kex/s    f7aaa642
 
-GEOMEAN                 23610.806
-  compression           15813.757
+GEOMEAN                 23597.796
+  compression           15813.758
   graphics              78855.855
   text                   7718.827
   crypto                31960.904
   memory                23390.227
-  libc                   9269.255
-volamos: 12396393660 emulated cycles, 1748.433520 s at 7.09 MHz
-volamos: 1097929411 instructions, 2061303081 bus accesses (1758133518 read / 303169563 write), 11.29 cycles/instr, 1.88 accesses/instr
+  libc                   9232.291
+volamos: 12395791054 emulated cycles, 1748.348527 s at 7.09 MHz
+volamos: 1097873406 instructions, 2061194570 bus accesses (1758042737 read / 303151833 write), 11.29 cycles/instr, 1.88 accesses/instr
 volamos: 659 native library calls ran in zero emulated cycles: exec.library/AllocVec x159, exec.library/FreeVec x156, exec.library/AllocMem x62, exec.library/FreeMem x62, timer.device/ReadEClock x59, and 20 more
-text size: 485228
+text size: 485040

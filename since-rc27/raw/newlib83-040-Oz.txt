@@ -2,45 +2,45 @@ benchwork stack built with gcc 16.2.1b 20261010182711
 CFLAGS: -Oz -m68040 -m68881
 
 BENCHMARK        LOOPS     MIN MS     AVG MS         RATE UNITS    CHECK
-dhrystone            2    531.065    531.065     37660.17 Dhry/s   c4ec3a15
-scene-2d             1   1920.531   1920.531     66648.23 px/s     2a24ad1d
-quantize-floyd       2    967.646    967.646     66139.89 px/s     c022ba22
-lha-pack             1   2067.599   2067.599      30.9538 KB/s     2462e10d
-lha-unpack           4    384.450    384.450       166.47 KB/s     9a045ec7
-zlib-deflate         1   2215.785   2215.785      28.8837 KB/s     322e1d52
-zlib-inflate         4    346.122    346.122       554.72 KB/s     dfaebcb8
-png-encode           1   1795.542   1795.542     35643.83 px/s     39903a8d
-png-decode           1   1496.031   1496.031    128339.59 px/s     1e005d23
-ftgrays              2    873.150    873.150       645.94 glyph/s  63e5d3f9
-memcpy-small         1   4075.757   4075.757     13092.66 KB/s     8ab9b7c4
-memcpy-large         1   5322.238   5322.238      4312.76 KB/s     500fba36
-memcpy-var-small     1   2202.983   2202.983      3407.13 KB/s     41e13237
-memcpy-var-large     1   6371.836   6371.836      4700.86 KB/s     d8f85839
-memmove-small        4    410.890    410.890     17036.19 KB/s     4ad1103c
-memmove-large        1   1861.794   1861.794     15468.95 KB/s     f35b1b34
-json-parse           2    563.134    563.134      86.5864 KB/s     1c3a3207
-json-print           2    646.849    646.849      75.3804 KB/s     248643e7
-wipeout-tris         1   2452.380   2452.380     33404.28 tri/s    56eb6a28
-strtod               4    368.895    368.895      6099.30 num/s    45e36488
-printf               2    647.575    647.575      2779.60 num/s    25d517e2
-qsort                4    438.126    438.126     82168.14 elem/s   7cbfe4ea
-math-trans          32     32.006     32.006     23995.50 call/s   6aa5bd9d
-nfs3-project         1   2580.208   2580.208     19378.28 vert/s   a12e9d08
-nfs3-clip            1   2322.362   2322.362      2583.58 poly/s   b256492e
-sha512               1   4857.345   4857.345      26.3518 KB/s     f0abf865
-aesgcm               1   1108.675   1108.675       115.45 KB/s     872ba96e
-chacha20poly1305     4    456.797    456.797       280.21 KB/s     49655b37
-x25519               2    981.212    981.212       1.0191 kex/s    f7aaa642
+dhrystone            2    531.068    531.068     37659.96 Dhry/s   c4ec3a15
+scene-2d             1   1920.495   1920.495     66649.48 px/s     2a24ad1d
+quantize-floyd       2    967.711    967.711     66135.45 px/s     c022ba22
+lha-pack             1   2058.551   2058.551      31.0898 KB/s     2462e10d
+lha-unpack           4    384.661    384.661       166.38 KB/s     9a045ec7
+zlib-deflate         1   2213.443   2213.443      28.9142 KB/s     322e1d52
+zlib-inflate         4    346.104    346.104       554.75 KB/s     dfaebcb8
+png-encode           1   1797.569   1797.569     35603.64 px/s     39903a8d
+png-decode           1   1492.265   1492.265    128663.47 px/s     1e005d23
+ftgrays              2    872.834    872.834       646.17 glyph/s  63e5d3f9
+memcpy-small         1   4065.651   4065.651     13125.20 KB/s     8ab9b7c4
+memcpy-large         1   5322.045   5322.045      4312.91 KB/s     500fba36
+memcpy-var-small     1   2202.876   2202.876      3407.30 KB/s     41e13237
+memcpy-var-large     1   6383.459   6383.459      4692.30 KB/s     d8f85839
+memmove-small        4    410.889    410.889     17036.23 KB/s     4ad1103c
+memmove-large        1   1861.571   1861.571     15470.80 KB/s     f35b1b34
+json-parse           2    581.353    581.353      83.8729 KB/s     1c3a3207
+json-print           2    659.272    659.272      73.9600 KB/s     248643e7
+wipeout-tris         1   2468.305   2468.305     33188.77 tri/s    56eb6a28
+strtod               4    372.632    372.632      6038.13 num/s    45e36488
+printf               2    653.675    653.675      2753.66 num/s    25d517e2
+qsort                4    438.112    438.112     82170.77 elem/s   7cbfe4ea
+math-trans          32     38.130     38.130     20141.62 call/s   6aa5bd9d
+nfs3-project         1   2580.201   2580.201     19378.34 vert/s   a12e9d08
+nfs3-clip            1   2320.182   2320.182      2586.00 poly/s   b256492e
+sha512               1   4853.454   4853.454      26.3730 KB/s     f0abf865
+aesgcm               1   1111.749   1111.749       115.13 KB/s     872ba96e
+chacha20poly1305     4    456.981    456.981       280.10 KB/s     49655b37
+x25519               2    982.015    982.015       1.0183 kex/s    f7aaa642
 
-GEOMEAN                  1095.878
-  compression            1085.675
-  graphics               1696.549
-  text                    603.542
-  crypto                 1246.443
-  memory                 1990.269
-  libc                    240.578
-volamos: 2573936587 emulated cycles, 102.957463 s at 25 MHz
-volamos: 915435808 instructions, 1759643471 bus accesses (1561765076 read / 197878395 write), 2.81 cycles/instr, 1.92 accesses/instr
-volamos: modeled memory: 294349470 data reads touching 305361756 cache lines -- 284619337 hits, 20742419 line fills (93.2% hit) -- and 197878395 writes causing 9206842 dirty-line writebacks
+GEOMEAN                  1105.236
+  compression            1084.529
+  graphics               1698.025
+  text                    619.088
+  crypto                 1247.437
+  memory                 1990.025
+  libc                    252.565
+volamos: 2588241929 emulated cycles, 103.529677 s at 25 MHz
+volamos: 916306274 instructions, 1762065509 bus accesses (1563765311 read / 198300198 write), 2.82 cycles/instr, 1.92 accesses/instr
+volamos: modeled memory: 294905352 data reads touching 305933316 cache lines -- 285121544 hits, 20811772 line fills (93.2% hit) -- and 198300198 writes causing 9221684 dirty-line writebacks
 volamos: 843 native library calls ran in zero emulated cycles: exec.library/AllocVec x183, exec.library/FreeVec x180, timer.device/ReadEClock x107, exec.library/AllocMem x90, exec.library/FreeMem x90, and 17 more
-text size: 405300
+text size: 405684

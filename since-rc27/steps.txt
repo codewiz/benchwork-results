@@ -35,7 +35,14 @@ newlib78 ad66afa0c77 5c1c8b7e0 merged amigaos: optimize for size in the multilib
 309 976808fb12a 5c1c8b7e0 merged At -Oz, keep the one-move copy loop and the call to strcpy
 292 ded35f61bf4 5c1c8b7e0 merged m68k: copy a struct argument with a dbra loop, as one insn
 newlib81 ded35f61bf4 7d61f1372 merged amigaos: optimize qsort, strtod, malloc and a few others for speed
-312 341bc5eb54c 7d61f1372 open amigaos: sincos() for the sin() and cos() of the same argument, not cexp()
-newlib83 341bc5eb54c f5753ce46 open sincos, sincosf: share the argument reduction of sin and cos
-313 6b0283bc4a7 f5753ce46 open m68k: on the 68060, end a counted loop with subq and a branch
-314 46140ca15e3 f5753ce46 open combine: the arms of a condition nest at most eight deep
+newlib83 f58a839f614 358f34c01 merged sincos, sincosf: share the argument reduction of sin and cos
+312 db518d1a6ae 358f34c01 merged amigaos: sincos() for the sin() and cos() of the same argument, not cexp()
+315 d8d1ef13162 358f34c01 merged m68k: with -ffast-math, the sin and cos of the same argument are one fsincos
+newlib85 d8d1ef13162 77f5fe496 merged amigaos: access()
+newlib84 d8d1ef13162 c3004a685 merged sincosl: sinl and cosl with one argument reduction
+313 ba1e8440293 c3004a685 merged m68k: on the 68060, end a counted loop with subq and a branch
+316 98d065d710d c3004a685 merged amigaos: sincosl() for newlib too
+319 fcc34a9b46b c3004a685 merged m68k-amigaos: predefine __REGPARM__, and __SASREGPARM__ with -msasregparm
+321 3ad8ebd0f43 c3004a685 merged m68k: no DImode class change on the 68040 and 68060
+314 0cbe3060f7d c3004a685 open combine: the arms of a condition nest at most eight deep
+318 a6b1b7631e0 c3004a685 open ipa: stkparm and regparm don't prevent dropping a parameter
