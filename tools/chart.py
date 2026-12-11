@@ -76,6 +76,10 @@ def start(height, title, notes):
     out = [(f'<svg xmlns="http://www.w3.org/2000/svg" width="{WIDTH}" height="{height}" '
             f'viewBox="0 0 {WIDTH} {height}" role="img" aria-label="{esc(title)}">'),
            f"<style>{css}@media(prefers-color-scheme:dark){{{dark}}}</style>",
+           # a dot of each color, for the steps on the lines
+           "<defs>" + "".join(f'<marker id="dot-{name}" markerUnits="userSpaceOnUse" markerWidth="6" '
+                               f'markerHeight="6" refX="3" refY="3"><circle class="f-{name}" cx="3" cy="3" '
+                               f'r="2"/></marker>' for name in PALETTE) + "</defs>",
            f'<rect class="bg" width="{WIDTH}" height="{height}"/>',
            f'<text class="t title" x="16" y="30">{esc(title)}</text>']
     for i, note in enumerate(notes):
@@ -118,6 +122,8 @@ def panel(out, title, top, height, series):
             out.append(f'<line class="grid" x1="{x(i):.1f}" y1="{top + height}" x2="{x(i):.1f}" '
                        f'y2="{top + height + 4}"/>')
             continue
+        # a thin line up from each named step
+        out.append(f'<line class="grid" x1="{x(i):.1f}" y1="{top}" x2="{x(i):.1f}" y2="{top + height}"/>')
         out.append(f'<text class="t muted small" text-anchor="end" transform="translate({x(i) + 4:.1f},'
                    f'{top + height + 14}) rotate(-50)">{esc(label(s))}</text>')
     # the names at the right end, pushed apart where they would overlap
@@ -136,8 +142,10 @@ def panel(out, title, top, height, series):
     for k, (name, vs, color, dash, width) in enumerate(series):
         points = " ".join(f"{x(i):.1f},{y(v):.1f}" for i, v in enumerate(vs))
         dashes = f' stroke-dasharray="{dash}"' if dash else ""
+        dot = f"url(#dot-{color})"
         out.append(f'<polyline class="k-{color}" points="{points}" fill="none" stroke-width="{width}" '
-                   f'stroke-linejoin="round"{dashes}><title>{esc(name)}</title></polyline>')
+                   f'stroke-linejoin="round"{dashes} marker-start="{dot}" marker-mid="{dot}" marker-end="{dot}">'
+                   f'<title>{esc(name)}</title></polyline>')
         out.append(f'<path class="lead" d="M{end + 3:.1f},{y(vs[-1]):.1f} L{end + 14:.1f},{at[k]:.1f}" fill="none"/>')
         out.append(f'<line class="k-{color}" x1="{end + 16:.1f}" y1="{at[k]:.1f}" x2="{end + 34:.1f}" '
                    f'y2="{at[k]:.1f}" stroke-width="{width}"{dashes}/>')
