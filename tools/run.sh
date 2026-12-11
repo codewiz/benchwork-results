@@ -71,10 +71,13 @@ configs=(
     "060-O3|-m68020-60 -m68881|-O3|020fp|--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1"
 )
 
-# cc1 and cc1plus of a commit, in cc/<step>
+# cc1 and cc1plus of a commit, in cc/<step>, rebuilt when the step's commit changes
 build_gcc() {
     local step=$1 commit=$2 d
-    [ ! -x "cc/$step/cc1plus" ] || return 0
+    if [ -x "cc/$step/cc1plus" ] && [ "$(cat "cc/$step/commit" 2>/dev/null)" = "$commit" ]; then
+        return 0
+    fi
+    rm -rf "cc/$step"
     log "gcc $step ($commit)"
     if [ -d src ]; then
         git -C src checkout -q --detach "$commit"
@@ -100,14 +103,20 @@ build_gcc() {
         chmod +x "cc/$step/bin/m68k-amigaos-$d"
     done
     cp build/gcc/cc1 build/gcc/cc1plus "cc/$step/"
+    echo "$commit" >"cc/$step/commit"
 }
 
-# newlib's libraries for a step, in lib/<step>-<name>
+# newlib's libraries for a step, in lib/<step>-<name>, rebuilt when the step's gcc or newlib
+# commit changes
 build_newlib() {
-    local step=$1 cc=$2 commit=$3 n name cpuflags build
+    local step=$1 cc=$2 commit=$3 gcc=$4 n name cpuflags build
     for n in "000|-m68000" "020fp|-m68020-60 -m68881"; do
         name=${n%%|*} cpuflags=${n#*|}
-        [ ! -f "lib/$step-$name/newlib-crt0.o" ] || continue
+        if [ -f "lib/$step-$name/newlib-crt0.o" ] &&
+            [ "$(cat "lib/$step-$name/commits" 2>/dev/null)" = "$gcc $commit" ]; then
+            continue
+        fi
+        rm -rf "lib/$step-$name"
         build=lib/$step-$name/build
         rm -rf "$build"
         mkdir -p "$build"
@@ -124,6 +133,7 @@ build_newlib() {
         # the startup file
         mv "$build"/newlib-crt0.o "lib/$step-$name/"
         rm -rf "$build"
+        echo "$gcc $commit" >"lib/$step-$name/commits"
     done
 }
 
@@ -143,11 +153,11 @@ run() {
 
 # Builds newlib and Benchwork with a compiler, and runs it.
 bench() {
-    local step=$1 cc=$2 commit=$3 c name cpuflags opt lib vargs out
+    local step=$1 cc=$2 commit=$3 gcc=$4 c name cpuflags opt lib vargs out
     for c in "${configs[@]}"; do
         IFS='|' read -r name cpuflags opt lib vargs <<<"$c"
         [ ! -s "$raw/$step-$name.txt" ] || continue
-        build_newlib "$step" "$cc" "$commit"
+        build_newlib "$step" "$cc" "$commit" "$gcc"
         read -ra vargs <<<"$vargs"
         out=$work/bench/$step-$name
         rm -rf "$out.build"
@@ -180,13 +190,13 @@ while read -r step commit newlib _; do
     fi
     ! complete "$step" || continue
     build_gcc "$compiler" "$commit"
-    if [ ! -d "newlib-src/$newlib" ] && [ ! -f "lib/$step-000/newlib-crt0.o" ]; then
+    if [ ! -d "newlib-src/$newlib" ]; then
         mkdir "newlib-src/$newlib"
         git -C "$newlib_repo" archive "$newlib" | tar -x -C "newlib-src/$newlib" --exclude=winsup
     fi
     while [ "$(jobs -rp | wc -l)" -ge 4 ]; do sleep 1; done
     log "$step"
-    bench "$step" "$work/cc/$compiler/bin/m68k-amigaos" "$newlib" &
+    bench "$step" "$work/cc/$compiler/bin/m68k-amigaos" "$newlib" "$commit" &
 done <"$set/steps.txt"
 wait
 
