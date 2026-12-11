@@ -1,20 +1,28 @@
-# GCC since rc27
+# From rc27 to rc28: speed and code size, PR by PR
 
-What each PR merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
-[newlib-cygwin](https://github.com/AmigaPorts/newlib-cygwin) since
-m68k-amigaos-gcc 16.2-rc27 changed, as of 2026-12-11, followed by the open PRs
-that aren't drafts. The [tables](tables.md) have the numbers.
+How the PRs merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
+[newlib-cygwin](https://github.com/AmigaPorts/newlib-cygwin) between
+m68k-amigaos-gcc 16.2-rc27 and 16.2-rc28 changed Benchwork's speed and code
+size. The [tables](tables.md) have the numbers.
 
-The PRs that change neither Benchwork's speed nor its size are omitted:
-AmigaPorts/gcc#273, #275, #280, #307, #308, #310, #311, #317 and #322, and
-AmigaPorts/newlib-cygwin#66, #74, #80, #82 and #86. newlib-cygwin#79 adds about
-32 bytes.
+The charts name the PRs that move a benchmark by more than 1% on the 68000, or
+clearly more than cache layout does on the 68040 and 68060, leaving out small
+moves of memcpy-small, strtod and math-trans that the PR doesn't aim at. The
+other PRs are minor: they are the unnamed steps of the charts, and share a line
+of the tables when merged in a row:
 
-AmigaPorts/gcc#315, #316 and #319, newlib-cygwin#84, and the open
-AmigaPorts/gcc#314 and #318 were measured too, and change nothing either: their
-rows in the tables are empty.
+- AmigaPorts/gcc#274, #277, #279, #282, #285, #289, #294, #296, #313, #315, #316
+  and #319.
+- AmigaPorts/newlib-cygwin#68, #70, #72, #73, #83, #84 and #85.
 
-![Speed and code size since rc27](summary.svg)
+These change neither speed nor size, and have no step: AmigaPorts/gcc#273, #275,
+#307, #308, #310, #311, #317, #318, #322 and #323, and
+AmigaPorts/newlib-cygwin#66, #74, #79, #80, #82, #86 and #87. newlib-cygwin#79
+adds about 32 bytes.
+
+The rc28 step is built from the release's commits.
+
+![Speed and code size from rc27 to rc28](summary.svg)
 
 ## How it's measured
 

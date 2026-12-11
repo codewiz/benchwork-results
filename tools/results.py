@@ -17,9 +17,13 @@ for line in (SET / "steps.txt").read_text().splitlines():
         INFO[name] = (state, title)
 STEPS = list(INFO)
 BASE = STEPS[0]
+# the PRs that are measured, but not named in the charts and tables
+MINOR = {s for s in STEPS if INFO[s][0] == "minor"}
 # the last merged PR, and the last open one
 HEAD = max(i for i, s in enumerate(STEPS) if INFO[s][0] != "open")
 LAST = len(STEPS) - 1
+# what the set covers, for the titles: up to a release, or to now
+SPAN = f"from {BASE} to {STEPS[HEAD]}" if INFO[STEPS[HEAD]][0] == "release" else f"since {BASE}"
 
 CONFIGS = ["000-O2", "000-Os", "000-Oz", "040-O2", "040-Os", "040-Oz", "040-O3", "060-O2", "060-O3"]
 CPUS = {"000": "68000", "040": "68040", "060": "68060"}
@@ -77,6 +81,8 @@ def label(step):
 
 
 def url(step):
+    if step.startswith("rc"):
+        return f"https://github.com/AmigaPorts/m68k-amigaos-gcc/releases/tag/v16.2-{step}"
     if step.startswith("newlib"):
         return f"https://github.com/AmigaPorts/newlib-cygwin/pull/{step.removeprefix('newlib')}"
     return f"https://github.com/AmigaPorts/gcc/pull/{step.split('-')[0]}"

@@ -11,7 +11,9 @@ from results import (
     INFO,
     LAST,
     LIBRARY,
+    MINOR,
     SET,
+    SPAN,
     STEPS,
     WORKLOADS,
     check,
@@ -46,28 +48,47 @@ def totals(step):
 
 
 check()
-out += [f"# GCC since {BASE}: tables", "",
+out += [f"# m68k-amigaos-gcc {SPAN}: tables", "",
         "The numbers of the [charts](README.md). Less is better in every table.", "",
         "## Merged PRs", "",
-        f"The changes from {BASE} with all the merged PRs: the geometric mean of the times, and Benchwork's code size.", ""]
+        (f"The changes {SPAN}, with all the merged PRs: the geometric mean of the times, and Benchwork's"
+         " code size."), ""]
 totals(STEPS[HEAD])
 if LAST > HEAD:
     out += ["## Merged and open PRs", "", f"The changes from {BASE} with the open PRs too.", ""]
     totals(STEPS[LAST])
 
-out += ["## Each PR", "",
-        "The change from the step before: the geometric mean of all the times, and the code size in bytes.", ""]
-table("PR", *map(config_name, CONFIGS))
-for old, new in pairwise(STEPS):
+def row(name, old, new):
     cells = []
     for c in CONFIGS:
         speed, size_change = change(geomean(old, c, ALL), geomean(new, c, ALL)), size(new, c) - size(old, c)
         cells.append("" if speed == "0" and not size_change else f"{speed}<br>{size_change:+d}")
-    out.append(f"| [{label(new)}]({url(new)}) | " + " | ".join(cells) + " |")
+    out.append(f"| {name} | " + " | ".join(cells) + " |")
+
+
+out += ["## Each PR", "",
+        "The change from the step before: the geometric mean of all the times, and the code size in bytes. The",
+        "minor PRs merged in a row share one line.", ""]
+table("PR", *map(config_name, CONFIGS))
+# the minor PRs since the last named step, from the step before them
+minor, since = [], None
+for old, new in pairwise(STEPS):
+    if new in MINOR:
+        since = since or old
+        minor.append(new)
+        continue
+    if minor:
+        row("minor: " + ", ".join(f"[{label(s)}]({url(s)})" for s in minor), since, old)
+        minor, since = [], None
+    row(f"[{label(new)}]({url(new)})", old, new)
+if minor:
+    row("minor: " + ", ".join(f"[{label(s)}]({url(s)})" for s in minor), since, STEPS[-1])
 out.append("")
 
-out += ["## Benchmarks that changed", "", "The benchmarks that each PR changes by 3% or more.", ""]
+out += ["## Benchmarks that changed", "", "The benchmarks that each PR changes by 3% or more, without the minor PRs.", ""]
 for old, new in pairwise(STEPS):
+    if new in MINOR:
+        continue
     lines = []
     for c in CONFIGS:
         before, after = times(old, c), times(new, c)

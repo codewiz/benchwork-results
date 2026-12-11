@@ -15,7 +15,9 @@ from results import (
     HEAD,
     LAST,
     LIBRARY,
+    MINOR,
     SET,
+    SPAN,
     STEPS,
     WORKLOADS,
     check,
@@ -47,7 +49,8 @@ CLOCKS = {
     "060": "a 50 MHz 68060, with its caches and a BFG9060's memory",
 }
 FLAGS = {"000": "-m68000", "040": "-m68040 -m68881", "060": "-m68020-60 -m68881"}
-STEP_NOTE = "Each step adds a PR of AmigaPorts/gcc or newlib-cygwin to the ones before, and builds newlib again."
+STEP_NOTE = ("Each step adds a PR of AmigaPorts/gcc or newlib-cygwin, and builds newlib again; the PRs with"
+             " small changes are the unnamed steps.")
 LOG_NOTE = "The vertical axes are logarithmic, above and below 0."
 TICKS = 0, 1, 2, 4, 8, 16, 32, 64
 
@@ -111,6 +114,10 @@ def panel(out, title, top, height, series):
             out.append(f'<text class="t muted" x="{LEFT - 8}" y="{y(tick) + 4:.1f}" text-anchor="end">'
                        f'{f"{tick:+d}%" if tick else "0"}</text>')
     for i, s in enumerate(STEPS):
+        if s in MINOR:
+            out.append(f'<line class="grid" x1="{x(i):.1f}" y1="{top + height}" x2="{x(i):.1f}" '
+                       f'y2="{top + height + 4}"/>')
+            continue
         out.append(f'<text class="t muted small" text-anchor="end" transform="translate({x(i) + 4:.1f},'
                    f'{top + height + 14}) rotate(-50)">{esc(label(s))}</text>')
     # the names at the right end, pushed apart where they would overlap
@@ -167,7 +174,7 @@ def summary():
         workloads.append((config_name(c), percent([geomean(s, c, WORKLOADS) for s in STEPS]), *style))
         library.append((config_name(c), percent([geomean(s, c, LIBRARY) for s in STEPS]), *style))
         sizes.append((config_name(c), percent([size(s, c) for s in STEPS]), *style))
-    chart(SET / "summary.svg", f"m68k-amigaos-gcc since {BASE}: speed and code size",
+    chart(SET / "summary.svg", f"m68k-amigaos-gcc {SPAN}: speed and code size",
           [f"Benchwork, cycle-counted under volamos. {STEP_NOTE}",
            f"Solid lines are -O2, dashed -Os, dash-dotted -Oz and dotted -O3. {LOG_NOTE}"],
           [(f"Time of the {len(WORKLOADS)} application workloads, geometric mean", 280, workloads),
@@ -182,7 +189,7 @@ def benchmarks(config):
         series = [(n, percent([times(s, config)[n] for s in STEPS]), GROUP_COLORS[GROUP_OF[n]], "", 1.6) for n in names]
         return series + [("geomean", percent([geomean(s, config, names) for s in STEPS]), "ink", "", 3)]
 
-    chart(SET / f"{config}.svg", f"m68k-amigaos-gcc since {BASE}: {CPUS[cpu]} at -{opt}",
+    chart(SET / f"{config}.svg", f"m68k-amigaos-gcc {SPAN}: {CPUS[cpu]} at -{opt}",
           [f"Benchwork built with {FLAGS[cpu]} -{opt}, cycle-counted under volamos: {CLOCKS[cpu]}.",
            f"{STEP_NOTE} {LOG_NOTE}"],
           [("Time of each application workload", 480, lines(WORKLOADS)),

@@ -1,5 +1,8 @@
 # step, gcc commit, newlib commit, state, title
-# An open PR's commit is a local merge of the PR.
+# Each step includes the PRs merged before it. The charts and tables list the PRs that move a
+# benchmark by more than 1% on the 68000, or clearly more than cache layout does on the 68040 and
+# 68060, leaving out small moves of memcpy-small, strtod and math-trans that the PR doesn't aim at.
+# The others are "minor": measured, and shown together as the other PRs.
 rc27 cb2239b7743 c65ead633 release m68k-amigaos-gcc 16.2-rc27
 264-dbra 1d65aeebfa1 c65ead633 merged m68k: count down outer loops with dbra and dbcc
 264-inline a47e30c0ca3 c65ead633 merged m68k: inline larger callees early at -O2
@@ -8,41 +11,40 @@ rc27 cb2239b7743 c65ead633 release m68k-amigaos-gcc 16.2-rc27
 264-autoinc 67326a69f72 c65ead633 merged m68k, auto-inc-dec: fixes after review
 271 6b9d6842d3b c65ead633 merged m68k: price iorsi_zext as an or.w or or.b
 266 6b8f78d9bfa c65ead633 merged m68k: x % 40 with muls.l, no loop invariants folded into loops, LRA splits around cold reloads
-newlib68 6b8f78d9bfa 31cda749a merged strtod, strtof, strtold, strtol: pass libc-test
-274 08ece30462c 31cda749a merged tree-ssa-math-opts: fuse a division and modulo by a constant into a libcall
-newlib70 08ece30462c d2ca771dd merged vfscanf: edge cases that C, glibc and musl reject
-277 b2d8158862b d2ca771dd merged m68k: adding a symbol costs no less than the symbol
-newlib72 b2d8158862b d6c134b37 merged amigaos: crt0 opens dos.library at version 36 or later
+newlib68 6b8f78d9bfa 31cda749a minor strtod, strtof, strtold, strtol: pass libc-test
+274 08ece30462c 31cda749a minor tree-ssa-math-opts: fuse a division and modulo by a constant into a libcall
+newlib70 08ece30462c d2ca771dd minor vfscanf: edge cases that C, glibc and musl reject
+277 b2d8158862b d2ca771dd minor m68k: adding a symbol costs no less than the symbol
+newlib72 b2d8158862b d6c134b37 minor amigaos: crt0 opens dos.library at version 36 or later
 276 48243035d27 d6c134b37 merged bb-reorder: at -Os, STC enters a loop with a jump to its bottom test
-282 bc3065f93e5 7c584d038 merged late-combine: keeping a pseudo across a call costs a call-saved register
-279 0db13076181 7c584d038 merged m68k: on the 68000, price an and with a high word of ones as and.w
-newlib73 0db13076181 179301980 merged amigaos: pipe(), a buffer in memory as in clib2 and ixemul
+282 bc3065f93e5 7c584d038 minor late-combine: keeping a pseudo across a call costs a call-saved register
+279 0db13076181 7c584d038 minor m68k: on the 68000, price an and with a high word of ones as and.w
+newlib73 0db13076181 179301980 minor amigaos: pipe(), a buffer in memory as in clib2 and ixemul
 newlib76 0db13076181 15021e4a6 merged amigaos: an unrolled memmove for the m68k
-285 b160df2057c 15021e4a6 merged m68k: regrename keeps dbra's counter in a data register
+285 b160df2057c 15021e4a6 minor m68k: regrename keeps dbra's counter in a data register
 287 04b398bcbdd 15021e4a6 merged m68k: at -Os, muls.l by 2^k+-1 and divs.l by 2^k cost their 6 bytes
 283 7f0c4896fd0 15021e4a6 merged m68k: at -Os, copy a constant block with a dbra loop rather than a call
 288 4260dc92102 15021e4a6 merged m68k: at -Os, a DImode shift by 32 or more costs its move and clear
-294 6c9da26cb36 15021e4a6 merged m68k: at -Os, a copy loop has two moves where it had one
+294 6c9da26cb36 15021e4a6 minor m68k: at -Os, a copy loop has two moves where it had one
 295 8759f718c91 15021e4a6 merged At -Os, strcpy of a constant string can become a block copy
-296 1ab39991f5a 15021e4a6 merged m68k: on the 68040, -(An) costs less than subq and (An)
+296 1ab39991f5a 15021e4a6 minor m68k: on the 68040, -(An) costs less than subq and (An)
 284 1294049e5f6 15021e4a6 merged m68k: on the 68040/060, a spilled DImode value is read from its stack slot
 298 b27f417e738 15021e4a6 merged m68k: a shift left by 1 is an addition, and the 68000 rotates with swap
 305 1d5456df4ab 15021e4a6 merged m68k: align local arrays and structures as a word
 291 1a05523021c 15021e4a6 merged m68k: give a data-register temporary the class of the data registers
 306 6f4da9070b2 15021e4a6 merged m68k: the early-inlining limit at -O2 is 40; -O3 keeps 160
-289 ad66afa0c77 15021e4a6 merged m68k: price (d16,An) above (An), so block copies by pieces use (An)+
+289 ad66afa0c77 15021e4a6 minor m68k: price (d16,An) above (An), so block copies by pieces use (An)+
 newlib78 ad66afa0c77 5c1c8b7e0 merged amigaos: optimize for size in the multilibs without an FPU
 309 976808fb12a 5c1c8b7e0 merged At -Oz, keep the one-move copy loop and the call to strcpy
 292 ded35f61bf4 5c1c8b7e0 merged m68k: copy a struct argument with a dbra loop, as one insn
 newlib81 ded35f61bf4 7d61f1372 merged amigaos: optimize qsort, strtod, malloc and a few others for speed
-newlib83 f58a839f614 358f34c01 merged sincos, sincosf: share the argument reduction of sin and cos
+newlib83 f58a839f614 358f34c01 minor sincos, sincosf: share the argument reduction of sin and cos
 312 db518d1a6ae 358f34c01 merged amigaos: sincos() for the sin() and cos() of the same argument, not cexp()
-315 d8d1ef13162 358f34c01 merged m68k: with -ffast-math, the sin and cos of the same argument are one fsincos
-newlib85 d8d1ef13162 77f5fe496 merged amigaos: access()
-newlib84 d8d1ef13162 c3004a685 merged sincosl: sinl and cosl with one argument reduction
-313 ba1e8440293 c3004a685 merged m68k: on the 68060, end a counted loop with subq and a branch
-316 98d065d710d c3004a685 merged amigaos: sincosl() for newlib too
-319 fcc34a9b46b c3004a685 merged m68k-amigaos: predefine __REGPARM__, and __SASREGPARM__ with -msasregparm
+315 d8d1ef13162 358f34c01 minor m68k: with -ffast-math, the sin and cos of the same argument are one fsincos
+newlib85 d8d1ef13162 77f5fe496 minor amigaos: access()
+newlib84 d8d1ef13162 c3004a685 minor sincosl: sinl and cosl with one argument reduction
+313 ba1e8440293 c3004a685 minor m68k: on the 68060, end a counted loop with subq and a branch
+316 98d065d710d c3004a685 minor amigaos: sincosl() for newlib too
+319 fcc34a9b46b c3004a685 minor m68k-amigaos: predefine __REGPARM__, and __SASREGPARM__ with -msasregparm
 321 3ad8ebd0f43 c3004a685 merged m68k: no DImode class change on the 68040 and 68060
-314 0cbe3060f7d c3004a685 open combine: the arms of a condition nest at most eight deep
-318 a6b1b7631e0 c3004a685 open ipa: stkparm and regparm don't prevent dropping a parameter
+rc28 c17f07924a1 97acc1a3a release m68k-amigaos-gcc 16.2-rc28
