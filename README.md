@@ -5,18 +5,20 @@ Measurements of compilers under development with
 for CPU workloads: the raw data, the charts and the scripts. Benchwork has the
 [results of the released compilers](https://github.com/codewiz/benchwork/tree/main/results).
 
-- [GCC since rc27](since-rc27/README.md): what each PR since
-  [m68k-amigaos-gcc](https://github.com/AmigaPorts/m68k-amigaos-gcc) 16.2-rc27
-  changed.
+What each PR changed in
+[m68k-amigaos-gcc](https://github.com/AmigaPorts/m68k-amigaos-gcc):
+
+- [since rc28](since-rc28/README.md)
+- [from rc27 to rc28](since-rc27/README.md)
 
 ## Adding a PR
 
 Add a line to the set's `steps.txt`, then:
 
 ```shell
-tools/run.sh --prefix <toolchain> --libs-dir <Libs> since-rc27
-tools/report.py since-rc27
-tools/chart.py since-rc27
+tools/run.sh --prefix <toolchain> --libs-dir <Libs> since-rc28
+tools/report.py since-rc28
+tools/chart.py since-rc28
 ```
 
 `run.sh` only measures what isn't in the set's `raw` directory. `<toolchain>`

@@ -1,0 +1,10 @@
+# step, gcc commit, newlib commit, state, title
+# Each step includes the PRs merged before it. A PR has a step if it moves a benchmark by more than 1%
+# on the 68000, or clearly more than cache layout does on the 68040 and 68060. README.md lists the
+# others.
+rc28 c17f07924a1 97acc1a3a release m68k-amigaos-gcc 16.2-rc28
+334 e4bd10f230c c0e2c561f merged m68k-amigaos: pass the arguments of the integer helpers in registers
+335 59c89f606b3 c0e2c561f merged m68k-amigaos: pass the arguments of soft-float compares in registers
+343 08f3f0f4dcc c0e2c561f merged m68k-amigaos: faster 32-bit and 64-bit multiply helpers
+344 b697d2c7208 c0e2c561f merged m68k-amigaos: one division for the four 64-bit divide helpers
+347 fbcb5f0432a 596c45e10 open m68k-amigaos: soft-float arithmetic in libgcc, with register arguments

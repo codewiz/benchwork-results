@@ -1,0 +1,5 @@
+# Check values that a PR changes on purpose: step, CPU, benchmark, new value
+# With AmigaPorts/gcc#347 these have the values that they have with an FPU: mathieeesingbas.library,
+# which did the arithmetic before, rounds some floats wrongly.
+347 68000 nfs3-project a12e9d08
+347 68000 nfs3-clip b256492e

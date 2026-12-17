@@ -1,0 +1,47 @@
+benchwork stack built with m68k-amigaos-gcc (AmigaDev 16.2-rc28) 16.2.1b 20261010182711
+CFLAGS: -O3 -m68040 -m68881
+
+BENCHMARK        LOOPS     MIN MS     AVG MS         RATE UNITS    CHECK
+dhrystone            4    405.431    405.431     49330.22 Dhry/s   c4ec3a15
+scene-2d             1   1785.845   1785.845     71674.75 px/s     2a24ad1d
+quantize-floyd       2    997.934    997.934     64132.50 px/s     c022ba22
+lha-pack             1   1896.323   1896.323      33.7495 KB/s     2462e10d
+lha-unpack           4    381.072    381.072       167.95 KB/s     9a045ec7
+zlib-deflate         1   2172.049   2172.049      29.4653 KB/s     322e1d52
+zlib-inflate         4    344.829    344.829       556.80 KB/s     dfaebcb8
+png-encode           1   1774.818   1774.818     36060.04 px/s     39903a8d
+png-decode           1   1480.499   1480.499    129686.00 px/s     1e005d23
+ftgrays              1   1037.680   1037.680       543.52 glyph/s  63e5d3f9
+memcpy-small         1   3452.261   3452.261     15457.26 KB/s     8ab9b7c4
+memcpy-large         1   4898.302   4898.302      4686.01 KB/s     500fba36
+memcpy-var-small     1   2165.756   2165.756      3465.70 KB/s     41e13237
+memcpy-var-large     1   6634.134   6634.134      4515.00 KB/s     d8f85839
+memmove-small        4    493.450    493.450     14185.83 KB/s     4ad1103c
+memmove-large        1   2150.657   2150.657     13391.26 KB/s     f35b1b34
+sort-long            2    976.311    976.311      1048.85 sort/s   a1cadd54
+json-parse           2    575.590    575.590      84.7127 KB/s     1c3a3207
+json-print           2    713.480    713.480      68.3408 KB/s     248643e7
+wipeout-tris         1   3362.457   3362.457     24363.14 tri/s    56eb6a28
+strtod               4    433.780    433.780      5186.96 num/s    45e36488
+printf               2    790.628    790.628      2276.67 num/s    25d517e2
+qsort                4    477.838    477.838     75339.34 elem/s   7cbfe4ea
+math-trans          32     38.561     38.561     19916.50 call/s   6aa5bd9d
+nfs3-project         1   1968.372   1968.372     25401.70 vert/s   a12e9d08
+nfs3-clip            1   2012.651   2012.651      2981.14 poly/s   b256492e
+sha512               1   4963.520   4963.520      25.7882 KB/s     f0abf865
+aesgcm               1   1323.141   1323.141      96.7395 KB/s     872ba96e
+chacha20poly1305     2    517.802    517.802       247.20 KB/s     49655b37
+x25519               1   1687.749   1687.749       0.5925 kex/s    f7aaa642
+
+GEOMEAN                  1141.685
+  compression            1060.456
+  graphics               1705.782
+  text                    640.837
+  crypto                 1547.807
+  memory                 1782.821
+  libc                    281.947
+volamos: 2663930301 emulated cycles, 106.557212 s at 25 MHz
+volamos: 779339266 instructions, 1458194167 bus accesses (1302019013 read / 156175154 write), 3.42 cycles/instr, 1.87 accesses/instr
+volamos: modeled memory: 237741308 data reads touching 248317244 cache lines -- 228071102 hits, 20246142 line fills (91.8% hit) -- and 156175154 writes causing 8934507 dirty-line writebacks
+volamos: 849 native library calls ran in zero emulated cycles: exec.library/AllocVec x185, exec.library/FreeVec x182, timer.device/ReadEClock x107, exec.library/AllocMem x90, exec.library/FreeMem x90, and 17 more
+text size: 616884
