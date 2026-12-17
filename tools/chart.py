@@ -178,6 +178,10 @@ def chart(path, title, notes, panels, legend=()):
 
 
 def summary():
+    options = {c.split("-")[1] for c in CONFIGS}
+    styles = "Solid lines are -O2 and dashed -Os."
+    if options > {"O2", "Os"}:
+        styles = "Solid lines are -O2, dashed -Os, dash-dotted -Oz and dotted -O3."
     workloads, library, sizes = [], [], []
     for c in CONFIGS:
         cpu, opt = c.split("-")
@@ -187,7 +191,7 @@ def summary():
         sizes.append((config_name(c), percent([size(s, c) for s in STEPS]), *style))
     chart(SET / "summary.svg", f"m68k-amigaos-gcc {SPAN}: speed and code size",
           [f"Benchwork, cycle-counted under volamos. {STEP_NOTE}",
-           f"Solid lines are -O2, dashed -Os, dash-dotted -Oz and dotted -O3. {LOG_NOTE}"],
+           f"{styles} {LOG_NOTE}"],
           [(f"Time of the {len(WORKLOADS)} application workloads, geometric mean", 280, workloads),
            (f"Time of the {len(LIBRARY)} memory and C library benchmarks, geometric mean", 240, library),
            ("Code size of Benchwork, with newlib", 240, sizes)])

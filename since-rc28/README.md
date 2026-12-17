@@ -75,10 +75,6 @@ two sets can't be compared.
 
 ![Time of each benchmark on the 68000 at -Os](000-Os.svg)
 
-### -Oz
-
-![Time of each benchmark on the 68000 at -Oz](000-Oz.svg)
-
 ## 68040
 
 ### -O2
@@ -89,20 +85,8 @@ two sets can't be compared.
 
 ![Time of each benchmark on the 68040 at -Os](040-Os.svg)
 
-### -Oz
-
-![Time of each benchmark on the 68040 at -Oz](040-Oz.svg)
-
-### -O3
-
-![Time of each benchmark on the 68040 at -O3](040-O3.svg)
-
 ## 68060
 
 ### -O2
 
 ![Time of each benchmark on the 68060 at -O2](060-O2.svg)
-
-### -O3
-
-![Time of each benchmark on the 68060 at -O3](060-O3.svg)

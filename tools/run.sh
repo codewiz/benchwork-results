@@ -77,13 +77,9 @@ log() { echo "$(date +%H:%M:%S) $*"; }
 configs=(
     "000-O2|-m68000|-O2|000|--clock-mhz 7.09 --cpu 68000"
     "000-Os|-m68000|-Os|000|--clock-mhz 7.09 --cpu 68000"
-    "000-Oz|-m68000|-Oz|000|--clock-mhz 7.09 --cpu 68000"
     "040-O2|-m68040 -m68881|-O2|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
     "040-Os|-m68040 -m68881|-Os|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
-    "040-Oz|-m68040 -m68881|-Oz|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
-    "040-O3|-m68040 -m68881|-O3|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
     "060-O2|-m68020-60 -m68881|-O2|020fp|--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1"
-    "060-O3|-m68020-60 -m68881|-O3|020fp|--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1"
 )
 
 # cc1, cc1plus and libgcc of a commit, in cc/<step>, rebuilt when the step's commit changes. libgcc-<name>.a

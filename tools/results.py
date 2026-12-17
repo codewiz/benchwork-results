@@ -25,7 +25,9 @@ LAST = len(STEPS) - 1
 # what the set covers, for the titles: up to a release, or to now
 SPAN = f"from {BASE} to {STEPS[HEAD]}" if INFO[STEPS[HEAD]][0] == "release" else f"since {BASE}"
 
-CONFIGS = ["000-O2", "000-Os", "000-Oz", "040-O2", "040-Os", "040-Oz", "040-O3", "060-O2", "060-O3"]
+# those that the set has
+CONFIGS = [c for c in ("000-O2", "000-Os", "000-Oz", "040-O2", "040-Os", "040-Oz", "040-O3", "060-O2", "060-O3")
+           if (SET / "raw" / f"{BASE}-{c}.txt").exists()]
 CPUS = {"000": "68000", "040": "68040", "060": "68060"}
 
 
