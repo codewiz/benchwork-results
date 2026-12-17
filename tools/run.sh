@@ -3,13 +3,14 @@
 # The output of each run goes to <set>/raw/<step>-<config>.txt, with Benchwork's code size at the end.
 #
 # - It skips the runs that are already there, so a new PR only needs a new line in steps.txt.
-# - It builds only cc1, cc1plus and newlib. The rest of the toolchain is the same for every step: a copy
-#   of --prefix.
+# - It builds only cc1, cc1plus, libgcc and newlib. The rest of the toolchain is the same for every step:
+#   a copy of --prefix, with the binutils of --binutils, another toolchain, if a PR needs newer ones.
 # - gcc and newlib come from the checkouts in --toolchain, and Benchwork from the one in --benchwork, at
 #   the commit in <set>/versions.txt. Its "opt" line has options to add to every -O option: Benchwork
 #   prints its options, and a longer string moves the code after it, which changes some times by a few
 #   percent, so all the runs of a set need the same ones.
-# - The builds go to --work (tmp by default), with a git worktree of gcc that it removes at the end.
+# - The builds go to --work (tmp/<set> by default), with a git worktree of gcc that it removes at the
+#   end. Each set needs its own, with its own copy of --prefix and Benchwork.
 # - --libs-dir has AmigaOS's mathieee libraries. volamos comes from the PATH, not from the toolchain,
 #   which has its own.
 # - volamos counts cycles, so it runs several at once, and while the next compiler builds.
@@ -17,20 +18,21 @@ set -Eeuo pipefail
 trap 'echo "$0: line $LINENO: $BASH_COMMAND failed" >&2' ERR
 
 usage() {
-    echo "Usage: $0 --prefix <dir> --libs-dir <dir> [--toolchain <dir>] [--benchwork <dir>] [--work <dir>] <set>" >&2
+    echo "Usage: $0 --prefix <dir> --libs-dir <dir> [--binutils <dir>] [--toolchain <dir>] [--benchwork <dir>]" \
+        "[--work <dir>] <set>" >&2
     exit 2
 }
 
 top=$(realpath "$(dirname "$0")/..")
 toolchain=$top/../m68k-amigaos-gcc
 benchwork=$top/../benchwork
-work=$top/tmp
-prefix='' libs=''
+work='' prefix='' libs='' binutils=''
 while [[ ${1-} == --* ]]; do
     [ $# -ge 2 ] || usage
     case $1 in
         --prefix) prefix=$(realpath "$2") ;;
         --libs-dir) libs=$(realpath "$2") ;;
+        --binutils) binutils=$(realpath "$2") ;;
         --toolchain) toolchain=$(realpath "$2") ;;
         --benchwork) benchwork=$(realpath "$2") ;;
         --work) work=$(realpath "$2") ;;
@@ -40,6 +42,7 @@ while [[ ${1-} == --* ]]; do
 done
 [ $# -eq 1 ] && [ -f "$1/steps.txt" ] && [ -d "$prefix" ] && [ -d "$libs" ] || usage
 set=$(realpath "$1")
+work=${work:-$top/tmp/$(basename "$set")}
 raw=$set/raw
 extra=$(awk '$1 == "opt" { $1 = ""; print }' "$set/versions.txt")
 gcc_repo=$toolchain/projects/gcc
@@ -48,7 +51,19 @@ newlib_repo=$toolchain/projects/newlib-cygwin
 volamos=$(command -v volamos)
 mkdir -p "$raw" "$work"/{logs,cc,bench,lib,newlib-src}
 cd "$work"
-[ -d prefix ] || cp -a "$prefix" prefix
+if [ ! -d prefix ]; then
+    rm -rf prefix.new
+    cp -a "$prefix" prefix.new
+    if [ -n "$binutils" ]; then
+        for tool in "$binutils"/m68k-amigaos/bin/*; do
+            cp -a "$tool" prefix.new/m68k-amigaos/bin/
+            cp -a "$binutils/bin/m68k-amigaos-${tool##*/}" prefix.new/bin/
+        done
+        rm -rf prefix.new/m68k-amigaos/lib/ldscripts
+        cp -a "$binutils/m68k-amigaos/lib/ldscripts" prefix.new/m68k-amigaos/lib/
+    fi
+    mv prefix.new prefix
+fi
 if [ ! -d benchwork-src ]; then
     mkdir benchwork-src
     git -C "$benchwork" archive "$(awk '$1 == "benchwork" { print $2 }' "$set/versions.txt")" | tar -x -C benchwork-src
@@ -71,10 +86,11 @@ configs=(
     "060-O3|-m68020-60 -m68881|-O3|020fp|--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1"
 )
 
-# cc1 and cc1plus of a commit, in cc/<step>, rebuilt when the step's commit changes
+# cc1, cc1plus and libgcc of a commit, in cc/<step>, rebuilt when the step's commit changes. libgcc-<name>.a
+# is the one for the newlib of that name.
 build_gcc() {
     local step=$1 commit=$2 d
-    if [ -x "cc/$step/cc1plus" ] && [ "$(cat "cc/$step/commit" 2>/dev/null)" = "$commit" ]; then
+    if [ -f "cc/$step/libgcc-020fp.a" ] && [ "$(cat "cc/$step/commit" 2>/dev/null)" = "$commit" ]; then
         return 0
     fi
     rm -rf "cc/$step"
@@ -95,6 +111,8 @@ build_gcc() {
         ) >logs/configure.log 2>&1
     fi
     nice make -C build -j"$(nproc)" all-gcc >"logs/gcc-$step.log" 2>&1
+    rm -rf build/m68k-amigaos
+    nice make -C build -j"$(nproc)" CFLAGS_FOR_TARGET=-O2 all-target-libgcc >"logs/libgcc-$step.log" 2>&1
     mkdir -p "cc/$step/bin"
     # the driver and g++ of the prefix, with this compiler
     for d in gcc g++; do
@@ -103,16 +121,18 @@ build_gcc() {
         chmod +x "cc/$step/bin/m68k-amigaos-$d"
     done
     cp build/gcc/cc1 build/gcc/cc1plus "cc/$step/"
+    cp build/m68k-amigaos/libgcc/libgcc.a "cc/$step/libgcc-000.a"
+    cp build/m68k-amigaos/libm020/libm881/libgcc/libgcc.a "cc/$step/libgcc-020fp.a"
     echo "$commit" >"cc/$step/commit"
 }
 
-# newlib's libraries for a step, in lib/<step>-<name>, rebuilt when the step's gcc or newlib
-# commit changes
+# newlib's libraries for a step and its libgcc, in lib/<step>-<name>, rebuilt when the step's gcc or
+# newlib commit changes
 build_newlib() {
     local step=$1 cc=$2 commit=$3 gcc=$4 n name cpuflags build
     for n in "000|-m68000" "020fp|-m68020-60 -m68881"; do
         name=${n%%|*} cpuflags=${n#*|}
-        if [ -f "lib/$step-$name/newlib-crt0.o" ] &&
+        if [ -f "lib/$step-$name/libgcc.a" ] &&
             [ "$(cat "lib/$step-$name/commits" 2>/dev/null)" = "$gcc $commit" ]; then
             continue
         fi
@@ -132,23 +152,25 @@ build_newlib() {
         mv "$build"/lib[cm].a "lib/$step-$name/"
         # the startup file
         mv "$build"/newlib-crt0.o "lib/$step-$name/"
+        cp "${cc%/bin/*}/libgcc-$name.a" "lib/$step-$name/libgcc.a"
         rm -rf "$build"
         echo "$gcc $commit" >"lib/$step-$name/commits"
     done
 }
 
-# Runs a step's Benchwork.
+# Runs a step's Benchwork, bench/<name>/benchwork, from its directory: the program's memory moves with
+# the length of the name it is started by, and some times on the 68040 and 68060 by 1%.
 run() {
-    local name=$1 program=$2
-    shift 2
-    if ! nice timeout 1800 "$volamos" "$@" --libs-dir "$libs" --stack 65536 -- "$program" REPEAT 1 \
+    local name=$1 dir=$work/bench/$1
+    shift
+    if ! (cd "$dir" && nice timeout 1800 "$volamos" "$@" --libs-dir "$libs" --stack 65536 -- benchwork REPEAT 1) \
         >"bench/$name.txt" 2>&1; then
         log "FAILED to run $name"
         return 0
     fi
-    m68k-amigaos-size "$program" | awk 'END { print "text size: " $1 }' >>"bench/$name.txt"
+    m68k-amigaos-size "$dir/benchwork" | awk 'END { print "text size: " $1 }' >>"bench/$name.txt"
     mv "bench/$name.txt" "$raw/"
-    rm "$program"
+    rm -r "$dir"
 }
 
 # Builds newlib and Benchwork with a compiler, and runs it.
@@ -160,15 +182,16 @@ bench() {
         build_newlib "$step" "$cc" "$commit" "$gcc"
         read -ra vargs <<<"$vargs"
         out=$work/bench/$step-$name
-        rm -rf "$out.build"
+        rm -rf "$out"
+        mkdir "$out"
         if ! nice make -s -C benchwork-src -j10 VERSION=stack DATE=stack CC="$cc-gcc" CPUFLAGS="$cpuflags" OPT="$opt$extra" \
-            LIBS="-B$work/lib/$step-$lib/ -L$work/lib/$step-$lib -lm" BUILD="$out.build" TARGET="$out" \
+            LIBS="-B$work/lib/$step-$lib/ -L$work/lib/$step-$lib -lm" BUILD="$out/build" TARGET="$out/benchwork" \
             >"logs/bench-$step-$name.log" 2>&1; then
             log "FAILED to build $step-$name"
             continue
         fi
-        rm -rf "$out.build"
-        run "$step-$name" "$out" "${vargs[@]}" &
+        rm -rf "$out/build"
+        run "$step-$name" "${vargs[@]}" &
     done
     wait
 }

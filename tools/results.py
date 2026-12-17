@@ -55,16 +55,17 @@ def size(step, config):
 
 
 # The memory and C library benchmarks are apart from the application workloads, because memmove()'s
-# large changes would hide the others.
+# large changes would hide the others. A set has the ones of its version of Benchwork.
 GROUPS = {
     "compression": "lha-pack lha-unpack zlib-deflate zlib-inflate png-encode png-decode",
     "graphics": "scene-2d quantize-floyd ftgrays wipeout-tris nfs3-project nfs3-clip",
     "crypto": "sha512 aesgcm chacha20poly1305 x25519",
     "text": "json-parse json-print",
-    "memory": "dhrystone memcpy-small memcpy-large memcpy-var-small memcpy-var-large memmove-small memmove-large",
+    "memory": "dhrystone memcpy-small memcpy-large memcpy-var-small memcpy-var-large memmove-small memmove-large"
+              " sort-long",
     "libc": "strtod printf qsort math-trans",
 }
-GROUP_OF = {n: g for g, names in GROUPS.items() for n in names.split()}
+GROUP_OF = {n: g for g, names in GROUPS.items() for n in names.split() if n in rows(BASE, CONFIGS[0])}
 LIBRARY = [n for n, g in GROUP_OF.items() if g in ("memory", "libc")]
 WORKLOADS = [n for n in GROUP_OF if n not in LIBRARY]
 
@@ -89,10 +90,17 @@ def url(step):
 
 
 def check():
-    """Every run has the same benchmarks and check values."""
+    """Every run has the same benchmarks, and the check values of the first one, except for those that
+    the set's checks.txt changes."""
+    changes = []
+    if (SET / "checks.txt").exists():
+        changes = [line.split() for line in (SET / "checks.txt").read_text().splitlines() if not line.startswith("#")]
     for c in CONFIGS:
+        expected = {n: k for n, (_, k) in rows(BASE, c).items()}
         for s in STEPS:
             if set(rows(s, c)) != set(GROUP_OF):
                 sys.exit(f"{s}-{c}: wrong benchmarks")
-            if {n: k for n, (_, k) in rows(s, c).items()} != {n: k for n, (_, k) in rows(BASE, c).items()}:
-                sys.exit(f"{s}-{c}: other check values than {BASE}")
+            expected |= {n: k for step, cpu, n, k in changes if step == s and cpu == CPUS[c.split("-")[0]]}
+            wrong = [n for n, (_, k) in rows(s, c).items() if k != expected[n]]
+            if wrong:
+                sys.exit(f"{s}-{c}: unexpected check values: {' '.join(wrong)}")

@@ -66,9 +66,12 @@ def row(name, old, new):
     out.append(f"| {name} | " + " | ".join(cells) + " |")
 
 
-out += ["## Each PR", "",
-        "The change from the step before: the geometric mean of all the times, and the code size in bytes. The",
-        "minor PRs merged in a row share one line.", ""]
+out += ["## Each PR", ""]
+if MINOR:
+    out += ["The change from the step before: the geometric mean of all the times, and the code size in bytes. The",
+            "minor PRs merged in a row share one line.", ""]
+else:
+    out += ["The change from the step before: the geometric mean of all the times, and the code size in bytes.", ""]
 table("PR", *map(config_name, CONFIGS))
 # the minor PRs since the last named step, from the step before them
 minor, since = [], None
@@ -85,7 +88,8 @@ if minor:
     row("minor: " + ", ".join(f"[{label(s)}]({url(s)})" for s in minor), since, STEPS[-1])
 out.append("")
 
-out += ["## Benchmarks that changed", "", "The benchmarks that each PR changes by 3% or more, without the minor PRs.", ""]
+out += ["## Benchmarks that changed", "",
+        "The benchmarks that each PR changes by 3% or more" + (", without the minor PRs." if MINOR else "."), ""]
 for old, new in pairwise(STEPS):
     if new in MINOR:
         continue

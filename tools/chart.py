@@ -49,8 +49,8 @@ CLOCKS = {
     "060": "a 50 MHz 68060, with its caches and a BFG9060's memory",
 }
 FLAGS = {"000": "-m68000", "040": "-m68040 -m68881", "060": "-m68020-60 -m68881"}
-STEP_NOTE = ("Each step adds a PR of AmigaPorts/gcc or newlib-cygwin, and builds newlib again; the PRs with"
-             " small changes are the unnamed steps.")
+STEP_NOTE = ("Each step adds a PR of AmigaPorts/gcc or newlib-cygwin, and builds newlib again"
+             + ("; the PRs with small changes are the unnamed steps." if MINOR else "."))
 LOG_NOTE = "The vertical axes are logarithmic, above and below 0."
 TICKS = 0, 1, 2, 4, 8, 16, 32, 64
 
@@ -98,6 +98,9 @@ def panel(out, title, top, height, series):
     """Lines over the steps.  Each of the series is a name, its values in percent, a color, dashes and
     the line's width."""
     flat = [scale(v) for _, vs, *_ in series for v in vs]
+    # at least from -1% to 1%, for a set with hardly any change
+    if max(flat) - min(flat) < 1:
+        flat += [-1, 1]
     margin = (max(flat) - min(flat)) * 0.04
     lo, hi = min(flat) - margin, max(flat) + margin
 
