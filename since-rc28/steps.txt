@@ -7,4 +7,5 @@ rc28 c17f07924a1 97acc1a3a release m68k-amigaos-gcc 16.2-rc28
 335 59c89f606b3 c0e2c561f merged m68k-amigaos: pass the arguments of soft-float compares in registers
 343 08f3f0f4dcc c0e2c561f merged m68k-amigaos: faster 32-bit and 64-bit multiply helpers
 344 b697d2c7208 c0e2c561f merged m68k-amigaos: one division for the four 64-bit divide helpers
-347 fbcb5f0432a 596c45e10 open m68k-amigaos: soft-float arithmetic in libgcc, with register arguments
+347 0fa8177adfd 00afc297d merged m68k-amigaos: soft-float arithmetic in libgcc, with register arguments
+349 7f0b9a6f958 7cb7c0bdf merged m68k-amigaos: soft-float conversions in libgcc, with register arguments

@@ -4,10 +4,9 @@ How the PRs merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
 [newlib-cygwin](https://github.com/AmigaPorts/newlib-cygwin) since
 m68k-amigaos-gcc 16.2-rc28 change Benchwork's speed and code size.
 
-On the 68000, Benchwork is 2.3% faster at `-O2` and 5.4% at `-Os` with the PRs
-merged up to 2026-12-17, and 5.4% and 8.2% with AmigaPorts/gcc#347, which is still
-open. All of it comes from libgcc's helpers, the functions that gcc calls for what
-the CPU has no instruction for:
+On the 68000, Benchwork is 5.7% faster at `-O2` and 8.5% at `-Os` with the PRs
+merged up to 2026-12-20. All of it comes from libgcc's helpers, the functions that
+gcc calls for what the CPU has no instruction for:
 
 - AmigaPorts/gcc#334: 32-bit and 64-bit multiplications and divisions take their
   arguments in registers.
@@ -15,9 +14,11 @@ the CPU has no instruction for:
 - AmigaPorts/gcc#343: faster multiplications. At `-Os`, where gcc calls them more,
   chacha20poly1305 and x25519 take about 30% less time.
 - AmigaPorts/gcc#344: one function for the four 64-bit divisions.
-- AmigaPorts/gcc#347 (open): `+`, `-`, `*` and `/` on floats in libgcc, with the
+- AmigaPorts/gcc#347: `+`, `-`, `*` and `/` on floats in libgcc, with the
   arguments in registers, instead of calls to the system's math libraries. The
   benchmarks that calculate with floats take 11% to 26% less time.
+- AmigaPorts/gcc#349: the conversions between integers and floats, in the same
+  way. printf takes 3% less time, and Benchwork opens no math library any more.
 
 The 68040 and 68060 need few of these functions, and the programs measured here use
 their FPU, so they change by no more than cache layout does.
@@ -27,8 +28,8 @@ they don't change code that it has:
 
 - AmigaPorts/gcc#314, #320, #328, #330, #332, #333, #341 and #342, and
   AmigaPorts/newlib-cygwin#88: measured, and every time is the same as rc28's.
-- AmigaPorts/gcc#329, #331 and #345 are part of the step of #334, and #346 of
-  #347.
+- AmigaPorts/gcc#329, #331 and #345 are part of the step of #334, and #346 and
+  #348 of #347.
 - AmigaPorts/gcc#324, #325, #326 and #327 change only libstdc++, the tests or the
   compiler's timing report.
 
@@ -60,7 +61,7 @@ The times are cycle counts from
 A PR can also move unrelated code and data to other cache lines. On the 68040
 and 68060, this can change the time of a benchmark by 3% to 4%.
 
-volamos is sidick/volamos@7c98ead, and Benchwork codewiz/benchwork@b5333f6. Since the
+volamos is 0.27.0 (sidick/volamos@04b66d1), and Benchwork codewiz/benchwork@b5333f6. Since the
 [rc27 set](../since-rc27/README.md), volamos has other timings for the 68040, and
 Benchwork has the sort-long benchmark and the AmiSSL 6.2 sources, so the times of the
 two sets can't be compared.
