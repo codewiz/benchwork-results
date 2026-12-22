@@ -1,7 +1,8 @@
 # step, gcc commit, newlib commit, state, title
 # Each step includes the PRs merged before it. A PR has a step if it moves a benchmark by more than 1%
-# on the 68000, or clearly more than cache layout does on the 68040 and 68060. README.md lists the
-# others.
+# on the 68000, or clearly more than cache layout does on the 68040 and 68060, or changes the code size
+# by more than 1%. A "minor" step is measured and unnamed: it keeps a small change out of the next
+# step. README.md lists the PRs without a step.
 rc28 c17f07924a1 97acc1a3a release m68k-amigaos-gcc 16.2-rc28
 334 e4bd10f230c c0e2c561f merged m68k-amigaos: pass the arguments of the integer helpers in registers
 335 59c89f606b3 c0e2c561f merged m68k-amigaos: pass the arguments of soft-float compares in registers
@@ -9,3 +10,6 @@ rc28 c17f07924a1 97acc1a3a release m68k-amigaos-gcc 16.2-rc28
 344 b697d2c7208 c0e2c561f merged m68k-amigaos: one division for the four 64-bit divide helpers
 347 0fa8177adfd 00afc297d merged m68k-amigaos: soft-float arithmetic in libgcc, with register arguments
 349 7f0b9a6f958 7cb7c0bdf merged m68k-amigaos: soft-float conversions in libgcc, with register arguments
+356 140cba103ce 7cb7c0bdf minor m68k-amigaos: long long conversions, 64-bit shifts and bit counts in libgcc
+339 f5f36fe82a0 7cb7c0bdf merged m68k: limit automatic inlining at -O2 for 68000 tuning
+340 ba96e921d94 7cb7c0bdf merged m68k: inline memmove with a known overlapping pointer offset

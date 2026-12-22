@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="572" viewBox="0 0 1280 572" role="img" aria-label="m68k-amigaos-gcc since rc28: code size on the 68040 at -Os">
+<style>.t{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;fill:#0b0b0b}.muted{fill:#52514e;font-weight:400}.small{font-size:11px}.title{font-size:17px;font-weight:600}.bold{font-weight:600}.bg{fill:#fcfcfb}.grid{stroke:#e6e5e1}.zero{stroke:#52514e}.open{fill:#f1f0ec}.lead{stroke:#c9c8c2}.f-blue{fill:#2a78d6}.k-blue{stroke:#2a78d6}.f-orange{fill:#eb6834}.k-orange{stroke:#eb6834}.f-green{fill:#1baf7a}.k-green{stroke:#1baf7a}.f-amber{fill:#eda100}.k-amber{stroke:#eda100}.f-pink{fill:#e87ba4}.k-pink{stroke:#e87ba4}.f-violet{fill:#8a63d2}.k-violet{stroke:#8a63d2}.f-ink{fill:#0b0b0b}.k-ink{stroke:#0b0b0b}@media(prefers-color-scheme:dark){.t{fill:#fff}.muted{fill:#c3c2b7}.bg{fill:#1a1a19}.grid{stroke:#333331}.zero{stroke:#c3c2b7}.open{fill:#242422}.lead{stroke:#555}.f-blue{fill:#3987e5}.k-blue{stroke:#3987e5}.f-orange{fill:#d95926}.k-orange{stroke:#d95926}.f-green{fill:#199e70}.k-green{stroke:#199e70}.f-amber{fill:#c98500}.k-amber{stroke:#c98500}.f-pink{fill:#d55181}.k-pink{stroke:#d55181}.f-violet{fill:#9d7be0}.k-violet{stroke:#9d7be0}.f-ink{fill:#ffffff}.k-ink{stroke:#ffffff}}</style>
+<defs><marker id="dot-blue" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-blue" cx="3" cy="3" r="2"/></marker><marker id="dot-orange" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-orange" cx="3" cy="3" r="2"/></marker><marker id="dot-green" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-green" cx="3" cy="3" r="2"/></marker><marker id="dot-amber" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-amber" cx="3" cy="3" r="2"/></marker><marker id="dot-pink" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-pink" cx="3" cy="3" r="2"/></marker><marker id="dot-violet" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-violet" cx="3" cy="3" r="2"/></marker><marker id="dot-ink" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-ink" cx="3" cy="3" r="2"/></marker></defs>
+<rect class="bg" width="1280" height="572"/>
+<text class="t title" x="16" y="30">m68k-amigaos-gcc since rc28: code size on the 68040 at -Os</text>
+<text class="t muted" x="16" y="51">Benchwork built with -m68040 -m68881 -Os, with newlib. Each step adds a PR of AmigaPorts/gcc or newlib-cygwin, and builds newlib again; the PRs with small changes are the unnamed steps.</text>
+<text class="t muted" x="16" y="68">The parts are the sources in Benchwork's third_party/ and its own code. The vertical axes are logarithmic, above and below 0.</text>
+<text class="t bold" x="16" y="104">Code size of each part of Benchwork <tspan class="muted">(change from rc28, less is better)</tspan></text>
+<line class="grid" x1="62" y1="452.1" x2="1090.0" y2="452.1"/>
+<text class="t muted" x="54" y="456.1" text-anchor="end">-1%</text>
+<line class="zero" x1="62" y1="131.3" x2="1090.0" y2="131.3"/>
+<text class="t muted" x="54" y="135.3" text-anchor="end">0</text>
+<line class="grid" x1="62.0" y1="118" x2="62.0" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(66.0,492) rotate(-50)">rc28</text>
+<line class="grid" x1="176.2" y1="118" x2="176.2" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(180.2,492) rotate(-50)">#334</text>
+<line class="grid" x1="290.4" y1="118" x2="290.4" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(294.4,492) rotate(-50)">#335</text>
+<line class="grid" x1="404.7" y1="118" x2="404.7" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(408.7,492) rotate(-50)">#343</text>
+<line class="grid" x1="518.9" y1="118" x2="518.9" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(522.9,492) rotate(-50)">#344</text>
+<line class="grid" x1="633.1" y1="118" x2="633.1" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(637.1,492) rotate(-50)">#347</text>
+<line class="grid" x1="747.3" y1="118" x2="747.3" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(751.3,492) rotate(-50)">#349</text>
+<line class="grid" x1="861.6" y1="478" x2="861.6" y2="482"/>
+<line class="grid" x1="975.8" y1="118" x2="975.8" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(979.8,492) rotate(-50)">#339</text>
+<line class="grid" x1="1090.0" y1="118" x2="1090.0" y2="478"/>
+<text class="t muted small" text-anchor="end" transform="translate(1094.0,492) rotate(-50)">#340</text>
+<polyline class="k-blue" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>zlib</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,131.3" fill="none"/>
+<line class="k-blue" x1="1106.0" y1="131.3" x2="1124.0" y2="131.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="135.3">zlib <tspan class="bold">0</tspan></text>
+<polyline class="k-blue" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>libpng</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,145.3" fill="none"/>
+<line class="k-blue" x1="1106.0" y1="145.3" x2="1124.0" y2="145.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="149.3">libpng <tspan class="bold">0</tspan></text>
+<polyline class="k-blue" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>LHa</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,159.3" fill="none"/>
+<line class="k-blue" x1="1106.0" y1="159.3" x2="1124.0" y2="159.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="163.3">LHa <tspan class="bold">0</tspan></text>
+<polyline class="k-green" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>FreeType</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,173.3" fill="none"/>
+<line class="k-green" x1="1106.0" y1="173.3" x2="1124.0" y2="173.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="177.3">FreeType <tspan class="bold">0</tspan></text>
+<polyline class="k-green" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>wipEout</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,187.3" fill="none"/>
+<line class="k-green" x1="1106.0" y1="187.3" x2="1124.0" y2="187.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="191.3">wipEout <tspan class="bold">0</tspan></text>
+<polyline class="k-green" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>NFS3</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,201.3" fill="none"/>
+<line class="k-green" x1="1106.0" y1="201.3" x2="1124.0" y2="201.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="205.3">NFS3 <tspan class="bold">0</tspan></text>
+<polyline class="k-amber" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>AmiSSL</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,215.3" fill="none"/>
+<line class="k-amber" x1="1106.0" y1="215.3" x2="1124.0" y2="215.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="219.3">AmiSSL <tspan class="bold">0</tspan></text>
+<polyline class="k-violet" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-violet)" marker-mid="url(#dot-violet)" marker-end="url(#dot-violet)"><title>cJSON</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,229.3" fill="none"/>
+<line class="k-violet" x1="1106.0" y1="229.3" x2="1124.0" y2="229.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="233.3">cJSON <tspan class="bold">0</tspan></text>
+<polyline class="k-orange" points="62.0,131.3 176.2,131.3 290.4,131.3 404.7,131.3 518.9,131.3 633.1,131.3 747.3,131.3 861.6,131.3 975.8,131.3 1090.0,131.3" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>Dhrystone</title></polyline>
+<path class="lead" d="M1093.0,131.3 L1104.0,243.3" fill="none"/>
+<line class="k-orange" x1="1106.0" y1="243.3" x2="1124.0" y2="243.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="247.3">Dhrystone <tspan class="bold">0</tspan></text>
+<polyline class="k-orange" points="62.0,131.3 176.2,149.1 290.4,149.1 404.7,149.1 518.9,149.1 633.1,149.1 747.3,149.1 861.6,149.1 975.8,149.1 1090.0,149.1" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>own code</title></polyline>
+<path class="lead" d="M1093.0,149.1 L1104.0,257.3" fill="none"/>
+<line class="k-orange" x1="1106.0" y1="257.3" x2="1124.0" y2="257.3" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="261.3">own code <tspan class="bold">-0.1%</tspan></text>
+<polyline class="k-pink" points="62.0,131.3 176.2,145.2 290.4,145.2 404.7,145.2 518.9,464.7 633.1,464.7 747.3,464.7 861.6,464.7 975.8,464.7 1090.0,464.7" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-pink)" marker-mid="url(#dot-pink)" marker-end="url(#dot-pink)"><title>newlib and libgcc</title></polyline>
+<path class="lead" d="M1093.0,464.7 L1104.0,464.7" fill="none"/>
+<line class="k-pink" x1="1106.0" y1="464.7" x2="1124.0" y2="464.7" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="468.7">newlib and libgcc <tspan class="bold">-1.0%</tspan></text>
+<polyline class="k-ink" points="62.0,131.3 176.2,137.0 290.4,137.0 404.7,137.0 518.9,223.6 633.1,223.6 747.3,223.6 861.6,223.6 975.8,223.6 1090.0,223.6" fill="none" stroke-width="3" stroke-linejoin="round" marker-start="url(#dot-ink)" marker-mid="url(#dot-ink)" marker-end="url(#dot-ink)"><title>all of Benchwork</title></polyline>
+<path class="lead" d="M1093.0,223.6 L1104.0,271.3" fill="none"/>
+<line class="k-ink" x1="1106.0" y1="271.3" x2="1124.0" y2="271.3" stroke-width="3"/>
+<text class="t bold" x="1130.0" y="275.3">all of Benchwork <tspan class="bold">-0.3%</tspan></text>
+<rect class="f-blue" x="400" y="82" width="11" height="11" rx="2"/>
+<text class="t" x="416" y="92">compression</text>
+<rect class="f-orange" x="511" y="82" width="11" height="11" rx="2"/>
+<text class="t" x="527" y="92">memory</text>
+<rect class="f-green" x="587" y="82" width="11" height="11" rx="2"/>
+<text class="t" x="603" y="92">graphics</text>
+<rect class="f-amber" x="677" y="82" width="11" height="11" rx="2"/>
+<text class="t" x="693" y="92">crypto</text>
+<rect class="f-pink" x="753" y="82" width="11" height="11" rx="2"/>
+<text class="t" x="769" y="92">libc</text>
+<rect class="f-violet" x="815" y="82" width="11" height="11" rx="2"/>
+<text class="t" x="831" y="92">text</text>
+</svg>

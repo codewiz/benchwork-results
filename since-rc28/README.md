@@ -5,8 +5,8 @@ How the PRs merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
 m68k-amigaos-gcc 16.2-rc28 change Benchwork's speed and code size.
 
 On the 68000, Benchwork is 5.7% faster at `-O2` and 8.5% at `-Os` with the PRs
-merged up to 2026-12-21. All of it comes from libgcc's helpers, the functions that
-gcc calls for what the CPU has no instruction for:
+merged up to 2026-12-21, and 2.9% and 1.4% smaller. The time comes from libgcc's
+helpers, the functions that gcc calls for what the CPU has no instruction for:
 
 - AmigaPorts/gcc#334: 32-bit and 64-bit multiplications and divisions take their
   arguments in registers.
@@ -20,21 +20,31 @@ gcc calls for what the CPU has no instruction for:
 - AmigaPorts/gcc#349: the conversions between integers and floats, in the same
   way. printf takes 3% less time, and Benchwork opens no math library any more.
 
-The 68040 and 68060 need few of these functions, and the programs measured here use
-their FPU, so they change by no more than cache layout does.
+Two PRs change the code that gcc generates:
 
-These PRs have no step of their own. Benchwork's times changed by less than 1% with
-them, or they don't change code that it has:
+- AmigaPorts/gcc#339: less automatic inlining at `-O2` when tuning for the 68000.
+  Benchwork is 8 KB (1.7%) smaller there, and no slower.
+- AmigaPorts/gcc#340: inline code for `memmove()` when the two pointers overlap at
+  a known offset. memmove-small takes 65% less time on the 68040 and 42% less on
+  the 68060.
+
+The 68040 and 68060 need few of the helpers, and the programs measured here use
+their FPU, so apart from #340 they change by no more than cache layout does.
+
+These PRs have no step of their own, or an unnamed one. Benchwork's times and code
+size changed by less than 1% with them, or they don't change code that it has:
 
 - AmigaPorts/gcc#314, #320, #328, #330, #332, #333, #341 and #342, and
   AmigaPorts/newlib-cygwin#88: measured, and every time is the same as rc28's.
-- AmigaPorts/gcc#356, with #358: `long long` conversions, 64-bit shifts and bit
-  counts in libgcc. Benchwork hardly uses them: on the 68000, strtod takes 0.9%
-  less time and the code is 164 bytes larger.
+- AmigaPorts/gcc#356, with #358, the unnamed step after #349: `long long`
+  conversions, 64-bit shifts and bit counts in libgcc. Benchwork hardly uses them:
+  on the 68000, strtod takes 0.9% less time and the code is 164 bytes larger.
+- AmigaPorts/gcc#352 and #355: measured, and Benchwork's code is the same as
+  before.
 - AmigaPorts/gcc#329, #331 and #345 are part of the step of #334, and #346 and
   #348 of #347. AmigaPorts/newlib-cygwin#89 and #90 are newlib's part of #347 and
   #349.
-- AmigaPorts/gcc#324, #325, #326, #327 and #353, and AmigaPorts/newlib-cygwin#91,
+- AmigaPorts/gcc#324, #325, #326, #327, #353 and #357, and AmigaPorts/newlib-cygwin#91,
   change only libstdc++, the tests or the compiler's timing report.
 
 The [tables](tables.md) have the numbers.
@@ -52,6 +62,10 @@ steps use it, and it doesn't change rc28's times.
 The benchmarks check their results. nfs3-project and nfs3-clip have other results on
 the 68000 with AmigaPorts/gcc#347, the same as with an FPU:
 `mathieeesingbas.library` rounds some floats wrongly.
+
+The code size is the size of the program's code section. Each part of Benchwork is
+a directory of its `third_party/`, with the sources of zlib, libpng and the others,
+or Benchwork's own code. newlib and libgcc are the rest of the program.
 
 The times are cycle counts from
 [volamos](https://github.com/sidick/volamos):
@@ -76,9 +90,13 @@ two sets can't be compared.
 
 ![Time of each benchmark on the 68000 at -O2](000-O2.svg)
 
+![Code size of each part of Benchwork on the 68000 at -O2](000-O2-size.svg)
+
 ### -Os
 
 ![Time of each benchmark on the 68000 at -Os](000-Os.svg)
+
+![Code size of each part of Benchwork on the 68000 at -Os](000-Os-size.svg)
 
 ## 68040
 
@@ -86,12 +104,18 @@ two sets can't be compared.
 
 ![Time of each benchmark on the 68040 at -O2](040-O2.svg)
 
+![Code size of each part of Benchwork on the 68040 at -O2](040-O2-size.svg)
+
 ### -Os
 
 ![Time of each benchmark on the 68040 at -Os](040-Os.svg)
+
+![Code size of each part of Benchwork on the 68040 at -Os](040-Os-size.svg)
 
 ## 68060
 
 ### -O2
 
 ![Time of each benchmark on the 68060 at -O2](060-O2.svg)
+
+![Code size of each part of Benchwork on the 68060 at -O2](060-O2-size.svg)
