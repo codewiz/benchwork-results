@@ -5,7 +5,7 @@ How the PRs merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
 m68k-amigaos-gcc 16.2-rc28 change Benchwork's speed and code size.
 
 On the 68000, Benchwork is 5.7% faster at `-O2` and 8.5% at `-Os` with the PRs
-merged up to 2026-12-20. All of it comes from libgcc's helpers, the functions that
+merged up to 2026-12-21. All of it comes from libgcc's helpers, the functions that
 gcc calls for what the CPU has no instruction for:
 
 - AmigaPorts/gcc#334: 32-bit and 64-bit multiplications and divisions take their
@@ -23,15 +23,19 @@ gcc calls for what the CPU has no instruction for:
 The 68040 and 68060 need few of these functions, and the programs measured here use
 their FPU, so they change by no more than cache layout does.
 
-These PRs have no step of their own. Benchwork's times didn't change with them, or
-they don't change code that it has:
+These PRs have no step of their own. Benchwork's times changed by less than 1% with
+them, or they don't change code that it has:
 
 - AmigaPorts/gcc#314, #320, #328, #330, #332, #333, #341 and #342, and
   AmigaPorts/newlib-cygwin#88: measured, and every time is the same as rc28's.
+- AmigaPorts/gcc#356, with #358: `long long` conversions, 64-bit shifts and bit
+  counts in libgcc. Benchwork hardly uses them: on the 68000, strtod takes 0.9%
+  less time and the code is 164 bytes larger.
 - AmigaPorts/gcc#329, #331 and #345 are part of the step of #334, and #346 and
-  #348 of #347.
-- AmigaPorts/gcc#324, #325, #326 and #327 change only libstdc++, the tests or the
-  compiler's timing report.
+  #348 of #347. AmigaPorts/newlib-cygwin#89 and #90 are newlib's part of #347 and
+  #349.
+- AmigaPorts/gcc#324, #325, #326, #327 and #353, and AmigaPorts/newlib-cygwin#91,
+  change only libstdc++, the tests or the compiler's timing report.
 
 The [tables](tables.md) have the numbers.
 
