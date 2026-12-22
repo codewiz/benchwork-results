@@ -12,6 +12,7 @@ from results import (
     LAST,
     LIBRARY,
     MINOR,
+    PARTS,
     SET,
     SPAN,
     STEPS,
@@ -20,6 +21,7 @@ from results import (
     config_name,
     geomean,
     label,
+    parts,
     size,
     times,
     url,
@@ -57,6 +59,17 @@ totals(STEPS[HEAD])
 if LAST > HEAD:
     out += ["## Merged and open PRs", "", f"The changes from {BASE} with the open PRs too.", ""]
     totals(STEPS[LAST])
+
+out += ["## Code size of each part", "",
+        f"The code size of each part of Benchwork, with all the merged PRs, and the change from {BASE}.", ""]
+table("", *map(config_name, CONFIGS))
+for p, (name, _) in PARTS.items():
+    cells = [f"{parts(STEPS[HEAD], c)[p]} ({change(parts(BASE, c)[p], parts(STEPS[HEAD], c)[p], 1)})" for c in CONFIGS]
+    out.append(f"| {name} | " + " | ".join(cells) + " |")
+cells = [f"{size(STEPS[HEAD], c)} ({change(size(BASE, c), size(STEPS[HEAD], c), 1)})" for c in CONFIGS]
+out.append("| all of Benchwork | " + " | ".join(cells) + " |")
+out.append("")
+
 
 def row(name, old, new):
     cells = []

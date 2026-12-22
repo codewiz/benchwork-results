@@ -3,6 +3,7 @@
 #
 # - <set>/summary.svg: the geometric means of the times and the code size of each configuration
 # - <set>/<config>.svg: the time of each benchmark
+# - <set>/<config>-size.svg: the code size of each part of Benchwork
 #
 # Usage: chart.py <set>
 import math
@@ -16,6 +17,7 @@ from results import (
     LAST,
     LIBRARY,
     MINOR,
+    PARTS,
     SET,
     SPAN,
     STEPS,
@@ -24,6 +26,7 @@ from results import (
     config_name,
     geomean,
     label,
+    parts,
     size,
     times,
 )
@@ -152,7 +155,8 @@ def panel(out, title, top, height, series):
         out.append(f'<path class="lead" d="M{end + 3:.1f},{y(vs[-1]):.1f} L{end + 14:.1f},{at[k]:.1f}" fill="none"/>')
         out.append(f'<line class="k-{color}" x1="{end + 16:.1f}" y1="{at[k]:.1f}" x2="{end + 34:.1f}" '
                    f'y2="{at[k]:.1f}" stroke-width="{width}"{dashes}/>')
-        bold = " bold" if name == "geomean" else ""
+        # the total, as the thick line
+        bold = " bold" if width >= 3 else ""
         out.append(f'<text class="t{bold}" x="{end + 40:.1f}" y="{at[k] + 4:.1f}">{esc(name)} '
                    f'<tspan class="bold">{f"{vs[-1]:+.1f}%" if abs(vs[-1]) >= 0.05 else "0"}</tspan></text>')
 
@@ -212,7 +216,20 @@ def benchmarks(config):
           GROUP_COLORS.items())
 
 
+def sizes(config):
+    cpu, opt = config.split("-")
+    series = [(name, percent([parts(s, config)[p] for s in STEPS]), GROUP_COLORS[group], "", 1.6)
+              for p, (name, group) in PARTS.items()]
+    series.append(("all of Benchwork", percent([size(s, config) for s in STEPS]), "ink", "", 3))
+    chart(SET / f"{config}-size.svg", f"m68k-amigaos-gcc {SPAN}: code size on the {CPUS[cpu]} at -{opt}",
+          [f"Benchwork built with {FLAGS[cpu]} -{opt}, with newlib. {STEP_NOTE}",
+           f"The parts are the sources in Benchwork's third_party/ and its own code. {LOG_NOTE}"],
+          [("Code size of each part of Benchwork", 360, series)],
+          GROUP_COLORS.items())
+
+
 check()
 summary()
 for c in CONFIGS:
     benchmarks(c)
+    sizes(c)

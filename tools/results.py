@@ -56,6 +56,28 @@ def size(step, config):
     return int(re.search(r"^text size: (\d+)$", output(step, config), re.MULTILINE)[1])
 
 
+# The parts of Benchwork, in run.sh's .sizes files, with their names and the group of benchmarks that uses
+# them
+PARTS = {
+    "zlib": ("zlib", "compression"), "libpng": ("libpng", "compression"), "lha": ("LHa", "compression"),
+    "freetype": ("FreeType", "graphics"), "wipeout": ("wipEout", "graphics"), "nfs3": ("NFS3", "graphics"),
+    "amissl": ("AmiSSL", "crypto"), "cjson": ("cJSON", "text"), "dhry": ("Dhrystone", "memory"),
+    "benchwork": ("own code", "memory"), "libraries": ("newlib and libgcc", "libc"),
+}
+
+
+@cache
+def parts(step, config):
+    """The code size of each part of Benchwork."""
+    sizes = {}
+    for line in (SET / "raw" / f"{step}-{config}.sizes").read_text().splitlines():
+        name, value = line.split()
+        sizes[name] = int(value)
+    if set(sizes) != set(PARTS) or sum(sizes.values()) != size(step, config):
+        sys.exit(f"{step}-{config}.sizes: wrong parts or sizes")
+    return sizes
+
+
 # The memory and C library benchmarks are apart from the application workloads, because memmove()'s
 # large changes would hide the others. A set has the ones of its version of Benchwork.
 GROUPS = {

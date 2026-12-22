@@ -1,8 +1,10 @@
 #!/bin/bash
 # Measures a set: Benchwork with a growing stack of gcc and newlib PRs, the steps of <set>/steps.txt.
-# The output of each run goes to <set>/raw/<step>-<config>.txt, with Benchwork's code size at the end.
+# The output of each run goes to <set>/raw/<step>-<config>.txt, with Benchwork's code size at the end, and
+# the code size of each part of Benchwork to <set>/raw/<step>-<config>.sizes.
 #
-# - It skips the runs that are already there, so a new PR only needs a new line in steps.txt.
+# - It skips the runs that are already there, so a new PR only needs a new line in steps.txt. A run without
+#   its .sizes file is built again, not run, and must have the code size it had.
 # - It builds only cc1, cc1plus, libgcc and newlib. The rest of the toolchain is the same for every step:
 #   a copy of --prefix, with the binutils of --binutils, another toolchain, if a PR needs newer ones.
 # - gcc and newlib come from the checkouts in --toolchain, and Benchwork from the one in --benchwork, at
@@ -169,12 +171,32 @@ run() {
     rm -r "$dir"
 }
 
+# The text size of each part of a Benchwork build: each directory of third_party/, Benchwork's own code,
+# and the libraries it links, the rest of the program
+parts() {
+    local build=$1 program=$2
+    (cd "$build" && find . -name '*.o' | sort | xargs m68k-amigaos-size) | awk -v total="$(m68k-amigaos-size "$program" |
+        awk 'END { print $1 }')" '
+        NR > 1 {
+            n = split($6, path, "/")
+            part = path[2] == "third_party" && n > 3 ? path[3] : "benchwork"
+            size[part] += $1
+            objects += $1
+        }
+        END {
+            for (part in size) {
+                print part, size[part]
+            }
+            print "libraries", total - objects
+        }' | sort
+}
+
 # Builds newlib and Benchwork with a compiler, and runs it.
 bench() {
     local step=$1 cc=$2 commit=$3 gcc=$4 c name cpuflags opt lib vargs out
     for c in "${configs[@]}"; do
         IFS='|' read -r name cpuflags opt lib vargs <<<"$c"
-        [ ! -s "$raw/$step-$name.txt" ] || continue
+        [ ! -s "$raw/$step-$name.txt" ] || [ ! -s "$raw/$step-$name.sizes" ] || continue
         build_newlib "$step" "$cc" "$commit" "$gcc"
         read -ra vargs <<<"$vargs"
         out=$work/bench/$step-$name
@@ -186,7 +208,19 @@ bench() {
             log "FAILED to build $step-$name"
             continue
         fi
+        parts "$out/build" "$out/benchwork" >"$work/bench/$step-$name.sizes"
         rm -rf "$out/build"
+        if [ -s "$raw/$step-$name.txt" ]; then
+            if [ "$(m68k-amigaos-size "$out/benchwork" | awk 'END { print "text size: " $1 }')" = \
+                "$(grep '^text size: ' "$raw/$step-$name.txt")" ]; then
+                mv "$work/bench/$step-$name.sizes" "$raw/"
+            else
+                log "FAILED: $step-$name has another code size than its run"
+            fi
+            rm -r "$out"
+            continue
+        fi
+        mv "$work/bench/$step-$name.sizes" "$raw/"
         run "$step-$name" "${vargs[@]}" &
     done
     wait
@@ -196,7 +230,7 @@ bench() {
 complete() {
     local c
     for c in "${configs[@]}"; do
-        [ -s "$raw/$1-${c%%|*}.txt" ] || return 1
+        [ -s "$raw/$1-${c%%|*}.txt" ] && [ -s "$raw/$1-${c%%|*}.sizes" ] || return 1
     done
 }
 
