@@ -73,13 +73,13 @@ The times are cycle counts from
 | CPU | compiler options | volamos options |
 |---|---|---|
 | 68000 | `-m68000`, soft float | `--clock-mhz 7.09 --cpu 68000` |
-| 68040 | `-m68040 -m68881` | `--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640` |
-| 68060 | `-m68020-60 -m68881` | `--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1` |
+| 68040 | `-m68040 -m68881` | `--clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640` |
+| 68060 | `-m68020-60 -m68881` | `--clock-mhz 50 --cpu 68060 --fpu --cache --mem-wait 13.1,9.1` |
 
 A PR can also move unrelated code and data to other cache lines. On the 68040
-and 68060, this can change the time of a benchmark by 3% to 4%.
+and 68060, this can change the time of a benchmark by up to 6%.
 
-volamos is 0.27.0 (sidick/volamos@04b66d1), and Benchwork codewiz/benchwork@b5333f6. Since the
+volamos is the 0.28.0 release, and Benchwork codewiz/benchwork@b5333f6. Since the
 [rc27 set](../since-rc27/README.md), volamos has other timings for the 68040, and
 Benchwork has the sort-long benchmark and the AmiSSL 6.2 sources, so the times of the
 two sets can't be compared.

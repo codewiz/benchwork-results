@@ -22,9 +22,9 @@ sort-long            1  21038.998  21038.998      48.6715 sort/s   a1cadd54
 json-parse           1   7080.340   7080.340       6.8866 KB/s     1c3a3207
 json-print           1   6983.436   6983.436       6.9822 KB/s     248643e7
 wipeout-tris         1 180539.010 180539.010       453.75 tri/s    56eb6a28
-strtod               1   6974.340   6974.340       322.61 num/s    45e36488
+strtod               1   6974.342   6974.342       322.61 num/s    45e36488
 printf               1  17365.476  17365.476       103.65 num/s    25d517e2
-qsort                1   9047.934   9047.934      3978.81 elem/s   7cbfe4ea
+qsort                1   9047.933   9047.933      3978.81 elem/s   7cbfe4ea
 math-trans           1   5226.367   5226.367       146.95 call/s   6aa5bd9d
 nfs3-project         1 230331.910 230331.910       217.08 vert/s   ce184046
 nfs3-clip            1 155537.618 155537.618      38.5759 poly/s   d025b2b2
@@ -40,7 +40,7 @@ GEOMEAN                 22970.487
   crypto                32047.243
   memory                23082.523
   libc                   8699.310
-volamos: 12045296472 emulated cycles, 1698.913466 s at 7.09 MHz
-volamos: 1091965604 instructions, 2012540391 bus accesses (1723351836 read / 289188555 write), 11.03 cycles/instr, 1.84 accesses/instr
+volamos: 12045297744 emulated cycles, 1698.913645 s at 7.09 MHz
+volamos: 1091965810 instructions, 2012540670 bus accesses (1723352115 read / 289188555 write), 11.03 cycles/instr, 1.84 accesses/instr
 volamos: 669 native library calls ran in zero emulated cycles: exec.library/AllocVec x161, exec.library/FreeVec x158, exec.library/AllocMem x62, exec.library/FreeMem x62, timer.device/ReadEClock x61, and 20 more
 text size: 481292

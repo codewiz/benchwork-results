@@ -21,7 +21,7 @@ memmove-large        1  23729.937  23729.937      1213.66 KB/s     f35b1b34
 sort-long            1  21038.998  21038.998      48.6715 sort/s   a1cadd54
 json-parse           1   7064.123   7064.123       6.9025 KB/s     1c3a3207
 json-print           1   6933.895   6933.895       7.0321 KB/s     248643e7
-wipeout-tris         1 144511.615 144511.615       566.87 tri/s    56eb6a28
+wipeout-tris         1 144511.613 144511.613       566.87 tri/s    56eb6a28
 strtod               1   6805.215   6805.215       330.63 num/s    45e36488
 printf               1  16848.110  16848.110       106.84 num/s    25d517e2
 qsort                1   9047.933   9047.933      3978.81 elem/s   7cbfe4ea
@@ -40,7 +40,7 @@ GEOMEAN                 22245.814
   crypto                32047.242
   memory                23082.523
   libc                   7964.348
-volamos: 11275262350 emulated cycles, 1590.304986 s at 7.09 MHz
-volamos: 1032525092 instructions, 1875231488 bus accesses (1616142884 read / 259088604 write), 10.92 cycles/instr, 1.82 accesses/instr
+volamos: 11275260642 emulated cycles, 1590.304745 s at 7.09 MHz
+volamos: 1032524859 instructions, 1875231131 bus accesses (1616142528 read / 259088603 write), 10.92 cycles/instr, 1.82 accesses/instr
 volamos: 669 native library calls ran in zero emulated cycles: exec.library/AllocVec x161, exec.library/FreeVec x158, exec.library/AllocMem x62, exec.library/FreeMem x62, timer.device/ReadEClock x61, and 20 more
 text size: 480840

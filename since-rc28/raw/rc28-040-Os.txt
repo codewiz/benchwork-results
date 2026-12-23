@@ -2,46 +2,46 @@ benchwork stack built with m68k-amigaos-gcc (AmigaDev 16.2-rc28) 16.2.1b 2026101
 CFLAGS: -Os -m68040 -m68881
 
 BENCHMARK        LOOPS     MIN MS     AVG MS         RATE UNITS    CHECK
-dhrystone            4    450.246    450.246     44420.16 Dhry/s   c4ec3a15
-scene-2d             1   3879.259   3879.259     32995.99 px/s     2a24ad1d
-quantize-floyd       1   1116.453   1116.453     57324.40 px/s     c022ba22
-lha-pack             1   2075.009   2075.009      30.8432 KB/s     2462e10d
-lha-unpack           4    400.284    400.284       159.89 KB/s     9a045ec7
-zlib-deflate         1   2350.897   2350.897      27.2237 KB/s     322e1d52
-zlib-inflate         4    400.740    400.740       479.11 KB/s     dfaebcb8
-png-encode           1   1810.635   1810.635     35346.72 px/s     39903a8d
-png-decode           1   1516.111   1516.111    126639.80 px/s     1e005d23
-ftgrays              1   1000.328   1000.328       563.82 glyph/s  63e5d3f9
-memcpy-small         1   4022.715   4022.715     13265.29 KB/s     8ab9b7c4
-memcpy-large         1   5038.570   5038.570      4555.56 KB/s     500fba36
-memcpy-var-small     1   2420.431   2420.431      3101.04 KB/s     41e13237
-memcpy-var-large     1   6711.216   6711.216      4463.14 KB/s     d8f85839
-memmove-small        4    498.570    498.570     14040.15 KB/s     4ad1103c
-memmove-large        1   2156.679   2156.679     13353.86 KB/s     f35b1b34
-sort-long            1   1121.497   1121.497       913.07 sort/s   a1cadd54
-json-parse           2    560.321    560.321      87.0211 KB/s     1c3a3207
-json-print           2    695.924    695.924      70.0648 KB/s     248643e7
-wipeout-tris         1   3584.660   3584.660     22852.93 tri/s    56eb6a28
-strtod               4    433.662    433.662      5188.37 num/s    45e36488
-printf               2    796.534    796.534      2259.79 num/s    25d517e2
-qsort                4    477.565    477.565     75382.41 elem/s   7cbfe4ea
-math-trans          32     39.576     39.576     19405.70 call/s   6aa5bd9d
-nfs3-project         1   4056.235   4056.235     12326.70 vert/s   a12e9d08
-nfs3-clip            1   3256.782   3256.782      1842.31 poly/s   b256492e
-sha512               1   5086.795   5086.795      25.1632 KB/s     f0abf865
-aesgcm               1   1448.244   1448.244      88.3829 KB/s     872ba96e
-chacha20poly1305     2    591.382    591.382       216.44 KB/s     49655b37
-x25519               1   1229.564   1229.564       0.8133 kex/s    f7aaa642
+dhrystone            4    447.055    447.055     44737.22 Dhry/s   c4ec3a15
+scene-2d             1   3879.199   3879.199     32996.50 px/s     2a24ad1d
+quantize-floyd       1   1116.675   1116.675     57313.01 px/s     c022ba22
+lha-pack             1   2075.271   2075.271      30.8393 KB/s     2462e10d
+lha-unpack           4    403.775    403.775       158.50 KB/s     9a045ec7
+zlib-deflate         1   2352.155   2352.155      27.2091 KB/s     322e1d52
+zlib-inflate         4    400.885    400.885       478.94 KB/s     dfaebcb8
+png-encode           1   1808.990   1808.990     35378.86 px/s     39903a8d
+png-decode           1   1513.033   1513.033    126897.43 px/s     1e005d23
+ftgrays              2    994.093    994.093       567.35 glyph/s  63e5d3f9
+memcpy-small         1   4037.596   4037.596     13216.40 KB/s     8ab9b7c4
+memcpy-large         1   5038.034   5038.034      4556.05 KB/s     500fba36
+memcpy-var-small     1   2396.866   2396.866      3131.53 KB/s     41e13237
+memcpy-var-large     1   6699.712   6699.712      4470.81 KB/s     d8f85839
+memmove-small        4    498.569    498.569     14040.18 KB/s     4ad1103c
+memmove-large        1   2156.432   2156.432     13355.39 KB/s     f35b1b34
+sort-long            1   1121.478   1121.478       913.08 sort/s   a1cadd54
+json-parse           2    557.225    557.225      87.5046 KB/s     1c3a3207
+json-print           2    694.679    694.679      70.1904 KB/s     248643e7
+wipeout-tris         1   3567.454   3567.454     22963.16 tri/s    56eb6a28
+strtod               4    438.996    438.996      5125.33 num/s    45e36488
+printf               2    788.159    788.159      2283.80 num/s    25d517e2
+qsort                4    477.566    477.566     75382.25 elem/s   7cbfe4ea
+math-trans          32     40.680     40.680     18879.06 call/s   6aa5bd9d
+nfs3-project         1   4056.222   4056.222     12326.74 vert/s   a12e9d08
+nfs3-clip            1   3256.522   3256.522      1842.46 poly/s   b256492e
+sha512               1   5086.076   5086.076      25.1667 KB/s     f0abf865
+aesgcm               1   1438.788   1438.788      88.9638 KB/s     872ba96e
+chacha20poly1305     2    591.293    591.293       216.47 KB/s     49655b37
+x25519               1   1231.477   1231.477       0.8120 kex/s    f7aaa642
 
-GEOMEAN                  1261.938
-  compression            1135.903
-  graphics               2428.558
-  text                    624.452
-  crypto                 1521.340
-  memory                 1912.207
-  libc                    284.253
-volamos: 2867279137 emulated cycles, 114.691165 s at 25 MHz
-volamos: 844690036 instructions, 1626151783 bus accesses (1436208951 read / 189942832 write), 3.39 cycles/instr, 1.93 accesses/instr
-volamos: modeled memory: 281371993 data reads touching 292238480 cache lines -- 272185229 hits, 20053251 line fills (93.1% hit) -- and 189942832 writes causing 8718205 dirty-line writebacks
-volamos: 841 native library calls ran in zero emulated cycles: exec.library/AllocVec x185, exec.library/FreeVec x182, timer.device/ReadEClock x103, exec.library/AllocMem x90, exec.library/FreeMem x90, and 17 more
+GEOMEAN                  1261.820
+  compression            1137.184
+  graphics               2424.125
+  text                    622.168
+  crypto                 1519.330
+  memory                 1908.587
+  libc                    286.334
+volamos: 2925851060 emulated cycles, 117.034042 s at 25 MHz
+volamos: 865343290 instructions, 1667418756 bus accesses (1472622202 read / 194796554 write), 3.38 cycles/instr, 1.93 accesses/instr
+volamos: modeled memory: 288332231 data reads touching 299908828 cache lines -- 279593028 hits, 20315800 line fills (93.2% hit) -- and 194796554 writes causing 8921935 dirty-line writebacks
+volamos: 845 native library calls ran in zero emulated cycles: exec.library/AllocVec x185, exec.library/FreeVec x182, timer.device/ReadEClock x105, exec.library/AllocMem x90, exec.library/FreeMem x90, and 17 more
 text size: 406240

@@ -10,9 +10,9 @@ The changes since rc28, with all the merged PRs: the geometric mean of the times
 |---|---:|---:|---:|---:|
 | 68000 -O2 | -6.0% | -5.3% | -5.7% | -2.9% |
 | 68000 -Os | -10.5% | -5.3% | -8.5% | -1.4% |
-| 68040 -O2 | 0 | -8.4% | -3.5% | -0.3% |
+| 68040 -O2 | +0.1% | -8.3% | -3.4% | -0.3% |
 | 68040 -Os | 0 | +0.2% | +0.1% | -0.3% |
-| 68060 -O2 | +0.1% | -4.6% | -1.8% | -0.3% |
+| 68060 -O2 | +0.1% | -4.4% | -1.7% | -0.3% |
 
 ## Code size of each part
 
@@ -40,15 +40,15 @@ minor PRs merged in a row share one line.
 
 | PR | 68000 -O2 | 68000 -Os | 68040 -O2 | 68040 -Os | 68060 -O2 |
 |---|---:|---:|---:|---:|---:|
-| [#334](https://github.com/AmigaPorts/gcc/pull/334) | -1.09%<br>-1436 | -1.97%<br>-2684 | -0.02%<br>-212 | +0.07%<br>-72 | -0.10%<br>-196 |
+| [#334](https://github.com/AmigaPorts/gcc/pull/334) | -1.09%<br>-1436 | -1.97%<br>-2684 | -0.08%<br>-212 | +0.06%<br>-72 | +0.02%<br>-196 |
 | [#335](https://github.com/AmigaPorts/gcc/pull/335) | -0.20%<br>-1256 | -0.20%<br>-848 |  |  |  |
 | [#343](https://github.com/AmigaPorts/gcc/pull/343) | -0.76%<br>+16 | -3.12%<br>+40 |  |  |  |
-| [#344](https://github.com/AmigaPorts/gcc/pull/344) | -0.25%<br>-1824 | -0.25%<br>-1944 | -0.04%<br>-1096 | +0.02%<br>-1096 | +0.09%<br>-1096 |
+| [#344](https://github.com/AmigaPorts/gcc/pull/344) | -0.25%<br>-1824 | -0.25%<br>-1944 | -0.05%<br>-1096 | +0.03%<br>-1096 | +0.07%<br>-1096 |
 | [#347](https://github.com/AmigaPorts/gcc/pull/347) | -3.15%<br>-452 | -2.87%<br>+240 |  |  |  |
 | [#349](https://github.com/AmigaPorts/gcc/pull/349) | -0.36%<br>-968 | -0.34%<br>-756 |  |  |  |
 | minor: [#356](https://github.com/AmigaPorts/gcc/pull/356) | -0.03%<br>+164 | -0.03%<br>+164 |  |  |  |
 | [#339](https://github.com/AmigaPorts/gcc/pull/339) | +0.01%<br>-8200 |  |  |  |  |
-| [#340](https://github.com/AmigaPorts/gcc/pull/340) |  |  | -3.40%<br>+144 |  | -1.81%<br>+68 |
+| [#340](https://github.com/AmigaPorts/gcc/pull/340) |  |  | -3.24%<br>+144 |  | -1.83%<br>+68 |
 
 ## Benchmarks that changed
 
@@ -57,7 +57,7 @@ The benchmarks that each PR changes by 3% or more, without the minor PRs.
 - [#334](https://github.com/AmigaPorts/gcc/pull/334): m68k-amigaos: pass the arguments of the integer helpers in registers
   - 68000 -O2: scene-2d -8.4%, quantize-floyd -4.4%, ftgrays -5.6%, json-print -4.4%, printf -6.4%
   - 68000 -Os: scene-2d -13.3%, quantize-floyd -4.2%, ftgrays -5.4%, json-print -4.3%, printf -6.4%, chacha20poly1305 -9.0%, x25519 -11.7%
-  - 68040 -Os: printf -3.1%
+  - 68040 -O2: printf +3.1%, math-trans -5.8%
 - [#343](https://github.com/AmigaPorts/gcc/pull/343): m68k-amigaos: faster 32-bit and 64-bit multiply helpers
   - 68000 -O2: json-print -4.2%, printf -9.9%
   - 68000 -Os: json-print -4.1%, printf -9.9%, chacha20poly1305 -31.4%, x25519 -29.0%
@@ -71,5 +71,5 @@ The benchmarks that each PR changes by 3% or more, without the minor PRs.
   - 68000 -O2: printf -3.2%
   - 68000 -Os: printf -3.2%
 - [#340](https://github.com/AmigaPorts/gcc/pull/340): m68k: inline memmove with a known overlapping pointer offset
-  - 68040 -O2: memmove-small -64.6%
+  - 68040 -O2: memmove-small -64.6%, math-trans +3.1%
   - 68060 -O2: memmove-small -42.4%

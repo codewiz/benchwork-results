@@ -103,7 +103,7 @@
 <path class="lead" d="M1093.0,579.4 L1104.0,579.4" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="579.4" x2="1124.0" y2="579.4" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="583.4">x25519 <tspan class="bold">-37.3%</tspan></text>
-<polyline class="k-violet" points="62.0,135.8 176.2,135.8 290.4,193.3 404.7,193.4 518.9,193.4 633.1,209.3 747.3,281.7 861.6,281.7 975.8,281.7 1090.0,281.7" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-violet)" marker-mid="url(#dot-violet)" marker-end="url(#dot-violet)"><title>json-parse</title></polyline>
+<polyline class="k-violet" points="62.0,135.8 176.2,135.8 290.4,193.4 404.7,193.4 518.9,193.4 633.1,209.3 747.3,281.7 861.6,281.7 975.8,281.7 1090.0,281.7" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-violet)" marker-mid="url(#dot-violet)" marker-end="url(#dot-violet)"><title>json-parse</title></polyline>
 <path class="lead" d="M1093.0,281.7 L1104.0,281.7" fill="none"/>
 <line class="k-violet" x1="1106.0" y1="281.7" x2="1124.0" y2="281.7" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="285.7">json-parse <tspan class="bold">-2.1%</tspan></text>

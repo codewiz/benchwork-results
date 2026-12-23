@@ -152,21 +152,21 @@
 <line class="k-orange" x1="1106.0" y1="732.4" x2="1124.0" y2="732.4" stroke-width="1.6"/>
 <text class="t" x="1130.0" y="736.4">dhrystone <tspan class="bold">0</tspan></text>
 <polyline class="k-orange" points="62.0,732.4 176.2,732.4 290.4,732.4 404.7,732.4 518.9,732.4 633.1,732.4 747.3,732.4 861.6,732.4 975.8,732.4 1090.0,732.4" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>memcpy-small</title></polyline>
-<path class="lead" d="M1093.0,732.4 L1104.0,760.4" fill="none"/>
-<line class="k-orange" x1="1106.0" y1="760.4" x2="1124.0" y2="760.4" stroke-width="1.6"/>
-<text class="t" x="1130.0" y="764.4">memcpy-small <tspan class="bold">0</tspan></text>
-<polyline class="k-orange" points="62.0,732.4 176.2,732.4 290.4,732.4 404.7,732.4 518.9,732.4 633.1,732.4 747.3,732.4 861.6,732.4 975.8,732.4 1090.0,732.4" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>memcpy-large</title></polyline>
 <path class="lead" d="M1093.0,732.4 L1104.0,774.4" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="774.4" x2="1124.0" y2="774.4" stroke-width="1.6"/>
-<text class="t" x="1130.0" y="778.4">memcpy-large <tspan class="bold">0</tspan></text>
-<polyline class="k-orange" points="62.0,732.4 176.2,732.4 290.4,732.4 404.7,732.4 518.9,732.4 633.1,732.4 747.3,732.4 861.6,732.4 975.8,732.4 1090.0,732.4" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>memcpy-var-small</title></polyline>
+<text class="t" x="1130.0" y="778.4">memcpy-small <tspan class="bold">0</tspan></text>
+<polyline class="k-orange" points="62.0,732.4 176.2,732.4 290.4,732.4 404.7,732.4 518.9,732.4 633.1,732.4 747.3,732.4 861.6,732.4 975.8,732.4 1090.0,732.4" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>memcpy-large</title></polyline>
 <path class="lead" d="M1093.0,732.4 L1104.0,788.4" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="788.4" x2="1124.0" y2="788.4" stroke-width="1.6"/>
-<text class="t" x="1130.0" y="792.4">memcpy-var-small <tspan class="bold">0</tspan></text>
-<polyline class="k-orange" points="62.0,732.4 176.2,732.4 290.4,732.4 404.7,732.4 518.9,732.4 633.1,732.4 747.3,732.4 861.6,732.4 975.8,732.4 1090.0,732.4" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>memcpy-var-large</title></polyline>
+<text class="t" x="1130.0" y="792.4">memcpy-large <tspan class="bold">0</tspan></text>
+<polyline class="k-orange" points="62.0,732.4 176.2,732.4 290.4,732.4 404.7,732.4 518.9,732.4 633.1,732.4 747.3,732.4 861.6,732.4 975.8,732.4 1090.0,732.4" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>memcpy-var-small</title></polyline>
 <path class="lead" d="M1093.0,732.4 L1104.0,802.4" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="802.4" x2="1124.0" y2="802.4" stroke-width="1.6"/>
-<text class="t" x="1130.0" y="806.4">memcpy-var-large <tspan class="bold">0</tspan></text>
+<text class="t" x="1130.0" y="806.4">memcpy-var-small <tspan class="bold">0</tspan></text>
+<polyline class="k-orange" points="62.0,732.4 176.2,732.4 290.4,732.4 404.7,732.4 518.9,732.4 633.1,732.4 747.3,732.4 861.6,732.4 975.8,732.4 1090.0,732.4" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>memcpy-var-large</title></polyline>
+<path class="lead" d="M1093.0,732.4 L1104.0,760.4" fill="none"/>
+<line class="k-orange" x1="1106.0" y1="760.4" x2="1124.0" y2="760.4" stroke-width="1.6"/>
+<text class="t" x="1130.0" y="764.4">memcpy-var-large <tspan class="bold">0</tspan></text>
 <polyline class="k-orange" points="62.0,732.4 176.2,732.4 290.4,732.4 404.7,732.4 518.9,732.4 633.1,732.4 747.3,732.4 861.6,732.4 975.8,732.4 1090.0,732.4" fill="none" stroke-width="1.6" stroke-linejoin="round" marker-start="url(#dot-orange)" marker-mid="url(#dot-orange)" marker-end="url(#dot-orange)"><title>memmove-small</title></polyline>
 <path class="lead" d="M1093.0,732.4 L1104.0,816.4" fill="none"/>
 <line class="k-orange" x1="1106.0" y1="816.4" x2="1124.0" y2="816.4" stroke-width="1.6"/>

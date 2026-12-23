@@ -21,15 +21,15 @@ memmove-large        1  23729.937  23729.937      1213.66 KB/s     f35b1b34
 sort-long            1  21038.998  21038.998      48.6715 sort/s   a1cadd54
 json-parse           1   7080.340   7080.340       6.8866 KB/s     1c3a3207
 json-print           1   7864.670   7864.670       6.1998 KB/s     248643e7
-wipeout-tris         1 180539.010 180539.010       453.75 tri/s    56eb6a28
-strtod               1   7053.128   7053.128       319.01 num/s    45e36488
+wipeout-tris         1 180539.012 180539.012       453.75 tri/s    56eb6a28
+strtod               1   7053.129   7053.129       319.01 num/s    45e36488
 printf               1  19280.566  19280.566      93.3583 num/s    25d517e2
 qsort                1   9148.869   9148.869      3934.91 elem/s   7cbfe4ea
-math-trans           1   5226.365   5226.365       146.95 call/s   6aa5bd9d
+math-trans           1   5226.367   5226.367       146.95 call/s   6aa5bd9d
 nfs3-project         1 230331.910 230331.910       217.08 vert/s   ce184046
 nfs3-clip            1 155537.616 155537.616      38.5759 poly/s   d025b2b2
 sha512               1  42302.587  42302.587       3.0258 KB/s     f0abf865
-aesgcm               1  35457.105  35457.105       3.6100 KB/s     872ba96e
+aesgcm               1  35457.104  35457.104       3.6100 KB/s     872ba96e
 chacha20poly1305     1  17541.029  17541.029       7.2972 KB/s     49655b37
 x25519               1  39733.482  39733.482       0.0252 kex/s    f7aaa642
 
@@ -39,8 +39,8 @@ GEOMEAN                 23205.144
   text                   7462.207
   crypto                31975.730
   memory                23082.523
-  libc                   8979.811
-volamos: 12283565866 emulated cycles, 1732.519868 s at 7.09 MHz
-volamos: 1108140562 instructions, 2032443300 bus accesses (1741298707 read / 291144593 write), 11.08 cycles/instr, 1.83 accesses/instr
+  libc                   8979.812
+volamos: 12283565780 emulated cycles, 1732.519856 s at 7.09 MHz
+volamos: 1108140482 instructions, 2032443147 bus accesses (1741298554 read / 291144593 write), 11.08 cycles/instr, 1.83 accesses/instr
 volamos: 669 native library calls ran in zero emulated cycles: exec.library/AllocVec x161, exec.library/FreeVec x158, exec.library/AllocMem x62, exec.library/FreeMem x62, timer.device/ReadEClock x61, and 20 more
 text size: 483100

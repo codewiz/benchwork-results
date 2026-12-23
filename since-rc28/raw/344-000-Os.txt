@@ -23,12 +23,12 @@ json-parse           1   7496.281   7496.281       6.5045 KB/s     1c3a3207
 json-print           1   7166.100   7166.100       6.8042 KB/s     248643e7
 wipeout-tris         1 182572.603 182572.603       448.70 tri/s    56eb6a28
 strtod               1   6973.066   6973.066       322.67 num/s    45e36488
-printf               1  17365.983  17365.983       103.65 num/s    25d517e2
+printf               1  17365.982  17365.982       103.65 num/s    25d517e2
 qsort                1   9047.958   9047.958      3978.80 elem/s   7cbfe4ea
 math-trans           1   5307.504   5307.504       144.70 call/s   6aa5bd9d
-nfs3-project         1 297239.151 297239.151       168.21 vert/s   ce184046
-nfs3-clip            1 207667.089 207667.089      28.8924 poly/s   d025b2b2
-sha512               1  42989.555  42989.555       2.9775 KB/s     f0abf865
+nfs3-project         1 297239.152 297239.152       168.21 vert/s   ce184046
+nfs3-clip            1 207667.087 207667.087      28.8924 poly/s   d025b2b2
+sha512               1  42989.557  42989.557       2.9775 KB/s     f0abf865
 aesgcm               1  37938.674  37938.674       3.3739 KB/s     872ba96e
 chacha20poly1305     1  20877.463  20877.463       6.1310 KB/s     49655b37
 x25519               1  64320.185  64320.185       0.0155 kex/s    f7aaa642
@@ -37,10 +37,10 @@ GEOMEAN                 25221.824
   compression           17610.301
   graphics              89978.905
   text                   7329.331
-  crypto                38469.587
+  crypto                38469.588
   memory                23841.627
   libc                   8732.549
-volamos: 14244987586 emulated cycles, 2009.166091 s at 7.09 MHz
-volamos: 1250489463 instructions, 2371267613 bus accesses (2009562088 read / 361705525 write), 11.39 cycles/instr, 1.90 accesses/instr
+volamos: 14244979774 emulated cycles, 2009.164989 s at 7.09 MHz
+volamos: 1250488390 instructions, 2371265986 bus accesses (2009560461 read / 361705525 write), 11.39 cycles/instr, 1.90 accesses/instr
 volamos: 669 native library calls ran in zero emulated cycles: exec.library/AllocVec x161, exec.library/FreeVec x158, exec.library/AllocMem x62, exec.library/FreeMem x62, timer.device/ReadEClock x61, and 20 more
 text size: 400796

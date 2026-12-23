@@ -24,13 +24,13 @@ json-print           1   7533.335   7533.335       6.4725 KB/s     248643e7
 wipeout-tris         1 180539.010 180539.010       453.75 tri/s    56eb6a28
 strtod               1   6974.340   6974.340       322.61 num/s    45e36488
 printf               1  17365.476  17365.476       103.65 num/s    25d517e2
-qsort                1   9047.934   9047.934      3978.81 elem/s   7cbfe4ea
+qsort                1   9047.933   9047.933      3978.81 elem/s   7cbfe4ea
 math-trans           1   5226.365   5226.365       146.95 call/s   6aa5bd9d
 nfs3-project         1 230331.910 230331.910       217.08 vert/s   ce184046
-nfs3-clip            1 155537.618 155537.618      38.5759 poly/s   d025b2b2
+nfs3-clip            1 155537.616 155537.616      38.5759 poly/s   d025b2b2
 sha512               1  42302.587  42302.587       3.0258 KB/s     f0abf865
-aesgcm               1  35457.105  35457.105       3.6100 KB/s     872ba96e
-chacha20poly1305     1  17698.474  17698.474       7.2323 KB/s     49655b37
+aesgcm               1  35457.104  35457.104       3.6100 KB/s     872ba96e
+chacha20poly1305     1  17698.475  17698.475       7.2323 KB/s     49655b37
 x25519               1  39733.482  39733.482       0.0252 kex/s    f7aaa642
 
 GEOMEAN                 23028.596
@@ -39,8 +39,8 @@ GEOMEAN                 23028.596
   text                   7303.326
   crypto                32047.242
   memory                23082.523
-  libc                   8699.309
-volamos: 12187041006 emulated cycles, 1718.905643 s at 7.09 MHz
-volamos: 1104247655 instructions, 2029185097 bus accesses (1738040436 read / 291144661 write), 11.04 cycles/instr, 1.84 accesses/instr
+  libc                   8699.308
+volamos: 12187042084 emulated cycles, 1718.905795 s at 7.09 MHz
+volamos: 1104247858 instructions, 2029185320 bus accesses (1738040659 read / 291144661 write), 11.04 cycles/instr, 1.84 accesses/instr
 volamos: 669 native library calls ran in zero emulated cycles: exec.library/AllocVec x161, exec.library/FreeVec x158, exec.library/AllocMem x62, exec.library/FreeMem x62, timer.device/ReadEClock x61, and 20 more
 text size: 483116

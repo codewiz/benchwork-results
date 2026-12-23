@@ -19,15 +19,15 @@ memcpy-var-large     1  26230.834  26230.834      1141.91 KB/s     d8f85839
 memmove-small        1  13996.103  13996.103       500.14 KB/s     4ad1103c
 memmove-large        1  23748.881  23748.881      1212.69 KB/s     f35b1b34
 sort-long            1  22145.315  22145.315      46.2400 sort/s   a1cadd54
-json-parse           1   7401.287   7401.287       6.5880 KB/s     1c3a3207
-json-print           1   7027.349   7027.349       6.9386 KB/s     248643e7
-wipeout-tris         1 145988.292 145988.292       561.14 tri/s    56eb6a28
+json-parse           1   7401.286   7401.286       6.5880 KB/s     1c3a3207
+json-print           1   7027.347   7027.347       6.9386 KB/s     248643e7
+wipeout-tris         1 145988.291 145988.291       561.14 tri/s    56eb6a28
 strtod               1   6592.137   6592.137       341.32 num/s    45e36488
 printf               1  16304.319  16304.319       110.40 num/s    25d517e2
-qsort                1   9047.961   9047.961      3978.80 elem/s   7cbfe4ea
+qsort                1   9047.960   9047.960      3978.80 elem/s   7cbfe4ea
 math-trans           1   3921.857   3921.857       195.83 call/s   6aa5bd9d
 nfs3-project         1 247760.300 247760.300       201.81 vert/s   a12e9d08
-nfs3-clip            1 183406.706 183406.706      32.7142 poly/s   b256492e
+nfs3-clip            1 183406.705 183406.705      32.7142 poly/s   b256492e
 sha512               1  42989.558  42989.558       2.9775 KB/s     f0abf865
 aesgcm               1  37938.675  37938.675       3.3739 KB/s     872ba96e
 chacha20poly1305     1  20877.464  20877.464       6.1310 KB/s     49655b37
@@ -36,11 +36,11 @@ x25519               1  64320.187  64320.187       0.0155 kex/s    f7aaa642
 GEOMEAN                 24407.930
   compression           17610.304
   graphics              82372.705
-  text                   7211.895
+  text                   7211.893
   crypto                38469.589
   memory                23841.628
-  libc                   7858.558
-volamos: 13420346010 emulated cycles, 1892.855573 s at 7.09 MHz
-volamos: 1187134598 instructions, 2217748359 bus accesses (1892366229 read / 325382130 write), 11.30 cycles/instr, 1.87 accesses/instr
+  libc                   7858.557
+volamos: 13420349684 emulated cycles, 1892.856091 s at 7.09 MHz
+volamos: 1187135133 instructions, 2217749105 bus accesses (1892366981 read / 325382124 write), 11.30 cycles/instr, 1.87 accesses/instr
 volamos: 653 native library calls ran in zero emulated cycles: exec.library/AllocVec x161, exec.library/FreeVec x158, exec.library/AllocMem x62, exec.library/FreeMem x62, timer.device/ReadEClock x61, and 17 more
 text size: 400444
