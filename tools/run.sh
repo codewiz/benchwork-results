@@ -13,21 +13,23 @@
 #   percent, so all the runs of a set need the same ones.
 # - The builds go to --work (tmp/<set> by default), with a git worktree of gcc that it removes at the
 #   end. Each set needs its own, with its own copy of --prefix and Benchwork.
-# - --libs-dir has AmigaOS's mathieee libraries. volamos comes from the PATH, not from the toolchain,
-#   which has its own.
+# - --libs-dir has AmigaOS's mathieee libraries.
+# - volamos is the official release in <set>/versions.txt, from --volamos (~/amiga/volamos by default):
+#   <version>/volamos. Its timings can differ between versions, so all the runs of a set need the same one.
 # - volamos counts cycles, so it runs several at once, and while the next compiler builds.
 set -Eeuo pipefail
 trap 'echo "$0: line $LINENO: $BASH_COMMAND failed" >&2' ERR
 
 usage() {
     echo "Usage: $0 --prefix <dir> --libs-dir <dir> [--binutils <dir>] [--toolchain <dir>] [--benchwork <dir>]" \
-        "[--work <dir>] <set>" >&2
+        "[--volamos <dir>] [--work <dir>] <set>" >&2
     exit 2
 }
 
 top=$(realpath "$(dirname "$0")/..")
 toolchain=$top/../m68k-amigaos-gcc
 benchwork=$top/../benchwork
+releases=$HOME/amiga/volamos
 work='' prefix='' libs='' binutils=''
 while [[ ${1-} == --* ]]; do
     [ $# -ge 2 ] || usage
@@ -37,6 +39,7 @@ while [[ ${1-} == --* ]]; do
         --binutils) binutils=$(realpath "$2") ;;
         --toolchain) toolchain=$(realpath "$2") ;;
         --benchwork) benchwork=$(realpath "$2") ;;
+        --volamos) releases=$(realpath "$2") ;;
         --work) work=$(realpath "$2") ;;
         *) usage ;;
     esac
@@ -50,7 +53,12 @@ extra=$(awk '$1 == "opt" { $1 = ""; print }' "$set/versions.txt")
 gcc_repo=$toolchain/projects/gcc
 newlib_repo=$toolchain/projects/newlib-cygwin
 
-volamos=$(command -v volamos)
+version=$(awk '$1 == "volamos" { print $2 }' "$set/versions.txt")
+volamos=$releases/$version/volamos
+if [ ! -x "$volamos" ] || [ "$("$volamos" --version)" != "volamos $version" ]; then
+    echo "$volamos isn't volamos $version, the version in $set/versions.txt" >&2
+    exit 1
+fi
 mkdir -p "$raw" "$work"/{logs,cc,bench,lib,newlib-src}
 cd "$work"
 if [ ! -d prefix ]; then
@@ -79,9 +87,9 @@ log() { echo "$(date +%H:%M:%S) $*"; }
 configs=(
     "000-O2|-m68000|-O2|000|--clock-mhz 7.09 --cpu 68000"
     "000-Os|-m68000|-Os|000|--clock-mhz 7.09 --cpu 68000"
-    "040-O2|-m68040 -m68881|-O2|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
-    "040-Os|-m68040 -m68881|-Os|020fp|--clock-mhz 25 --cpu 68040 --fpu --fpsp --cache --mem-wait a3640"
-    "060-O2|-m68020-60 -m68881|-O2|020fp|--clock-mhz 50 --cpu 68060 --fpu --fpsp --cache --mem-wait 13.1,9.1"
+    "040-O2|-m68040 -m68881|-O2|020fp|--clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640"
+    "040-Os|-m68040 -m68881|-Os|020fp|--clock-mhz 25 --cpu 68040 --fpu --cache --mem-wait a3640"
+    "060-O2|-m68020-60 -m68881|-O2|020fp|--clock-mhz 50 --cpu 68060 --fpu --cache --mem-wait 13.1,9.1"
 )
 
 # cc1, cc1plus and libgcc of a commit, in cc/<step>, rebuilt when the step's commit changes. libgcc-<name>.a
