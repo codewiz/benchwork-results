@@ -8,11 +8,11 @@ The changes since rc28, with all the merged PRs: the geometric mean of the times
 
 |  | application workloads | memory and C library | all benchmarks | code size |
 |---|---:|---:|---:|---:|
-| 68000 -O2 | -6.0% | -5.3% | -5.7% | -2.9% |
-| 68000 -Os | -10.5% | -5.3% | -8.5% | -1.4% |
-| 68040 -O2 | +0.1% | -8.3% | -3.4% | -0.3% |
-| 68040 -Os | 0 | +0.2% | +0.1% | -0.3% |
-| 68060 -O2 | +0.1% | -4.4% | -1.7% | -0.3% |
+| 68000 -O2 | -6.4% | -6.3% | -6.4% | -2.9% |
+| 68000 -Os | -10.8% | -6.2% | -9.0% | -1.4% |
+| 68040 -O2 | -0.2% | -8.0% | -3.4% | -0.2% |
+| 68040 -Os | 0 | -0.2% | -0.1% | -0.3% |
+| 68060 -O2 | -0.3% | -5.3% | -2.4% | -0.2% |
 
 ## Code size of each part
 
@@ -21,17 +21,17 @@ The code size of each part of Benchwork, with all the merged PRs, and the change
 |  | 68000 -O2 | 68000 -Os | 68040 -O2 | 68040 -Os | 68060 -O2 |
 |---|---:|---:|---:|---:|---:|
 | zlib | 40252 (-2.9%) | 33652 (-0.2%) | 40376 (0) | 33276 (0) | 40464 (0) |
-| libpng | 133936 (-5.4%) | 107312 (-1.4%) | 135284 (0) | 105472 (0) | 135676 (0) |
+| libpng | 133944 (-5.4%) | 107320 (-1.4%) | 135364 (+0.1%) | 105480 (0) | 135704 (0) |
 | LHa | 11504 (-5.9%) | 8688 (0) | 11720 (0) | 8416 (0) | 11812 (0) |
 | FreeType | 4564 (-1.9%) | 4184 (-1.1%) | 4460 (0) | 4056 (0) | 4476 (0) |
 | wipEout | 700 (-2.2%) | 536 (-4.3%) | 584 (0) | 512 (0) | 588 (0) |
 | NFS3 | 6616 (-8.2%) | 3452 (-2.2%) | 5980 (0) | 3304 (0) | 6004 (0) |
 | AmiSSL | 112752 (-0.1%) | 94328 (-1.0%) | 91580 (0) | 86084 (0) | 106960 (0) |
-| cJSON | 14140 (-4.3%) | 9444 (-0.8%) | 13660 (0) | 9252 (0) | 13700 (0) |
-| Dhrystone | 1644 (0) | 1248 (0) | 1548 (0) | 1280 (0) | 1560 (0) |
-| own code | 52024 (-1.1%) | 43828 (-0.8%) | 47428 (0) | 43232 (-0.1%) | 47548 (-0.2%) |
+| cJSON | 14212 (-3.8%) | 9476 (-0.4%) | 13728 (+0.5%) | 9284 (+0.3%) | 13748 (+0.4%) |
+| Dhrystone | 1648 (+0.2%) | 1252 (+0.3%) | 1552 (+0.3%) | 1284 (+0.3%) | 1564 (+0.3%) |
+| own code | 52044 (-1.1%) | 43844 (-0.8%) | 47448 (0) | 43256 (0) | 47580 (-0.1%) |
 | newlib and libgcc | 93704 (-2.5%) | 93772 (-2.7%) | 110008 (-1.0%) | 110188 (-1.0%) | 110008 (-1.0%) |
-| all of Benchwork | 471836 (-2.9%) | 400444 (-1.4%) | 462628 (-0.3%) | 405072 (-0.3%) | 478796 (-0.3%) |
+| all of Benchwork | 471940 (-2.9%) | 400504 (-1.4%) | 462800 (-0.2%) | 405140 (-0.3%) | 478908 (-0.2%) |
 
 ## Each PR
 
@@ -49,6 +49,7 @@ minor PRs merged in a row share one line.
 | minor: [#356](https://github.com/AmigaPorts/gcc/pull/356) | -0.03%<br>+164 | -0.03%<br>+164 |  |  |  |
 | [#339](https://github.com/AmigaPorts/gcc/pull/339) | +0.01%<br>-8200 |  |  |  |  |
 | [#340](https://github.com/AmigaPorts/gcc/pull/340) |  |  | -3.24%<br>+144 |  | -1.83%<br>+68 |
+| [#360](https://github.com/AmigaPorts/gcc/pull/360) | -0.66%<br>+104 | -0.58%<br>+60 | -0.07%<br>+172 | -0.18%<br>+68 | -0.63%<br>+112 |
 
 ## Benchmarks that changed
 
@@ -73,3 +74,9 @@ The benchmarks that each PR changes by 3% or more, without the minor PRs.
 - [#340](https://github.com/AmigaPorts/gcc/pull/340): m68k: inline memmove with a known overlapping pointer offset
   - 68040 -O2: memmove-small -64.6%, math-trans +3.1%
   - 68060 -O2: memmove-small -42.4%
+- [#360](https://github.com/AmigaPorts/gcc/pull/360): m68k: inline strlen, strcmp and strncmp
+  - 68000 -O2: dhrystone -4.2%, json-parse -6.7%, qsort -7.5%
+  - 68000 -Os: dhrystone -3.6%, json-parse -5.1%, qsort -7.5%
+  - 68040 -O2: dhrystone +4.7%, json-parse -5.3%, qsort -4.6%, math-trans +3.8%
+  - 68040 -Os: dhrystone +4.5%, qsort -4.6%
+  - 68060 -O2: dhrystone -6.7%, json-parse -7.0%, qsort -5.0%

@@ -4,9 +4,10 @@ How the PRs merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
 [newlib-cygwin](https://github.com/AmigaPorts/newlib-cygwin) since
 m68k-amigaos-gcc 16.2-rc28 change Benchwork's speed and code size.
 
-On the 68000, Benchwork is 5.7% faster at `-O2` and 8.5% at `-Os` with the PRs
-merged up to 2026-12-21, and 2.9% and 1.4% smaller. The time comes from libgcc's
-helpers, the functions that gcc calls for what the CPU has no instruction for:
+On the 68000, Benchwork is 6.4% faster at `-O2` and 9.0% at `-Os` with the PRs
+merged up to 2026-12-24, and 2.9% and 1.4% smaller. Most of the time comes from
+libgcc's helpers, the functions that gcc calls for what the CPU has no instruction
+for:
 
 - AmigaPorts/gcc#334: 32-bit and 64-bit multiplications and divisions take their
   arguments in registers.
@@ -20,16 +21,21 @@ helpers, the functions that gcc calls for what the CPU has no instruction for:
 - AmigaPorts/gcc#349: the conversions between integers and floats, in the same
   way. printf takes 3% less time, and Benchwork opens no math library any more.
 
-Two PRs change the code that gcc generates:
+Three PRs change the code that gcc generates:
 
 - AmigaPorts/gcc#339: less automatic inlining at `-O2` when tuning for the 68000.
   Benchwork is 8 KB (1.7%) smaller there, and no slower.
 - AmigaPorts/gcc#340: inline code for `memmove()` when the two pointers overlap at
   a known offset. memmove-small takes 65% less time on the 68040 and 42% less on
   the 68060.
+- AmigaPorts/gcc#360: inline loops for `strlen()`, `strcmp()` and `strncmp()`. On
+  the 68000 and 68060, json-parse and qsort take 5% to 8% less time, and dhrystone
+  4% to 7% less. On the 68040, qsort takes 5% less, but dhrystone 5% more: newlib's
+  `strcmp()` compares four bytes at a time, which is faster there for dhrystone's
+  long, aligned strings.
 
 The 68040 and 68060 need few of the helpers, and the programs measured here use
-their FPU, so apart from #340 they change by no more than cache layout does.
+their FPU, so apart from #340 and #360 they change by no more than cache layout does.
 
 These PRs have no step of their own, or an unnamed one. Benchwork's times and code
 size changed by less than 1% with them, or they don't change code that it has:
@@ -44,8 +50,10 @@ size changed by less than 1% with them, or they don't change code that it has:
 - AmigaPorts/gcc#329, #331 and #345 are part of the step of #334, and #346 and
   #348 of #347. AmigaPorts/newlib-cygwin#89 and #90 are newlib's part of #347 and
   #349.
-- AmigaPorts/gcc#324, #325, #326, #327, #353 and #357, and AmigaPorts/newlib-cygwin#91,
-  change only libstdc++, the tests or the compiler's timing report.
+- AmigaPorts/gcc#361 removes conversions from libgcc that no program calls any more.
+- AmigaPorts/gcc#280, #324, #325, #326, #327, #353, #357 and #359, and
+  AmigaPorts/newlib-cygwin#91, change only libstdc++, the tests, the CI, or the
+  compiler's temporary files and timing report.
 
 The [tables](tables.md) have the numbers.
 
