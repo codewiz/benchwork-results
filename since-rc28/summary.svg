@@ -1,8 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1220" viewBox="0 0 1280 1220" role="img" aria-label="m68k-amigaos-gcc since rc28: speed and code size">
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="1220" viewBox="0 0 1280 1220" role="img" aria-label="m68k-amigaos-gcc from rc28 to rc29: speed and code size">
 <style>.t{font-family:system-ui,-apple-system,'Segoe UI',Helvetica,Arial,sans-serif;font-size:12px;fill:#0b0b0b}.muted{fill:#52514e;font-weight:400}.small{font-size:11px}.title{font-size:17px;font-weight:600}.bold{font-weight:600}.bg{fill:#fcfcfb}.grid{stroke:#e6e5e1}.zero{stroke:#52514e}.open{fill:#f1f0ec}.lead{stroke:#c9c8c2}.f-blue{fill:#2a78d6}.k-blue{stroke:#2a78d6}.f-orange{fill:#eb6834}.k-orange{stroke:#eb6834}.f-green{fill:#1baf7a}.k-green{stroke:#1baf7a}.f-amber{fill:#eda100}.k-amber{stroke:#eda100}.f-pink{fill:#e87ba4}.k-pink{stroke:#e87ba4}.f-violet{fill:#8a63d2}.k-violet{stroke:#8a63d2}.f-ink{fill:#0b0b0b}.k-ink{stroke:#0b0b0b}@media(prefers-color-scheme:dark){.t{fill:#fff}.muted{fill:#c3c2b7}.bg{fill:#1a1a19}.grid{stroke:#333331}.zero{stroke:#c3c2b7}.open{fill:#242422}.lead{stroke:#555}.f-blue{fill:#3987e5}.k-blue{stroke:#3987e5}.f-orange{fill:#d95926}.k-orange{stroke:#d95926}.f-green{fill:#199e70}.k-green{stroke:#199e70}.f-amber{fill:#c98500}.k-amber{stroke:#c98500}.f-pink{fill:#d55181}.k-pink{stroke:#d55181}.f-violet{fill:#9d7be0}.k-violet{stroke:#9d7be0}.f-ink{fill:#ffffff}.k-ink{stroke:#ffffff}}</style>
 <defs><marker id="dot-blue" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-blue" cx="3" cy="3" r="2"/></marker><marker id="dot-orange" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-orange" cx="3" cy="3" r="2"/></marker><marker id="dot-green" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-green" cx="3" cy="3" r="2"/></marker><marker id="dot-amber" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-amber" cx="3" cy="3" r="2"/></marker><marker id="dot-pink" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-pink" cx="3" cy="3" r="2"/></marker><marker id="dot-violet" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-violet" cx="3" cy="3" r="2"/></marker><marker id="dot-ink" markerUnits="userSpaceOnUse" markerWidth="6" markerHeight="6" refX="3" refY="3"><circle class="f-ink" cx="3" cy="3" r="2"/></marker></defs>
 <rect class="bg" width="1280" height="1220"/>
-<text class="t title" x="16" y="30">m68k-amigaos-gcc since rc28: speed and code size</text>
+<text class="t title" x="16" y="30">m68k-amigaos-gcc from rc28 to rc29: speed and code size</text>
 <text class="t muted" x="16" y="51">Benchwork, cycle-counted under volamos. Each step adds a PR of AmigaPorts/gcc or newlib-cygwin, and builds newlib again; the PRs with small changes are the unnamed steps.</text>
 <text class="t muted" x="16" y="68">Solid lines are -O2 and dashed -Os. The vertical axes are logarithmic, above and below 0.</text>
 <text class="t bold" x="16" y="104">Time of the 18 application workloads, geometric mean <tspan class="muted">(change from rc28, less is better)</tspan></text>
@@ -18,42 +18,44 @@
 <text class="t muted" x="54" y="139.5" text-anchor="end">0</text>
 <line class="grid" x1="62.0" y1="118" x2="62.0" y2="398"/>
 <text class="t muted small" text-anchor="end" transform="translate(66.0,412) rotate(-50)">rc28</text>
-<line class="grid" x1="164.8" y1="118" x2="164.8" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(168.8,412) rotate(-50)">#334</text>
-<line class="grid" x1="267.6" y1="118" x2="267.6" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(271.6,412) rotate(-50)">#335</text>
-<line class="grid" x1="370.4" y1="118" x2="370.4" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(374.4,412) rotate(-50)">#343</text>
-<line class="grid" x1="473.2" y1="118" x2="473.2" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(477.2,412) rotate(-50)">#344</text>
-<line class="grid" x1="576.0" y1="118" x2="576.0" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(580.0,412) rotate(-50)">#347</text>
-<line class="grid" x1="678.8" y1="118" x2="678.8" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(682.8,412) rotate(-50)">#349</text>
-<line class="grid" x1="781.6" y1="398" x2="781.6" y2="402"/>
-<line class="grid" x1="884.4" y1="118" x2="884.4" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(888.4,412) rotate(-50)">#339</text>
-<line class="grid" x1="987.2" y1="118" x2="987.2" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(991.2,412) rotate(-50)">#340</text>
+<line class="grid" x1="155.5" y1="118" x2="155.5" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(159.5,412) rotate(-50)">#334</text>
+<line class="grid" x1="248.9" y1="118" x2="248.9" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(252.9,412) rotate(-50)">#335</text>
+<line class="grid" x1="342.4" y1="118" x2="342.4" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(346.4,412) rotate(-50)">#343</text>
+<line class="grid" x1="435.8" y1="118" x2="435.8" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(439.8,412) rotate(-50)">#344</text>
+<line class="grid" x1="529.3" y1="118" x2="529.3" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(533.3,412) rotate(-50)">#347</text>
+<line class="grid" x1="622.7" y1="118" x2="622.7" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(626.7,412) rotate(-50)">#349</text>
+<line class="grid" x1="716.2" y1="398" x2="716.2" y2="402"/>
+<line class="grid" x1="809.6" y1="118" x2="809.6" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(813.6,412) rotate(-50)">#339</text>
+<line class="grid" x1="903.1" y1="118" x2="903.1" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(907.1,412) rotate(-50)">#340</text>
+<line class="grid" x1="996.5" y1="118" x2="996.5" y2="398"/>
+<text class="t muted small" text-anchor="end" transform="translate(1000.5,412) rotate(-50)">#360</text>
 <line class="grid" x1="1090.0" y1="118" x2="1090.0" y2="398"/>
-<text class="t muted small" text-anchor="end" transform="translate(1094.0,412) rotate(-50)">#360</text>
-<polyline class="k-amber" points="62.0,135.5 164.8,216.5 267.6,227.3 370.4,252.7 473.2,267.5 576.0,335.6 678.8,339.0 781.6,339.0 884.4,338.9 987.2,338.9 1090.0,344.3" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -O2</title></polyline>
+<text class="t muted small" text-anchor="end" transform="translate(1094.0,412) rotate(-50)">rc29</text>
+<polyline class="k-amber" points="62.0,135.5 155.5,216.5 248.9,227.3 342.4,252.7 435.8,267.5 529.3,335.6 622.7,339.0 716.2,339.0 809.6,338.9 903.1,338.9 996.5,344.3 1090.0,344.3" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -O2</title></polyline>
 <path class="lead" d="M1093.0,344.3 L1104.0,344.3" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="344.3" x2="1124.0" y2="344.3" stroke-width="2"/>
 <text class="t" x="1130.0" y="348.3">68000 -O2 <tspan class="bold">-6.4%</tspan></text>
-<polyline class="k-amber" points="62.0,135.5 164.8,276.8 267.6,281.9 370.4,355.5 473.2,359.6 576.0,383.7 678.8,385.3 781.6,385.3 884.4,385.3 987.2,385.3 1090.0,387.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -Os</title></polyline>
+<polyline class="k-amber" points="62.0,135.5 155.5,276.8 248.9,281.9 342.4,355.5 435.8,359.6 529.3,383.7 622.7,385.3 716.2,385.3 809.6,385.3 903.1,385.3 996.5,387.6 1090.0,387.6" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -Os</title></polyline>
 <path class="lead" d="M1093.0,387.6 L1104.0,387.6" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="387.6" x2="1124.0" y2="387.6" stroke-width="2" stroke-dasharray="7 4"/>
 <text class="t" x="1130.0" y="391.6">68000 -Os <tspan class="bold">-10.8%</tspan></text>
-<polyline class="k-blue" points="62.0,135.5 164.8,129.8 267.6,129.8 370.4,129.8 473.2,132.4 576.0,132.4 678.8,132.4 781.6,132.4 884.4,132.4 987.2,129.8 1090.0,149.6" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -O2</title></polyline>
+<polyline class="k-blue" points="62.0,135.5 155.5,129.8 248.9,129.8 342.4,129.8 435.8,132.4 529.3,132.4 622.7,132.4 716.2,132.4 809.6,132.4 903.1,129.8 996.5,149.6 1090.0,149.6" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -O2</title></polyline>
 <path class="lead" d="M1093.0,149.6 L1104.0,152.3" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="152.3" x2="1124.0" y2="152.3" stroke-width="2"/>
 <text class="t" x="1130.0" y="156.3">68040 -O2 <tspan class="bold">-0.2%</tspan></text>
-<polyline class="k-blue" points="62.0,135.5 164.8,134.9 267.6,134.9 370.4,134.9 473.2,133.4 576.0,133.4 678.8,133.4 781.6,133.4 884.4,133.4 987.2,133.4 1090.0,138.3" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -Os</title></polyline>
+<polyline class="k-blue" points="62.0,135.5 155.5,134.9 248.9,134.9 342.4,134.9 435.8,133.4 529.3,133.4 622.7,133.4 716.2,133.4 809.6,133.4 903.1,133.4 996.5,138.3 1090.0,138.3" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -Os</title></polyline>
 <path class="lead" d="M1093.0,138.3 L1104.0,138.3" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="138.3" x2="1124.0" y2="138.3" stroke-width="2" stroke-dasharray="7 4"/>
 <text class="t" x="1130.0" y="142.3">68040 -Os <tspan class="bold">0</tspan></text>
-<polyline class="k-green" points="62.0,135.5 164.8,139.0 267.6,139.0 370.4,139.0 473.2,128.4 576.0,128.4 678.8,128.4 781.6,128.4 884.4,128.4 987.2,130.4 1090.0,154.1" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>68060 -O2</title></polyline>
+<polyline class="k-green" points="62.0,135.5 155.5,139.0 248.9,139.0 342.4,139.0 435.8,128.4 529.3,128.4 622.7,128.4 716.2,128.4 809.6,128.4 903.1,130.4 996.5,154.1 1090.0,154.1" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>68060 -O2</title></polyline>
 <path class="lead" d="M1093.0,154.1 L1104.0,166.3" fill="none"/>
 <line class="k-green" x1="1106.0" y1="166.3" x2="1124.0" y2="166.3" stroke-width="2"/>
 <text class="t" x="1130.0" y="170.3">68060 -O2 <tspan class="bold">-0.3%</tspan></text>
@@ -70,42 +72,44 @@
 <text class="t muted" x="54" y="543.2" text-anchor="end">0</text>
 <line class="grid" x1="62.0" y1="522" x2="62.0" y2="762"/>
 <text class="t muted small" text-anchor="end" transform="translate(66.0,776) rotate(-50)">rc28</text>
-<line class="grid" x1="164.8" y1="522" x2="164.8" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(168.8,776) rotate(-50)">#334</text>
-<line class="grid" x1="267.6" y1="522" x2="267.6" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(271.6,776) rotate(-50)">#335</text>
-<line class="grid" x1="370.4" y1="522" x2="370.4" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(374.4,776) rotate(-50)">#343</text>
-<line class="grid" x1="473.2" y1="522" x2="473.2" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(477.2,776) rotate(-50)">#344</text>
-<line class="grid" x1="576.0" y1="522" x2="576.0" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(580.0,776) rotate(-50)">#347</text>
-<line class="grid" x1="678.8" y1="522" x2="678.8" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(682.8,776) rotate(-50)">#349</text>
-<line class="grid" x1="781.6" y1="762" x2="781.6" y2="766"/>
-<line class="grid" x1="884.4" y1="522" x2="884.4" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(888.4,776) rotate(-50)">#339</text>
-<line class="grid" x1="987.2" y1="522" x2="987.2" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(991.2,776) rotate(-50)">#340</text>
+<line class="grid" x1="155.5" y1="522" x2="155.5" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(159.5,776) rotate(-50)">#334</text>
+<line class="grid" x1="248.9" y1="522" x2="248.9" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(252.9,776) rotate(-50)">#335</text>
+<line class="grid" x1="342.4" y1="522" x2="342.4" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(346.4,776) rotate(-50)">#343</text>
+<line class="grid" x1="435.8" y1="522" x2="435.8" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(439.8,776) rotate(-50)">#344</text>
+<line class="grid" x1="529.3" y1="522" x2="529.3" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(533.3,776) rotate(-50)">#347</text>
+<line class="grid" x1="622.7" y1="522" x2="622.7" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(626.7,776) rotate(-50)">#349</text>
+<line class="grid" x1="716.2" y1="762" x2="716.2" y2="766"/>
+<line class="grid" x1="809.6" y1="522" x2="809.6" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(813.6,776) rotate(-50)">#339</text>
+<line class="grid" x1="903.1" y1="522" x2="903.1" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(907.1,776) rotate(-50)">#340</text>
+<line class="grid" x1="996.5" y1="522" x2="996.5" y2="762"/>
+<text class="t muted small" text-anchor="end" transform="translate(1000.5,776) rotate(-50)">#360</text>
 <line class="grid" x1="1090.0" y1="522" x2="1090.0" y2="762"/>
-<text class="t muted small" text-anchor="end" transform="translate(1094.0,776) rotate(-50)">#360</text>
-<polyline class="k-amber" points="62.0,539.2 164.8,576.7 267.6,587.7 370.4,643.2 473.2,643.2 576.0,711.3 678.8,718.4 781.6,719.4 884.4,719.4 987.2,719.4 1090.0,731.8" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -O2</title></polyline>
+<text class="t muted small" text-anchor="end" transform="translate(1094.0,776) rotate(-50)">rc29</text>
+<polyline class="k-amber" points="62.0,539.2 155.5,576.7 248.9,587.7 342.4,643.2 435.8,643.2 529.3,711.3 622.7,718.4 716.2,719.4 809.6,719.4 903.1,719.4 996.5,731.8 1090.0,731.8" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -O2</title></polyline>
 <path class="lead" d="M1093.0,731.8 L1104.0,747.4" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="747.4" x2="1124.0" y2="747.4" stroke-width="2"/>
 <text class="t" x="1130.0" y="751.4">68000 -O2 <tspan class="bold">-6.3%</tspan></text>
-<polyline class="k-amber" points="62.0,539.2 164.8,576.7 267.6,587.7 370.4,643.2 473.2,643.2 576.0,711.4 678.8,718.5 781.6,719.5 884.4,719.5 987.2,719.5 1090.0,731.3" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -Os</title></polyline>
+<polyline class="k-amber" points="62.0,539.2 155.5,576.7 248.9,587.7 342.4,643.2 435.8,643.2 529.3,711.4 622.7,718.5 716.2,719.5 809.6,719.5 903.1,719.5 996.5,731.3 1090.0,731.3" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -Os</title></polyline>
 <path class="lead" d="M1093.0,731.3 L1104.0,733.4" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="733.4" x2="1124.0" y2="733.4" stroke-width="2" stroke-dasharray="7 4"/>
 <text class="t" x="1130.0" y="737.4">68000 -Os <tspan class="bold">-6.2%</tspan></text>
-<polyline class="k-blue" points="62.0,539.2 164.8,557.8 267.6,557.8 370.4,557.8 473.2,560.1 576.0,560.1 678.8,560.1 781.6,560.1 884.4,560.1 987.2,753.1 1090.0,750.2" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -O2</title></polyline>
+<polyline class="k-blue" points="62.0,539.2 155.5,557.8 248.9,557.8 342.4,557.8 435.8,560.1 529.3,560.1 622.7,560.1 716.2,560.1 809.6,560.1 903.1,753.1 996.5,750.2 1090.0,750.2" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -O2</title></polyline>
 <path class="lead" d="M1093.0,750.2 L1104.0,761.4" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="761.4" x2="1124.0" y2="761.4" stroke-width="2"/>
 <text class="t" x="1130.0" y="765.4">68040 -O2 <tspan class="bold">-8.0%</tspan></text>
-<polyline class="k-blue" points="62.0,539.2 164.8,532.2 267.6,532.2 370.4,532.2 473.2,530.9 576.0,530.9 678.8,530.9 781.6,530.9 884.4,530.9 987.2,530.9 1090.0,547.7" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -Os</title></polyline>
+<polyline class="k-blue" points="62.0,539.2 155.5,532.2 248.9,532.2 342.4,532.2 435.8,530.9 529.3,530.9 622.7,530.9 716.2,530.9 809.6,530.9 903.1,530.9 996.5,547.7 1090.0,547.7" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -Os</title></polyline>
 <path class="lead" d="M1093.0,547.7 L1104.0,547.7" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="547.7" x2="1124.0" y2="547.7" stroke-width="2" stroke-dasharray="7 4"/>
 <text class="t" x="1130.0" y="551.7">68040 -Os <tspan class="bold">-0.2%</tspan></text>
-<polyline class="k-green" points="62.0,539.2 164.8,532.3 267.6,532.3 370.4,532.3 473.2,538.1 576.0,538.1 678.8,538.1 781.6,538.1 884.4,538.1 987.2,705.2 1090.0,719.4" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>68060 -O2</title></polyline>
+<polyline class="k-green" points="62.0,539.2 155.5,532.3 248.9,532.3 342.4,532.3 435.8,538.1 529.3,538.1 622.7,538.1 716.2,538.1 809.6,538.1 903.1,705.2 996.5,719.4 1090.0,719.4" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>68060 -O2</title></polyline>
 <path class="lead" d="M1093.0,719.4 L1104.0,719.4" fill="none"/>
 <line class="k-green" x1="1106.0" y1="719.4" x2="1124.0" y2="719.4" stroke-width="2"/>
 <text class="t" x="1130.0" y="723.4">68060 -O2 <tspan class="bold">-5.3%</tspan></text>
@@ -118,42 +122,44 @@
 <text class="t muted" x="54" y="898.9" text-anchor="end">0</text>
 <line class="grid" x1="62.0" y1="886" x2="62.0" y2="1126"/>
 <text class="t muted small" text-anchor="end" transform="translate(66.0,1140) rotate(-50)">rc28</text>
-<line class="grid" x1="164.8" y1="886" x2="164.8" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(168.8,1140) rotate(-50)">#334</text>
-<line class="grid" x1="267.6" y1="886" x2="267.6" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(271.6,1140) rotate(-50)">#335</text>
-<line class="grid" x1="370.4" y1="886" x2="370.4" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(374.4,1140) rotate(-50)">#343</text>
-<line class="grid" x1="473.2" y1="886" x2="473.2" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(477.2,1140) rotate(-50)">#344</text>
-<line class="grid" x1="576.0" y1="886" x2="576.0" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(580.0,1140) rotate(-50)">#347</text>
-<line class="grid" x1="678.8" y1="886" x2="678.8" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(682.8,1140) rotate(-50)">#349</text>
-<line class="grid" x1="781.6" y1="1126" x2="781.6" y2="1130"/>
-<line class="grid" x1="884.4" y1="886" x2="884.4" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(888.4,1140) rotate(-50)">#339</text>
-<line class="grid" x1="987.2" y1="886" x2="987.2" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(991.2,1140) rotate(-50)">#340</text>
+<line class="grid" x1="155.5" y1="886" x2="155.5" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(159.5,1140) rotate(-50)">#334</text>
+<line class="grid" x1="248.9" y1="886" x2="248.9" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(252.9,1140) rotate(-50)">#335</text>
+<line class="grid" x1="342.4" y1="886" x2="342.4" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(346.4,1140) rotate(-50)">#343</text>
+<line class="grid" x1="435.8" y1="886" x2="435.8" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(439.8,1140) rotate(-50)">#344</text>
+<line class="grid" x1="529.3" y1="886" x2="529.3" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(533.3,1140) rotate(-50)">#347</text>
+<line class="grid" x1="622.7" y1="886" x2="622.7" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(626.7,1140) rotate(-50)">#349</text>
+<line class="grid" x1="716.2" y1="1126" x2="716.2" y2="1130"/>
+<line class="grid" x1="809.6" y1="886" x2="809.6" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(813.6,1140) rotate(-50)">#339</text>
+<line class="grid" x1="903.1" y1="886" x2="903.1" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(907.1,1140) rotate(-50)">#340</text>
+<line class="grid" x1="996.5" y1="886" x2="996.5" y2="1126"/>
+<text class="t muted small" text-anchor="end" transform="translate(1000.5,1140) rotate(-50)">#360</text>
 <line class="grid" x1="1090.0" y1="886" x2="1090.0" y2="1126"/>
-<text class="t muted small" text-anchor="end" transform="translate(1094.0,1140) rotate(-50)">#360</text>
-<polyline class="k-amber" points="62.0,894.9 164.8,920.9 267.6,943.7 370.4,943.4 473.2,976.5 576.0,985.4 678.8,1008.1 781.6,1004.5 884.4,1117.1 987.2,1117.1 1090.0,1116.2" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -O2</title></polyline>
+<text class="t muted small" text-anchor="end" transform="translate(1094.0,1140) rotate(-50)">rc29</text>
+<polyline class="k-amber" points="62.0,894.9 155.5,920.9 248.9,943.7 342.4,943.4 435.8,976.5 529.3,985.4 622.7,1008.1 716.2,1004.5 809.6,1117.1 903.1,1117.1 996.5,1116.2 1090.0,1116.2" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -O2</title></polyline>
 <path class="lead" d="M1093.0,1116.2 L1104.0,1116.2" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="1116.2" x2="1124.0" y2="1116.2" stroke-width="2"/>
 <text class="t" x="1130.0" y="1120.2">68000 -O2 <tspan class="bold">-2.9%</tspan></text>
-<polyline class="k-amber" points="62.0,894.9 164.8,953.1 267.6,971.5 370.4,970.6 473.2,1020.0 576.0,1014.3 678.8,1031.5 781.6,1028.0 884.4,1028.0 987.2,1028.0 1090.0,1026.7" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -Os</title></polyline>
+<polyline class="k-amber" points="62.0,894.9 155.5,953.1 248.9,971.5 342.4,970.6 435.8,1020.0 529.3,1014.3 622.7,1031.5 716.2,1028.0 809.6,1028.0 903.1,1028.0 996.5,1026.7 1090.0,1026.7" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-amber)" marker-mid="url(#dot-amber)" marker-end="url(#dot-amber)"><title>68000 -Os</title></polyline>
 <path class="lead" d="M1093.0,1026.7 L1104.0,1026.7" fill="none"/>
 <line class="k-amber" x1="1106.0" y1="1026.7" x2="1124.0" y2="1026.7" stroke-width="2" stroke-dasharray="7 4"/>
 <text class="t" x="1130.0" y="1030.7">68000 -Os <tspan class="bold">-1.4%</tspan></text>
-<polyline class="k-blue" points="62.0,894.9 164.8,898.9 267.6,898.9 370.4,898.9 473.2,919.7 576.0,919.7 678.8,919.7 781.6,919.7 884.4,919.7 987.2,917.0 1090.0,913.7" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -O2</title></polyline>
+<polyline class="k-blue" points="62.0,894.9 155.5,898.9 248.9,898.9 342.4,898.9 435.8,919.7 529.3,919.7 622.7,919.7 716.2,919.7 809.6,919.7 903.1,917.0 996.5,913.7 1090.0,913.7" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -O2</title></polyline>
 <path class="lead" d="M1093.0,913.7 L1104.0,913.7" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="913.7" x2="1124.0" y2="913.7" stroke-width="2"/>
 <text class="t" x="1130.0" y="917.7">68040 -O2 <tspan class="bold">-0.2%</tspan></text>
-<polyline class="k-blue" points="62.0,894.9 164.8,896.5 267.6,896.5 370.4,896.5 473.2,920.2 576.0,920.2 678.8,920.2 781.6,920.2 884.4,920.2 987.2,920.2 1090.0,918.7" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -Os</title></polyline>
+<polyline class="k-blue" points="62.0,894.9 155.5,896.5 248.9,896.5 342.4,896.5 435.8,920.2 529.3,920.2 622.7,920.2 716.2,920.2 809.6,920.2 903.1,920.2 996.5,918.7 1090.0,918.7" fill="none" stroke-width="2" stroke-linejoin="round" stroke-dasharray="7 4" marker-start="url(#dot-blue)" marker-mid="url(#dot-blue)" marker-end="url(#dot-blue)"><title>68040 -Os</title></polyline>
 <path class="lead" d="M1093.0,918.7 L1104.0,941.7" fill="none"/>
 <line class="k-blue" x1="1106.0" y1="941.7" x2="1124.0" y2="941.7" stroke-width="2" stroke-dasharray="7 4"/>
 <text class="t" x="1130.0" y="945.7">68040 -Os <tspan class="bold">-0.3%</tspan></text>
-<polyline class="k-green" points="62.0,894.9 164.8,898.5 267.6,898.5 370.4,898.5 473.2,918.6 576.0,918.6 678.8,918.6 781.6,918.6 884.4,918.6 987.2,917.4 1090.0,915.3" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>68060 -O2</title></polyline>
+<polyline class="k-green" points="62.0,894.9 155.5,898.5 248.9,898.5 342.4,898.5 435.8,918.6 529.3,918.6 622.7,918.6 716.2,918.6 809.6,918.6 903.1,917.4 996.5,915.3 1090.0,915.3" fill="none" stroke-width="2" stroke-linejoin="round" marker-start="url(#dot-green)" marker-mid="url(#dot-green)" marker-end="url(#dot-green)"><title>68060 -O2</title></polyline>
 <path class="lead" d="M1093.0,915.3 L1104.0,927.7" fill="none"/>
 <line class="k-green" x1="1106.0" y1="927.7" x2="1124.0" y2="927.7" stroke-width="2"/>
 <text class="t" x="1130.0" y="931.7">68060 -O2 <tspan class="bold">-0.2%</tspan></text>

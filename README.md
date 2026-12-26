@@ -8,7 +8,7 @@ for CPU workloads: the raw data, the charts and the scripts. Benchwork has the
 What each PR changed in
 [m68k-amigaos-gcc](https://github.com/AmigaPorts/m68k-amigaos-gcc):
 
-- [since rc28](since-rc28/README.md)
+- [from rc28 to rc29](since-rc28/README.md)
 - [from rc27 to rc28](since-rc27/README.md)
 
 ## Adding a PR

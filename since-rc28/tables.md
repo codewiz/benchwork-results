@@ -1,10 +1,10 @@
-# m68k-amigaos-gcc since rc28: tables
+# m68k-amigaos-gcc from rc28 to rc29: tables
 
 The numbers of the [charts](README.md). Less is better in every table.
 
 ## Merged PRs
 
-The changes since rc28, with all the merged PRs: the geometric mean of the times, and Benchwork's code size.
+The changes from rc28 to rc29, with all the merged PRs: the geometric mean of the times, and Benchwork's code size.
 
 |  | application workloads | memory and C library | all benchmarks | code size |
 |---|---:|---:|---:|---:|
@@ -50,6 +50,7 @@ minor PRs merged in a row share one line.
 | [#339](https://github.com/AmigaPorts/gcc/pull/339) | +0.01%<br>-8200 |  |  |  |  |
 | [#340](https://github.com/AmigaPorts/gcc/pull/340) |  |  | -3.24%<br>+144 |  | -1.83%<br>+68 |
 | [#360](https://github.com/AmigaPorts/gcc/pull/360) | -0.66%<br>+104 | -0.58%<br>+60 | -0.07%<br>+172 | -0.18%<br>+68 | -0.63%<br>+112 |
+| [rc29](https://github.com/AmigaPorts/m68k-amigaos-gcc/releases/tag/v16.2-rc29) |  |  |  |  |  |
 
 ## Benchmarks that changed
 

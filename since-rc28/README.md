@@ -1,11 +1,11 @@
-# Since rc28: speed and code size, PR by PR
+# From rc28 to rc29: speed and code size, PR by PR
 
 How the PRs merged in [AmigaPorts/gcc](https://github.com/AmigaPorts/gcc) and
-[newlib-cygwin](https://github.com/AmigaPorts/newlib-cygwin) since
-m68k-amigaos-gcc 16.2-rc28 change Benchwork's speed and code size.
+[newlib-cygwin](https://github.com/AmigaPorts/newlib-cygwin) between
+m68k-amigaos-gcc 16.2-rc28 and 16.2-rc29 changed Benchwork's speed and code size.
 
-On the 68000, Benchwork is 6.4% faster at `-O2` and 9.0% at `-Os` with the PRs
-merged up to 2026-12-24, and 2.9% and 1.4% smaller. Most of the time comes from
+On the 68000, Benchwork takes 6.4% less time with rc29 at `-O2` and 9.0% less at
+`-Os`, and is 2.9% and 1.4% smaller. Most of the time comes from
 libgcc's helpers, the functions that gcc calls for what the CPU has no instruction
 for:
 
@@ -55,9 +55,10 @@ size changed by less than 1% with them, or they don't change code that it has:
   AmigaPorts/newlib-cygwin#91, change only libstdc++, the tests, the CI, or the
   compiler's temporary files and timing report.
 
-The [tables](tables.md) have the numbers.
+The rc29 step is built from the release's commits. The [tables](tables.md) have the
+numbers.
 
-![Speed and code size since rc28](summary.svg)
+![Speed and code size from rc28 to rc29](summary.svg)
 
 ## How it's measured
 

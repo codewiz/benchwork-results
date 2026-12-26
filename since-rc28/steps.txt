@@ -14,3 +14,4 @@ rc28 c17f07924a1 97acc1a3a release m68k-amigaos-gcc 16.2-rc28
 339 f5f36fe82a0 7cb7c0bdf merged m68k: limit automatic inlining at -O2 for 68000 tuning
 340 ba96e921d94 7cb7c0bdf merged m68k: inline memmove with a known overlapping pointer offset
 360 f4252cbc0ea 7cb7c0bdf merged m68k: inline strlen, strcmp and strncmp
+rc29 f4252cbc0ea 2fa039689 release m68k-amigaos-gcc 16.2-rc29
